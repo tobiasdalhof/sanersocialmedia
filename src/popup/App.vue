@@ -75,17 +75,17 @@ function withLeadingZero(value: number) {
 <template>
   <div v-if="ready" class="w-64 p-3 select-none">
     <header class="mb-3 flex items-center justify-between">
-      <img :src="logo" alt="Saner Social Media" class="h-28px mr-2 rounded-full" />
+      <img :src="logo" alt="Saner Social Media" class="mr-2 h-7 rounded-full" />
       <button
-        class="bg-dark-800 hover:bg-dark-500 flex items-center rounded px-3 py-2 leading-none font-semibold ring-blue-500 active:ring-2"
+        class="flex cursor-pointer items-center rounded-sm bg-dark-800 px-3 py-2 leading-none font-semibold ring-blue-500 hover:bg-dark-500 active:ring-2"
         @click="openOptionsPage()"
       >
-        <span class="i-mdi:cog mr-1.5" />
+        <span aria-hidden="true" class="mr-1.5 icon-[mdi--cog]" />
         <span>Settings</span>
       </button>
     </header>
     <section
-      class="border-dark-300 bg-dark-500 flex min-h-42 flex-col justify-center rounded-lg border p-4 text-center"
+      class="flex min-h-42 flex-col justify-center rounded-lg border border-dark-300 bg-dark-500 p-4 text-center"
     >
       <div v-if="screen === 'blocked'">
         <h2 class="mb-2 font-bold">Extension is active</h2>
@@ -94,7 +94,7 @@ function withLeadingZero(value: number) {
           <input
             id="minutes"
             v-model="minutes"
-            class="w-40px text-dark-500 mx-2 my-2 inline-block rounded p-0.5 text-center"
+            class="mx-2 my-2 inline-block w-10 rounded-sm bg-white p-0.5 text-center text-dark-500 [&::-webkit-inner-spin-button]:opacity-100"
             type="number"
             min="1"
             step="1"
@@ -102,7 +102,7 @@ function withLeadingZero(value: number) {
           <label for="minutes">minutes.</label>
         </div>
         <button
-          class="block w-full rounded bg-red-500 px-3 py-2 text-center leading-none font-semibold text-red-50 hover:bg-red-600 active:bg-red-700"
+          class="block w-full cursor-pointer rounded-sm bg-red-500 px-3 py-2 text-center leading-none font-semibold text-red-50 hover:bg-red-600 active:bg-red-700"
           @click="screen = 'enter_code'"
         >
           Unblock sites
@@ -114,7 +114,7 @@ function withLeadingZero(value: number) {
           {{ withLeadingZero(timer.minutes) }}:{{ withLeadingZero(timer.seconds) }}
         </div>
         <button
-          class="block w-full rounded bg-blue-500 px-3 py-2 text-center leading-none font-semibold text-blue-50 hover:bg-blue-600 active:bg-blue-700"
+          class="block w-full cursor-pointer rounded-sm bg-blue-500 px-3 py-2 text-center leading-none font-semibold text-blue-50 hover:bg-blue-600 active:bg-blue-700"
           @click="unsnooze()"
         >
           Resume blocking
@@ -128,9 +128,3 @@ function withLeadingZero(value: number) {
     </section>
   </div>
 </template>
-
-<style scoped>
-input[type='number']::-webkit-inner-spin-button {
-  opacity: 1;
-}
-</style>

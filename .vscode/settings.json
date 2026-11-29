@@ -2,5 +2,8 @@
   "oxc.enable.oxlint": true,
   "oxc.enable.oxfmt": true,
   "editor.defaultFormatter": "oxc.oxc-vscode",
-  "editor.formatOnSave": true
+  "editor.formatOnSave": true,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
 }

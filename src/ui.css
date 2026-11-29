@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;400;500;600&display=swap');
+@import 'tailwindcss';
+
+@plugin '@iconify/tailwind4';
+
+@source './options';
+@source './popup';
+
+@theme {
+  --font-sans: 'Readex Pro', sans-serif;
+  --font-mono: monospace;
+
+  --color-dark-100: #3c3c3c;
+  --color-dark-300: #2d2d2d;
+  --color-dark-500: #1f1f1f;
+  --color-dark-800: #181818;
+  --color-dark-800-translucent: #181818cc;
+  --color-dark-900: #0f0f0f;
+  --color-light-800: #dee2e6;
+  --color-blue-50: #eff6ff;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-gray-600: #4b5563;
+  --color-green-500: #22c55e;
+  --color-red-50: #fef2f2;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-yellow-400: #facc15;
+}
