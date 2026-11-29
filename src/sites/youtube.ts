@@ -9,7 +9,7 @@ const youtube = new Site({
   validateUrl: url => url.host.replace('www.', '') === 'youtube.com',
   siteActions: [
     new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
+      name: 'Block home feed',
       validateUrl: url => url.pathname === '/',
       requiredUserConfigKey: UserConfigKey.YouTubeHomeFeed,
       injectCss: `
@@ -35,7 +35,7 @@ const youtube = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeedShorts'),
+      name: 'Block shorts in home feed',
       validateUrl: url => url.pathname === '/',
       requiredUserConfigKey: UserConfigKey.YouTubeHomeFeedShorts,
       injectCss: `
@@ -46,7 +46,7 @@ const youtube = new Site({
       manipulateDom: () => {},
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockSidebarVideoSuggestions'),
+      name: 'Block /watch sidebar recommendations',
       validateUrl: () => true,
       requiredUserConfigKey: UserConfigKey.YouTubeVideoSidebarSuggestions,
       injectCss: `
@@ -70,7 +70,7 @@ const youtube = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockVideoCommentsOnWatch'),
+      name: 'Block /watch comments',
       validateUrl: () => true,
       requiredUserConfigKey: UserConfigKey.YouTubeVideoComments,
       injectCss: `
@@ -96,7 +96,7 @@ const youtube = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockVideoEndRecommendations'),
+      name: 'Block /watch video end screen recommendations',
       validateUrl: url => url.href.includes('/watch?v='),
       requiredUserConfigKey: UserConfigKey.YouTubeVideoEndRecommendations,
       injectCss: `
@@ -107,7 +107,7 @@ const youtube = new Site({
       manipulateDom: () => {},
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockShortsFeed'),
+      name: 'Block /shorts feed',
       validateUrl: url => url.pathname.includes('/shorts/'),
       requiredUserConfigKey: UserConfigKey.YouTubeShorts,
       injectCss: `
@@ -135,7 +135,7 @@ const youtube = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockSubscriptionsFeed'),
+      name: 'Block /feed/subscriptions feed',
       validateUrl: url => url.pathname === '/feed/subscriptions',
       requiredUserConfigKey: UserConfigKey.YouTubeSubscriptionsFeed,
       injectCss: `
@@ -161,7 +161,7 @@ const youtube = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockSubscriptionsFeedShorts'),
+      name: 'Block shorts in /feed/subscriptions feed',
       validateUrl: url => url.pathname === '/feed/subscriptions',
       requiredUserConfigKey: UserConfigKey.YouTubeSubscriptionsFeedShorts,
       injectCss: `
@@ -172,7 +172,7 @@ const youtube = new Site({
       manipulateDom: () => {},
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockShortsSearchResults'),
+      name: 'Block shorts in search results',
       validateUrl: url => url.pathname === '/results',
       requiredUserConfigKey: UserConfigKey.YouTubeSearchResultsShorts,
       injectCss: `

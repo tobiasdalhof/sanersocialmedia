@@ -37,10 +37,6 @@ const sites = [
   hackernews,
 ]
 
-function i18n(key: string): string {
-  return chrome.i18n.getMessage(key)
-}
-
 export default function App() {
   const [userConfig, updateUserConfig] = useState<UserConfig>()
   const [ready, setReady] = useState(false)
@@ -88,11 +84,11 @@ export default function App() {
           <div class="[&>a+a]:ml-6">
             <a href={chromeWebStoreLink} class="inline-flex items-center" target="_blank">
               <span aria-hidden="true" class="icon-[mdi--google-chrome] text-[24px]" />
-              <span class="ml-2">{i18n('rateUs')}</span>
+              <span class="ml-2">Write a review</span>
             </a>
             <a href={githubLink} class="inline-flex items-center" target="_blank">
               <span aria-hidden="true" class="icon-[mdi--github] text-[24px]" />
-              <span class="ml-2">{i18n('sourceCode')}</span>
+              <span class="ml-2">Source code</span>
             </a>
           </div>
         </div>
@@ -107,7 +103,7 @@ export default function App() {
               void setAllSiteActions(true)
             }}
           >
-            <span>{i18n('enableAll')}</span>
+            <span>Enable all blocking</span>
           </button>
           <button
             class="w-full cursor-pointer rounded-sm bg-dark-800 px-4 py-2.5 text-sm leading-none ring-blue-500 transition-all hover:bg-dark-500 active:ring-2"
@@ -116,7 +112,7 @@ export default function App() {
               void setAllSiteActions(false)
             }}
           >
-            <span>{i18n('disableAll')}</span>
+            <span>Disable all blocking</span>
           </button>
         </div>
 

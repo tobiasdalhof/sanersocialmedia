@@ -9,7 +9,7 @@ const youtubeMobile = new Site({
   validateUrl: url => url.host === 'm.youtube.com',
   siteActions: [
     new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
+      name: 'Block home feed',
       validateUrl: url => url.pathname === '/',
       requiredUserConfigKey: UserConfigKey.YouTubeMobileHomeFeed,
       injectCss: `
@@ -34,7 +34,7 @@ const youtubeMobile = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockVideoSuggestions'),
+      name: 'Block /watch recommendations below video',
       validateUrl: url => url.href.includes('/watch?v='),
       requiredUserConfigKey: UserConfigKey.YouTubeMobileVideoSuggestions,
       injectCss: `
@@ -58,7 +58,7 @@ const youtubeMobile = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockShortsFeed'),
+      name: 'Block /shorts feed',
       validateUrl: url => url.pathname.includes('/shorts/'),
       requiredUserConfigKey: UserConfigKey.YouTubeMobileShorts,
       injectCss: `
@@ -83,7 +83,7 @@ const youtubeMobile = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockSubscriptionsFeed'),
+      name: 'Block /feed/subscriptions feed',
       validateUrl: url => url.pathname === '/feed/subscriptions',
       requiredUserConfigKey: UserConfigKey.YouTubeMobileSubscriptionsFeed,
       injectCss: `

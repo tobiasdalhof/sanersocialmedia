@@ -9,7 +9,7 @@ const tiktok = new Site({
   validateUrl: url => url.host.replace('www.', '') === 'tiktok.com',
   siteActions: [
     new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
+      name: 'Block home feed',
       validateUrl: url => url.pathname === '/',
       requiredUserConfigKey: UserConfigKey.TikTokHomeFeed,
       injectCss: `
@@ -31,7 +31,7 @@ const tiktok = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockVideoComments'),
+      name: 'Block video comments',
       validateUrl: url => url.pathname.includes('/video/'),
       requiredUserConfigKey: UserConfigKey.TikTokVideoComments,
       injectCss: `

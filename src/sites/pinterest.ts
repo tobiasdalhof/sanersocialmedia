@@ -9,7 +9,7 @@ const pinterest = new Site({
   validateUrl: url => url.host.replace('www.', '').includes('pinterest.'),
   siteActions: [
     new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
+      name: 'Block home feed',
       validateUrl: () => true,
       requiredUserConfigKey: UserConfigKey.PinterestHomeFeed,
       injectCss: `
@@ -34,7 +34,7 @@ const pinterest = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockRelatedPins'),
+      name: 'Block related pins',
       validateUrl: url => url.pathname.includes('/pin/'),
       requiredUserConfigKey: UserConfigKey.PinterestRelatedPins,
       injectCss: `

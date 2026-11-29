@@ -1,9 +1,8 @@
 {
   "name": "Saner Social Media (SSM)",
-  "description": "__MSG_manifestDescription__",
+  "description": "Block social media distractions to stay focused and productive.",
   "version": "1.14.2",
   "manifest_version": 3,
-  "default_locale": "en",
   "icons": {
     "16": "icon16.png",
     "24": "icon24.png",

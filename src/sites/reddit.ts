@@ -43,12 +43,12 @@ const reddit = new Site({
   validateUrl: url => url.host.replace('www.', '') === 'reddit.com',
   siteActions: [
     createHideRedditFeedAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
+      name: 'Block home feed',
       validateUrl: url => url.pathname === '/',
       requiredUserConfigKey: UserConfigKey.RedditHomeFeed,
     }),
     createHideRedditFeedAction({
-      name: chrome.i18n.getMessage('blockSubredditFeeds'),
+      name: 'Block subreddit feeds',
       validateUrl: url => url.pathname.includes('/r/') && !url.pathname.includes('/comments/'),
       requiredUserConfigKey: UserConfigKey.RedditSubFeed,
     }),

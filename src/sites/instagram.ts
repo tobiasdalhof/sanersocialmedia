@@ -9,7 +9,7 @@ const instagram = new Site({
   validateUrl: url => url.host.replace('www.', '') === 'instagram.com',
   siteActions: [
     new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
+      name: 'Block home feed',
       validateUrl: url => ['/'].includes(url.pathname),
       requiredUserConfigKey: UserConfigKey.InstagramHomeFeed,
       injectCss: `

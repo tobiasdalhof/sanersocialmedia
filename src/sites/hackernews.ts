@@ -9,7 +9,7 @@ const hackernews = new Site({
   validateUrl: url => url.host === 'news.ycombinator.com',
   siteActions: [
     new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
+      name: 'Block home feed',
       validateUrl: url => ['/', '/news'].includes(url.pathname),
       requiredUserConfigKey: UserConfigKey.HackerNewsHomeFeed,
       injectCss: `

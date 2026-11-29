@@ -11,7 +11,7 @@ const facebook = new Site({
   validateUrl: url => url.host.replace('www.', '') === 'facebook.com',
   siteActions: [
     new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
+      name: 'Block home feed',
       validateUrl: url => url.pathname === '/',
       requiredUserConfigKey: UserConfigKey.FacebookHomeFeed,
       injectCss: `

@@ -9,7 +9,7 @@ const x = new Site({
   validateUrl: url => url.host.replace('www.', '') === 'x.com',
   siteActions: [
     new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
+      name: 'Block home feed',
       validateUrl: () => true,
       requiredUserConfigKey: UserConfigKey.XHomeFeed,
       injectCss: `
@@ -38,7 +38,7 @@ const x = new Site({
         ),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockSidebarTrends'),
+      name: 'Block sidebar trends',
       validateUrl: () => true,
       requiredUserConfigKey: UserConfigKey.XSidebarTrends,
       injectCss: `
@@ -62,7 +62,7 @@ const x = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockSidebarFollowSuggestions'),
+      name: 'Block sidebar follow suggestions',
       validateUrl: () => true,
       requiredUserConfigKey: UserConfigKey.XSidebarFollowSuggestions,
       injectCss: `

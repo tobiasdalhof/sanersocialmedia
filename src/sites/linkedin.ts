@@ -9,7 +9,7 @@ const linkedin = new Site({
   validateUrl: url => url.host.replace('www.', '') === 'linkedin.com',
   siteActions: [
     new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
+      name: 'Block home feed',
       validateUrl: url => ['/', '/feed', '/feed/'].includes(url.pathname),
       requiredUserConfigKey: UserConfigKey.LinkedInHomeFeed,
       injectCss: `
@@ -34,7 +34,7 @@ const linkedin = new Site({
         }),
     }),
     new SiteAction({
-      name: chrome.i18n.getMessage('blockSidebarFeed'),
+      name: 'Block sidebar feed',
       validateUrl: () => true,
       requiredUserConfigKey: UserConfigKey.LinkedInSidebarFeed,
       injectCss: `
