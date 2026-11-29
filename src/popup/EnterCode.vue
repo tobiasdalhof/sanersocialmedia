@@ -38,7 +38,7 @@ function handleInput(event: Event) {
   inputChar.value = value
 }
 
-watch(inputChar, (char) => {
+watch(inputChar, char => {
   if (!char || !nextChar.value) {
     return
   }
@@ -48,11 +48,14 @@ watch(inputChar, (char) => {
   }
 })
 
-watch(() => enteredCode.value.length, (enteredCodeLength) => {
-  if (enteredCodeLength === codeLength) {
-    emit('confirmed')
-  }
-})
+watch(
+  () => enteredCode.value.length,
+  enteredCodeLength => {
+    if (enteredCodeLength === codeLength) {
+      emit('confirmed')
+    }
+  },
+)
 
 const inputStyles = computed(() => [
   'h-7 w-7 rounded text-center text-lg font-mono outline-none leading-none bg-dark-50',
@@ -63,10 +66,8 @@ const inputStyles = computed(() => [
 <template>
   <div class="flex flex-col items-center">
     <div class="mb-2 flex flex-col items-center">
-      <div class="text-sm text-yellow">
-        Enter code to confirm
-      </div>
-      <div class="text-2xl font-bold tracking-widest font-mono">
+      <div class="text-yellow text-sm">Enter code to confirm</div>
+      <div class="font-mono text-2xl font-bold tracking-widest">
         {{ code }}
       </div>
     </div>
@@ -74,7 +75,7 @@ const inputStyles = computed(() => [
       <div
         v-for="(char, index) in enteredCode"
         :key="`char-${index}`"
-        class="h-7 w-7 flex items-center justify-center rounded bg-dark-100 text-lg font-mono"
+        class="bg-dark-100 flex h-7 w-7 items-center justify-center rounded font-mono text-lg"
       >
         {{ char }}
       </div>
@@ -86,14 +87,17 @@ const inputStyles = computed(() => [
         maxlength="1"
         :class="inputStyles"
         @input="handleInput"
-      >
+      />
       <div
         v-for="index in emptySlots"
         :key="`placeholder-${index}`"
-        class="h-7 w-7 flex items-center justify-center rounded bg-dark-100/50 text-lg text-gray-500 font-mono"
+        class="bg-dark-100/50 flex h-7 w-7 items-center justify-center rounded font-mono text-lg text-gray-500"
       />
     </div>
-    <button class="block w-full rounded bg-blue-500 px-3 py-2 text-center text-blue-50 font-semibold leading-none active:bg-blue-700 hover:bg-blue-600" @click="emit('cancel')">
+    <button
+      class="block w-full rounded bg-blue-500 px-3 py-2 text-center leading-none font-semibold text-blue-50 hover:bg-blue-600 active:bg-blue-700"
+      @click="emit('cancel')"
+    >
       Cancel
     </button>
   </div>

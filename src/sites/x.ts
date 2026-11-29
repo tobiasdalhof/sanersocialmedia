@@ -19,20 +19,23 @@ const x = new Site({
           overflow: hidden!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('[data-testid="primaryColumn"] > div:last-child > div:nth-child(5)').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('[data-testid="primaryColumn"] > div:last-child > div:nth-child(5)').then(
+          container => {
+            if (!container) {
+              return
+            }
+            mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+            const widget = siteAction.createWidget(container)
+            if (!widget) {
+              return
+            }
 
-        widget.style.padding = '40px'
-        container.after(widget)
-      }),
+            widget.style.padding = '40px'
+            container.after(widget)
+          },
+        ),
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockSidebarTrends'),
@@ -43,19 +46,20 @@ const x = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('[data-testid="sidebarColumn"] section').then((container) => {
-        if (!container) {
-          return
-        }
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('[data-testid="sidebarColumn"] section').then(container => {
+          if (!container) {
+            return
+          }
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '20px'
-        container.after(widget)
-      }),
+          widget.style.padding = '20px'
+          container.after(widget)
+        }),
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockSidebarFollowSuggestions'),
@@ -66,19 +70,20 @@ const x = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('[data-testid="sidebarColumn"] aside').then((container) => {
-        if (!container) {
-          return
-        }
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('[data-testid="sidebarColumn"] aside').then(container => {
+          if (!container) {
+            return
+          }
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '20px'
-        container.after(widget)
-      }),
+          widget.style.padding = '20px'
+          container.after(widget)
+        }),
     }),
   ],
 })

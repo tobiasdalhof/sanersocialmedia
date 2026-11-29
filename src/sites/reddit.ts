@@ -19,20 +19,21 @@ function createHideRedditFeedAction(params: CreateHideRedditFeedActionParams): S
         display: none!important;
       }
     `,
-    manipulateDom: ({ siteAction }) => waitForElement('main').then((container) => {
-      if (!container) {
-        return
-      }
-      mute(container)
+    manipulateDom: ({ siteAction }) =>
+      waitForElement('main').then(container => {
+        if (!container) {
+          return
+        }
+        mute(container)
 
-      const widget = siteAction.createWidget(container)
-      if (!widget) {
-        return
-      }
+        const widget = siteAction.createWidget(container)
+        if (!widget) {
+          return
+        }
 
-      widget.style.paddingTop = '25px'
-      container.appendChild(widget)
-    }),
+        widget.style.paddingTop = '25px'
+        container.appendChild(widget)
+      }),
   })
 }
 

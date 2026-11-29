@@ -17,19 +17,20 @@ const hackernews = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('#hnmain > tbody > tr:nth-child(3) > td').then((container) => {
-        if (!container) {
-          return
-        }
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('#hnmain > tbody > tr:nth-child(3) > td').then(container => {
+          if (!container) {
+            return
+          }
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '25px'
-        container.appendChild(widget)
-      }),
+          widget.style.padding = '25px'
+          container.appendChild(widget)
+        }),
     }),
     new SiteAction({
       name: 'Block /newest feed',
@@ -40,19 +41,20 @@ const hackernews = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('#hnmain > tbody > tr:nth-child(3) > td').then((container) => {
-        if (!container) {
-          return
-        }
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('#hnmain > tbody > tr:nth-child(3) > td').then(container => {
+          if (!container) {
+            return
+          }
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '25px'
-        container.appendChild(widget)
-      }),
+          widget.style.padding = '25px'
+          container.appendChild(widget)
+        }),
     }),
     new SiteAction({
       name: 'Block /front feed',
@@ -63,18 +65,19 @@ const hackernews = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('#hnmain > tbody > tr:nth-child(3) > td').then((container) => {
-        if (!container) {
-          return
-        }
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('#hnmain > tbody > tr:nth-child(3) > td').then(container => {
+          if (!container) {
+            return
+          }
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-        widget.style.padding = '25px'
-        container.appendChild(widget)
-      }),
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
+          widget.style.padding = '25px'
+          container.appendChild(widget)
+        }),
     }),
   ],
 })

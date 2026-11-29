@@ -2,18 +2,13 @@
   "compilerOptions": {
     "target": "ESNext",
     "lib": ["ESNext", "DOM"],
-    "baseUrl": ".",
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
       "~/*": ["./src/*"]
     },
     "resolveJsonModule": true,
-    "types": [
-      "node",
-      "chrome",
-      "vite/client"
-    ],
+    "types": ["node", "chrome", "vite/client"],
     "strict": true,
     "esModuleInterop": true
   },

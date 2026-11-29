@@ -17,17 +17,18 @@ const tiktok = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('[data-e2e="recommend-list-item-container"]').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
-        const widget = siteAction.createWidget(container)
-        if (widget) {
-          widget.style.padding = '40px'
-          container.before(widget)
-        }
-      }),
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('[data-e2e="recommend-list-item-container"]').then(container => {
+          if (!container) {
+            return
+          }
+          mute(container)
+          const widget = siteAction.createWidget(container)
+          if (widget) {
+            widget.style.padding = '40px'
+            container.before(widget)
+          }
+        }),
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockVideoComments'),
@@ -42,7 +43,7 @@ const tiktok = new Site({
         }
       `,
       manipulateDom: ({ siteAction }) => {
-        waitForElement('.e178qcw44').then((container) => {
+        waitForElement('.e178qcw44').then(container => {
           if (!container) {
             return
           }
@@ -55,7 +56,7 @@ const tiktok = new Site({
           widget.style.paddingTop = '10px'
           container.after(widget)
         })
-        waitForElement('.e1v8eaq60').then((container) => {
+        waitForElement('.e1v8eaq60').then(container => {
           if (!container) {
             return
           }

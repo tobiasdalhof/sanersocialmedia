@@ -17,20 +17,21 @@ const twitch = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('.root-scrollable').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('.root-scrollable').then(container => {
+          if (!container) {
+            return
+          }
+          mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '30px'
-        container.before(widget)
-      }),
+          widget.style.padding = '30px'
+          container.before(widget)
+        }),
     }),
   ],
 })

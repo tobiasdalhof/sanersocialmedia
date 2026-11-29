@@ -19,19 +19,20 @@ const facebook = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement(selectors).then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
+      manipulateDom: ({ siteAction }) =>
+        waitForElement(selectors).then(container => {
+          if (!container) {
+            return
+          }
+          mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        container.after(widget)
-      }),
+          container.after(widget)
+        }),
     }),
   ],
 })

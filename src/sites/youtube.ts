@@ -17,21 +17,22 @@ const youtube = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('ytd-browse[page-subtype="home"] #primary').then((container) => {
-        if (!container) {
-          return
-        }
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('ytd-browse[page-subtype="home"] #primary').then(container => {
+          if (!container) {
+            return
+          }
 
-        mute(container)
+          mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '40px'
-        container.after(widget)
-      }),
+          widget.style.padding = '40px'
+          container.after(widget)
+        }),
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockHomeFeedShorts'),
@@ -42,7 +43,7 @@ const youtube = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: () => { },
+      manipulateDom: () => {},
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockSidebarVideoSuggestions'),
@@ -53,19 +54,20 @@ const youtube = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('#secondary #related').then((container) => {
-        if (!container) {
-          return
-        }
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('#secondary #related').then(container => {
+          if (!container) {
+            return
+          }
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.paddingBottom = '40px'
-        container.after(widget)
-      }),
+          widget.style.paddingBottom = '40px'
+          container.after(widget)
+        }),
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockVideoCommentsOnWatch'),
@@ -78,19 +80,20 @@ const youtube = new Site({
           overflow: hidden!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('#comments #contents').then((container) => {
-        if (!container) {
-          return
-        }
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('#comments #contents').then(container => {
+          if (!container) {
+            return
+          }
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.paddingBottom = '40px'
-        container.after(widget)
-      }),
+          widget.style.paddingBottom = '40px'
+          container.after(widget)
+        }),
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockVideoEndRecommendations'),
@@ -101,7 +104,7 @@ const youtube = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: () => { },
+      manipulateDom: () => {},
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockShortsFeed'),
@@ -114,21 +117,22 @@ const youtube = new Site({
           overflow: hidden!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('ytd-shorts').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('ytd-shorts').then(container => {
+          if (!container) {
+            return
+          }
+          mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '40px'
-        widget.style.width = '100%'
-        container.after(widget)
-      }),
+          widget.style.padding = '40px'
+          widget.style.width = '100%'
+          container.after(widget)
+        }),
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockSubscriptionsFeed'),
@@ -139,21 +143,22 @@ const youtube = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('ytd-browse[page-subtype="subscriptions"] #primary').then((container) => {
-        if (!container) {
-          return
-        }
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('ytd-browse[page-subtype="subscriptions"] #primary').then(container => {
+          if (!container) {
+            return
+          }
 
-        mute(container)
+          mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '40px'
-        container.after(widget)
-      }),
+          widget.style.padding = '40px'
+          container.after(widget)
+        }),
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockSubscriptionsFeedShorts'),
@@ -164,7 +169,7 @@ const youtube = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: () => { },
+      manipulateDom: () => {},
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockShortsSearchResults'),
@@ -175,7 +180,7 @@ const youtube = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: () => { },
+      manipulateDom: () => {},
     }),
   ],
 })

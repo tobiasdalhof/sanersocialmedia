@@ -4,12 +4,39 @@ import type { UserConfig } from '~/types'
 import { onMounted, onUnmounted, ref } from 'vue'
 import logo from '~/assets/logo.svg'
 import { getStore, setUserConfig, toggleUserConfigKey } from '~/chrome'
-import { facebook, github, hackernews, instagram, linkedin, pinterest, reddit, tiktok, twitch, x, youtube, youtubeMobile } from '~/sites'
+import {
+  facebook,
+  github,
+  hackernews,
+  instagram,
+  linkedin,
+  pinterest,
+  reddit,
+  tiktok,
+  twitch,
+  x,
+  youtube,
+  youtubeMobile,
+} from '~/sites'
 
-const chromeWebStoreLink = 'https://chromewebstore.google.com/detail/saner-social-media-feed-b/opnoobcmpioggidgaejfkbopdphbfkkk'
+const chromeWebStoreLink =
+  'https://chromewebstore.google.com/detail/saner-social-media-feed-b/opnoobcmpioggidgaejfkbopdphbfkkk'
 const githubLink = 'https://github.com/tobiasdalhof/sanersocialmedia'
 
-const sites = [youtube, youtubeMobile, x, instagram, facebook, tiktok, pinterest, linkedin, twitch, reddit, github, hackernews]
+const sites = [
+  youtube,
+  youtubeMobile,
+  x,
+  instagram,
+  facebook,
+  tiktok,
+  pinterest,
+  linkedin,
+  twitch,
+  reddit,
+  github,
+  hackernews,
+]
 
 const userConfig = ref<UserConfig>()
 async function getUserConfig() {
@@ -42,8 +69,8 @@ async function toggleSiteAction(siteAction: SiteAction) {
 async function enableAllSiteActions() {
   const config: UserConfig = {}
 
-  sites.forEach((site) => {
-    site.params.siteActions.forEach((siteAction) => {
+  sites.forEach(site => {
+    site.params.siteActions.forEach(siteAction => {
       config[siteAction.params.requiredUserConfigKey] = true
     })
   })
@@ -55,7 +82,7 @@ async function disableAllSiteActions() {
   const config: UserConfig = {}
 
   for (const site of Object.values(sites)) {
-    site.params.siteActions.forEach((siteAction) => {
+    site.params.siteActions.forEach(siteAction => {
       config[siteAction.params.requiredUserConfigKey] = false
     })
   }
@@ -70,29 +97,21 @@ function i18n(key: string): string {
 
 <template>
   <div v-if="ready" class="select-none">
-    <div class="mb-6 bg-black bg-opacity-50">
-      <div class="container mx-auto max-w-4xl flex items-center justify-between px-4 py-3.5 leading-none">
+    <div class="bg-opacity-50 mb-6 bg-black">
+      <div
+        class="container mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5 leading-none"
+      >
         <div class="flex items-center">
-          <img :src="logo" alt="Saner Social Media" class="mr-4 h-32px rounded-full">
-          <div class="font-semibold">
-            Saner Social Media
-          </div>
+          <img :src="logo" alt="Saner Social Media" class="h-32px mr-4 rounded-full" />
+          <div class="font-semibold">Saner Social Media</div>
         </div>
         <div class="space-x-6">
-          <a
-            :href="chromeWebStoreLink"
-            class="inline-flex items-center"
-            target="_blank"
-          >
-            <span class="i-mdi:google-chrome inline-block text-24px" />
+          <a :href="chromeWebStoreLink" class="inline-flex items-center" target="_blank">
+            <span class="i-mdi:google-chrome text-24px inline-block" />
             <span class="ml-2">{{ i18n('rateUs') }}</span>
           </a>
-          <a
-            :href="githubLink"
-            class="inline-flex items-center"
-            target="_blank"
-          >
-            <span class="i-mdi:github inline-block text-24px" />
+          <a :href="githubLink" class="inline-flex items-center" target="_blank">
+            <span class="i-mdi:github text-24px inline-block" />
             <span class="ml-2">{{ i18n('sourceCode') }}</span>
           </a>
         </div>
@@ -100,15 +119,15 @@ function i18n(key: string): string {
     </div>
 
     <div class="container mx-auto max-w-4xl px-4">
-      <div class="mb-2 flex border-dark-200 space-x-2">
+      <div class="border-dark-200 mb-2 flex space-x-2">
         <button
-          class="w-full rounded bg-dark-800 px-4 py-2.5 text-sm leading-none ring-blue-500 transition-all hover:bg-dark-500 active:ring-2"
+          class="bg-dark-800 hover:bg-dark-500 w-full rounded px-4 py-2.5 text-sm leading-none ring-blue-500 transition-all active:ring-2"
           @click.prevent="enableAllSiteActions()"
         >
           <span>{{ i18n('enableAll') }}</span>
         </button>
         <button
-          class="w-full rounded bg-dark-800 px-4 py-2.5 text-sm leading-none ring-blue-500 transition-all hover:bg-dark-500 active:ring-2"
+          class="bg-dark-800 hover:bg-dark-500 w-full rounded px-4 py-2.5 text-sm leading-none ring-blue-500 transition-all active:ring-2"
           @click.prevent="disableAllSiteActions()"
         >
           <span>{{ i18n('disableAll') }}</span>
@@ -120,7 +139,7 @@ function i18n(key: string): string {
           <div
             v-for="(siteAction, siteActionIndex) in site.params.siteActions"
             :key="`site-action-${siteActionIndex}`"
-            class="mb-2 flex cursor-pointer items-center justify-between rounded bg-dark-800 bg-opacity-80 px-3 py-2 leading-none ring-blue-500 transition-all hover:bg-dark-500 active:ring-2"
+            class="bg-dark-800 bg-opacity-80 hover:bg-dark-500 mb-2 flex cursor-pointer items-center justify-between rounded px-3 py-2 leading-none ring-blue-500 transition-all active:ring-2"
             :class="{
               'opacity-40': !isSiteEnabled(siteAction),
             }"
@@ -132,7 +151,7 @@ function i18n(key: string): string {
                 :style="{ backgroundImage: `url(${site.params.logoSvg})` }"
               />
               <div>{{ site.params.name }}</div>
-              <div class="i-mdi:chevron-right mx-1 text-24px" />
+              <div class="i-mdi:chevron-right text-24px mx-1" />
               <div>{{ siteAction.params.name }}</div>
             </div>
             <div class="ml-4">

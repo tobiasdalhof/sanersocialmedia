@@ -72,7 +72,9 @@ export class SiteAction {
   }
 
   injectCss(): HTMLStyleElement {
-    const foundStyle = <HTMLStyleElement>document.querySelector(`style[${this.idDataAttribute}="${this.id}"]`)
+    const foundStyle = <HTMLStyleElement>(
+      document.querySelector(`style[${this.idDataAttribute}="${this.id}"]`)
+    )
     if (foundStyle) {
       return foundStyle
     }
@@ -96,7 +98,9 @@ export class SiteAction {
 
   findWidget(parent: HTMLElement): HTMLElement | null {
     if (parent.parentElement) {
-      return parent.parentElement.querySelector(`[${this.idDataAttribute}="${this.id}"][data-sanersocialmedia-widget]`)
+      return parent.parentElement.querySelector(
+        `[${this.idDataAttribute}="${this.id}"][data-sanersocialmedia-widget]`,
+      )
     }
 
     return null
@@ -115,8 +119,7 @@ export class SiteAction {
     widget.setAttribute('data-sanersocialmedia-widget', '')
     if (hasDarkBackground(parent)) {
       widget.setAttribute('data-is-dark', '')
-    }
-    else {
+    } else {
       widget.setAttribute('data-is-light', '')
     }
 

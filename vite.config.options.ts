@@ -18,8 +18,5 @@ export default defineConfig({
       },
     },
   },
-  plugins: [
-    vue(),
-    UnoCSS(),
-  ],
+  plugins: [vue(), UnoCSS()],
 })

@@ -17,20 +17,21 @@ const pinterest = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('[data-test-id="homefeed-feed"]').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('[data-test-id="homefeed-feed"]').then(container => {
+          if (!container) {
+            return
+          }
+          mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '24px'
-        container.after(widget)
-      }),
+          widget.style.padding = '24px'
+          container.after(widget)
+        }),
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockRelatedPins'),
@@ -41,20 +42,21 @@ const pinterest = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('[data-test-id="relatedPins"]').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('[data-test-id="relatedPins"]').then(container => {
+          if (!container) {
+            return
+          }
+          mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '24px'
-        container.after(widget)
-      }),
+          widget.style.padding = '24px'
+          container.after(widget)
+        }),
     }),
   ],
 })

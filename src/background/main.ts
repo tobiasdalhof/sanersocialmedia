@@ -1,6 +1,11 @@
-import { checkSnoozed, getSnoozedUntilTimestamp, openOptionsPage, setSnoozedUntilTimestamp } from '~/chrome'
+import {
+  checkSnoozed,
+  getSnoozedUntilTimestamp,
+  openOptionsPage,
+  setSnoozedUntilTimestamp,
+} from '~/chrome'
 
-chrome.runtime.onInstalled.addListener((details) => {
+chrome.runtime.onInstalled.addListener(details => {
   if (details.reason === 'install') {
     openOptionsPage()
   }

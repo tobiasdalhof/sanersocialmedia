@@ -5,7 +5,7 @@ export function openOptionsPage() {
 }
 
 export async function getStore() {
-  return await chrome.storage.sync.get() as Store
+  return (await chrome.storage.sync.get()) as Store
 }
 
 export async function setUserConfig(userConfig: UserConfig) {
@@ -21,11 +21,9 @@ export async function toggleUserConfigKey(key: UserConfigKey) {
   let value: boolean
   if (!store.userConfig) {
     value = true
-  }
-  else if (store.userConfig[key] === undefined) {
+  } else if (store.userConfig[key] === undefined) {
     value = true
-  }
-  else {
+  } else {
     value = !store.userConfig[key]
   }
   const userConfig: UserConfig = { ...store.userConfig, [key]: value }

@@ -17,18 +17,19 @@ const github = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('#dashboard').then((container) => {
-        if (!container) {
-          return
-        }
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('#dashboard').then(container => {
+          if (!container) {
+            return
+          }
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        container.after(widget)
-      }),
+          container.after(widget)
+        }),
     }),
   ],
 })

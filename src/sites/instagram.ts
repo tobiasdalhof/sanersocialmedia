@@ -17,20 +17,21 @@ const instagram = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('main[role=main]').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('main[role=main]').then(container => {
+          if (!container) {
+            return
+          }
+          mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '25px 50px'
-        container.appendChild(widget)
-      }),
+          widget.style.padding = '25px 50px'
+          container.appendChild(widget)
+        }),
     }),
     new SiteAction({
       name: 'Block /explore feed',
@@ -41,20 +42,21 @@ const instagram = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('main[role=main]').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('main[role=main]').then(container => {
+          if (!container) {
+            return
+          }
+          mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '25px 50px'
-        container.appendChild(widget)
-      }),
+          widget.style.padding = '25px 50px'
+          container.appendChild(widget)
+        }),
     }),
     new SiteAction({
       name: 'Block /reels feed',
@@ -65,20 +67,21 @@ const instagram = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('main[role=main]').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('main[role=main]').then(container => {
+          if (!container) {
+            return
+          }
+          mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '25px 50px'
-        container.appendChild(widget)
-      }),
+          widget.style.padding = '25px 50px'
+          container.appendChild(widget)
+        }),
     }),
   ],
 })

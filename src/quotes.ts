@@ -31,7 +31,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Abraham Lincoln',
-    text: 'When you have got an elephant by the hind legs and he is trying to run away, it\'s best to let him run.',
+    text: "When you have got an elephant by the hind legs and he is trying to run away, it's best to let him run.",
   },
   {
     author: 'Abraham Lincoln',
@@ -155,11 +155,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Albert Einstein',
-    text: 'If you can\'t explain it simply, you don\'t understand it well enough.',
+    text: "If you can't explain it simply, you don't understand it well enough.",
   },
   {
     author: 'Albert Einstein',
-    text: 'Imagination is everything. It is the preview of life\'s coming attractions.',
+    text: "Imagination is everything. It is the preview of life's coming attractions.",
   },
   {
     author: 'Albert Einstein',
@@ -183,7 +183,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Albert Einstein',
-    text: 'Anyone who doesn\'t take truth seriously in small matters cannot be trusted in large ones either.',
+    text: "Anyone who doesn't take truth seriously in small matters cannot be trusted in large ones either.",
   },
   {
     author: 'Albert Einstein',
@@ -203,7 +203,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Albert Gray',
-    text: 'Winners have simply formed the habit of doing things losers don\'t like to do.',
+    text: "Winners have simply formed the habit of doing things losers don't like to do.",
   },
   {
     author: 'Albert Schweitzer',
@@ -239,7 +239,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Aldous Huxley',
-    text: 'There is only one corner of the universe you can be certain of improving, and that\'s your own self.',
+    text: "There is only one corner of the universe you can be certain of improving, and that's your own self.",
   },
   {
     author: 'Aldous Huxley',
@@ -275,7 +275,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Alfred Sheinwold',
-    text: 'Learn all you can from the mistakes of others. You won\'t have time to make them all yourself.',
+    text: "Learn all you can from the mistakes of others. You won't have time to make them all yourself.",
   },
   {
     author: 'Alfred Tennyson',
@@ -319,7 +319,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Anais Nin',
-    text: 'Life shrinks or expands in proportion to one\'s courage.',
+    text: "Life shrinks or expands in proportion to one's courage.",
   },
   {
     author: 'Anais Nin',
@@ -430,7 +430,7 @@ const quotes: Quote[] = [
     text: 'How we spend our days is, of course, how we spend our lives.',
   },
   {
-    author: 'Anthony D\'Angelo',
+    author: "Anthony D'Angelo",
     text: 'Listen to your intuition. It will tell you everything you need to know.',
   },
   {
@@ -531,7 +531,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Babe Ruth',
-    text: 'Yesterdays home runs don\'t win today\'s games.',
+    text: "Yesterdays home runs don't win today's games.",
   },
   {
     author: 'Baltasar Gracian',
@@ -539,7 +539,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Barack Obama',
-    text: 'If you\'re walking down the right path and you\'re willing to keep walking, eventually you\'ll make progress.',
+    text: "If you're walking down the right path and you're willing to keep walking, eventually you'll make progress.",
   },
   {
     author: 'Barack Obama',
@@ -551,7 +551,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Barbara Baron',
-    text: 'Don\'t wait for your feelings to change to take the action. Take the action and your feelings will change.',
+    text: "Don't wait for your feelings to change to take the action. Take the action and your feelings will change.",
   },
   {
     author: 'Barbara De Angelis',
@@ -563,7 +563,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Ben Sweetland',
-    text: 'We cannot hold a torch to light another\'s path without brightening our own.',
+    text: "We cannot hold a torch to light another's path without brightening our own.",
   },
   {
     author: 'Benjamin Disraeli',
@@ -651,19 +651,19 @@ const quotes: Quote[] = [
   },
   {
     author: 'George Bernard Shaw',
-    text: 'We don\'t stop playing because we grow old; we grow old because we stop playing.',
+    text: "We don't stop playing because we grow old; we grow old because we stop playing.",
   },
   {
     author: 'George Bernard Shaw',
-    text: 'Life isn\'t about finding yourself. Life is about creating yourself.',
+    text: "Life isn't about finding yourself. Life is about creating yourself.",
   },
   {
     author: 'Bernice Reagon',
-    text: 'Life\'s challenges are not supposed to paralyse you, they\'re supposed to help you discover who you are.',
+    text: "Life's challenges are not supposed to paralyse you, they're supposed to help you discover who you are.",
   },
   {
     author: 'Bernice Reagon',
-    text: 'Life\'s challenges are not supposed to paralyze you, they\'re supposed to help you discover who you are.',
+    text: "Life's challenges are not supposed to paralyze you, they're supposed to help you discover who you are.",
   },
   {
     author: 'Bertrand Russell',
@@ -675,7 +675,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Bill Gates',
-    text: 'Success is a lousy teacher. It seduces smart people into thinking they can\'t lose.',
+    text: "Success is a lousy teacher. It seduces smart people into thinking they can't lose.",
   },
   {
     author: 'Billie Armstrong',
@@ -723,7 +723,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Bo Jackson',
-    text: 'Set your goals high, and don\'t stop till you get there.',
+    text: "Set your goals high, and don't stop till you get there.",
   },
   {
     author: 'Bob Newhart',
@@ -755,7 +755,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Brian Tracy',
-    text: 'You can only grow if you\'re willing to feel awkward and uncomfortable when you try something new.',
+    text: "You can only grow if you're willing to feel awkward and uncomfortable when you try something new.",
   },
   {
     author: 'Brian Tracy',
@@ -767,11 +767,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Bruce Garrabrandt',
-    text: 'Creativity doesn\'t wait for that perfect moment. It fashions its own perfect moments out of ordinary ones.',
+    text: "Creativity doesn't wait for that perfect moment. It fashions its own perfect moments out of ordinary ones.",
   },
   {
     author: 'Bruce Lee',
-    text: 'If you spend too much time thinking about a thing, you\'ll never get it done.',
+    text: "If you spend too much time thinking about a thing, you'll never get it done.",
   },
   {
     author: 'Bruce Lee',
@@ -795,7 +795,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Bruce Lee',
-    text: 'I\'m not in this world to live up to your expectations and you\'re not in this world to live up to mine.',
+    text: "I'm not in this world to live up to your expectations and you're not in this world to live up to mine.",
   },
   {
     author: 'Bruce Lee',
@@ -811,7 +811,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Bruce Lee',
-    text: 'If you love life, don\'t waste time, for time is what life is made up of.',
+    text: "If you love life, don't waste time, for time is what life is made up of.",
   },
   {
     author: 'Bruce Lee',
@@ -827,7 +827,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Bruce Lee',
-    text: 'Im not in this world to live up to your expectations and you\'re not in this world to live up to mine.',
+    text: "Im not in this world to live up to your expectations and you're not in this world to live up to mine.",
   },
   {
     author: 'Bruce Lee',
@@ -835,7 +835,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Buckminster Fuller',
-    text: 'There is nothing in a caterpillar that tells you it\'s going to be a butterfly.',
+    text: "There is nothing in a caterpillar that tells you it's going to be a butterfly.",
   },
   {
     author: 'Buckminster Fuller',
@@ -871,7 +871,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Buddha',
-    text: 'In separateness lies the world\'s great misery, in compassion lies the world\'s true strength.',
+    text: "In separateness lies the world's great misery, in compassion lies the world's true strength.",
   },
   {
     author: 'Buddha',
@@ -1067,7 +1067,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Buddha',
-    text: 'What you are is what you have been. What you\'ll be is what you do now.',
+    text: "What you are is what you have been. What you'll be is what you do now.",
   },
   {
     author: 'Byron Pulsifer',
@@ -1099,11 +1099,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Byron Pulsifer',
-    text: 'Transformation doesn\'t take place with a vacuum; instead, it occurs when we are indirectly and directly connected to all those around us.',
+    text: "Transformation doesn't take place with a vacuum; instead, it occurs when we are indirectly and directly connected to all those around us.",
   },
   {
     author: 'Byron Pulsifer',
-    text: 'Your destiny isn\'t just fate; it is how you use your own developed abilities to get what you want.',
+    text: "Your destiny isn't just fate; it is how you use your own developed abilities to get what you want.",
   },
   {
     author: 'Byron Pulsifer',
@@ -1111,7 +1111,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Byron Pulsifer',
-    text: 'Patience is a virtue but you will never ever accomplish anything if you don\'t exercise action over patience.',
+    text: "Patience is a virtue but you will never ever accomplish anything if you don't exercise action over patience.",
   },
   {
     author: 'Byron Pulsifer',
@@ -1143,11 +1143,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Byron Pulsifer',
-    text: 'You can\'t create in a vacuum. Life gives you the material and dreams can propel new beginnings.',
+    text: "You can't create in a vacuum. Life gives you the material and dreams can propel new beginnings.",
   },
   {
     author: 'Byron Pulsifer',
-    text: 'You can\'t trust without risk but neither can you live in a cocoon.',
+    text: "You can't trust without risk but neither can you live in a cocoon.",
   },
   {
     author: 'Byron Pulsifer',
@@ -1171,11 +1171,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Byron Pulsifer',
-    text: 'Adversity isn\'t set against you to fail; adversity is a way to build your character so that you can succeed over and over again through perseverance.',
+    text: "Adversity isn't set against you to fail; adversity is a way to build your character so that you can succeed over and over again through perseverance.",
   },
   {
     author: 'Byron Pulsifer',
-    text: 'Truth isn\'t all about what actually happens but more about how what has happened is interpreted.',
+    text: "Truth isn't all about what actually happens but more about how what has happened is interpreted.",
   },
   {
     author: 'Byron Pulsifer',
@@ -1187,7 +1187,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Byron Pulsifer',
-    text: 'It can\'t be spring if your heart is filled with past failures.',
+    text: "It can't be spring if your heart is filled with past failures.",
   },
   {
     author: 'Byron Pulsifer',
@@ -1203,7 +1203,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Byron Pulsifer',
-    text: 'Complaining doesn\'t change a thing only taking action does.',
+    text: "Complaining doesn't change a thing only taking action does.",
   },
   {
     author: 'Byron Pulsifer',
@@ -1251,11 +1251,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Calvin Coolidge',
-    text: 'I have never been hurt by anything I didn\'t say.',
+    text: "I have never been hurt by anything I didn't say.",
   },
   {
     author: 'Cardinal Retz',
-    text: 'A man who doesn\'t trust himself can never really trust anyone else.',
+    text: "A man who doesn't trust himself can never really trust anyone else.",
   },
   {
     author: 'Carl Bard',
@@ -1343,7 +1343,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Caroline Myss',
-    text: 'You cannot change anything in your life with intention alone, which can become a watered-down, occasional hope that you\'ll get to tomorrow. Intention without action is useless.',
+    text: "You cannot change anything in your life with intention alone, which can become a watered-down, occasional hope that you'll get to tomorrow. Intention without action is useless.",
   },
   {
     author: 'Catherine Pulsifer',
@@ -1415,7 +1415,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Charles Dickens',
-    text: 'Don\'t leave a stone unturned. It\'s always something, to know you have done the most you could.',
+    text: "Don't leave a stone unturned. It's always something, to know you have done the most you could.",
   },
   {
     author: 'Charles Dubois',
@@ -1475,7 +1475,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Chinese proverb',
-    text: 'Talk doesn\'t cook rice.',
+    text: "Talk doesn't cook rice.",
   },
   {
     author: 'Chinese proverb',
@@ -1527,7 +1527,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Chuck Norris',
-    text: 'A lot of times people look at the negative side of what they feel they can\'t do. I always look on the positive side of what I can do.',
+    text: "A lot of times people look at the negative side of what they feel they can't do. I always look on the positive side of what I can do.",
   },
   {
     author: 'Chuck Norris',
@@ -1539,7 +1539,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Cicero',
-    text: 'Gratitude is not only the greatest of virtues, but the paren\'t of all the others.',
+    text: "Gratitude is not only the greatest of virtues, but the paren't of all the others.",
   },
   {
     author: 'Claire Charmont',
@@ -1555,7 +1555,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Colette',
-    text: 'I love my past. I love my present. I\'m not ashamed of what Ive had, and I\'m not sad because I have it no longer.',
+    text: "I love my past. I love my present. I'm not ashamed of what Ive had, and I'm not sad because I have it no longer.",
   },
   {
     author: 'Colette',
@@ -1575,7 +1575,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Confucius',
-    text: 'Think of tomorrow, the past can\'t be mended.',
+    text: "Think of tomorrow, the past can't be mended.",
   },
   {
     author: 'Confucius',
@@ -1631,7 +1631,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Confucius',
-    text: 'When it is obvious that the goals cannot be reached, don\'t adjust the goals, adjust the action steps.',
+    text: "When it is obvious that the goals cannot be reached, don't adjust the goals, adjust the action steps.",
   },
   {
     author: 'Confucius',
@@ -1667,7 +1667,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Confucius',
-    text: 'I want you to be everything that\'s you, deep at the center of your being.',
+    text: "I want you to be everything that's you, deep at the center of your being.",
   },
   {
     author: 'Confucius',
@@ -1731,11 +1731,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Daisaku Ikeda',
-    text: 'What matters is the value we\'ve created in our lives, the people we\'ve made happy and how much we\'ve grown as people.',
+    text: "What matters is the value we've created in our lives, the people we've made happy and how much we've grown as people.",
   },
   {
     author: 'Daisaku Ikeda',
-    text: 'The person who lives life fully, glowing with life\'s energy, is the person who lives a successful life.',
+    text: "The person who lives life fully, glowing with life's energy, is the person who lives a successful life.",
   },
   {
     author: 'Daisaku Ikeda',
@@ -1743,7 +1743,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Daisaku Ikeda',
-    text: 'Genuine sincerity opens people\'s hearts, while manipulation causes them to close.',
+    text: "Genuine sincerity opens people's hearts, while manipulation causes them to close.",
   },
   {
     author: 'Daisaku Ikeda',
@@ -1799,7 +1799,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Dalai Lama',
-    text: 'People take different roads seeking fulfilment and happiness. Just because theyre not on your road doesn\'t mean they\'ve gotten lost.',
+    text: "People take different roads seeking fulfilment and happiness. Just because theyre not on your road doesn't mean they've gotten lost.",
   },
   {
     author: 'Dalai Lama',
@@ -1819,7 +1819,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Dalai Lama',
-    text: 'The greatest antidote to insecurity and the sense of fear is compassion it brings one back to the basis of one\'s inner strength',
+    text: "The greatest antidote to insecurity and the sense of fear is compassion it brings one back to the basis of one's inner strength",
   },
   {
     author: 'Dalai Lama',
@@ -1855,7 +1855,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Dalai Lama',
-    text: 'The greatest antidote to insecurity and the sense of fear is compassion - it brings one back to the basis of one\'s inner strength',
+    text: "The greatest antidote to insecurity and the sense of fear is compassion - it brings one back to the basis of one's inner strength",
   },
   {
     author: 'Dale Carnegie',
@@ -1871,15 +1871,15 @@ const quotes: Quote[] = [
   },
   {
     author: 'Dale Earnhardt',
-    text: 'The winner ain\'t the one with the fastest car it\'s the one who refuses to lose.',
+    text: "The winner ain't the one with the fastest car it's the one who refuses to lose.",
   },
   {
     author: 'Danielle Ingrum',
-    text: 'Give it all you\'ve got because you never know if there\'s going to be a next time.',
+    text: "Give it all you've got because you never know if there's going to be a next time.",
   },
   {
     author: 'Danilo Dolci',
-    text: 'It\'s important to know that words don\'t move mountains. Work, exacting work moves mountains.',
+    text: "It's important to know that words don't move mountains. Work, exacting work moves mountains.",
   },
   {
     author: 'Dave Weinbaum',
@@ -1911,7 +1911,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'David Rockefeller',
-    text: 'Success in business requires training and discipline and hard work. But if you\'re not frightened by these things, the opportunities are just as great today as they ever were.',
+    text: "Success in business requires training and discipline and hard work. But if you're not frightened by these things, the opportunities are just as great today as they ever were.",
   },
   {
     author: 'David Seamans',
@@ -1951,7 +1951,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Dennis Gabor',
-    text: 'The future cannot be predicted, but futures can be invented. It was man\'s ability to invent which has made human society what it is.',
+    text: "The future cannot be predicted, but futures can be invented. It was man's ability to invent which has made human society what it is.",
   },
   {
     author: 'Dennis Kimbro',
@@ -2011,7 +2011,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Doris Mortman',
-    text: 'Until you make peace with who you are, you\'ll never be content with what you have.',
+    text: "Until you make peace with who you are, you'll never be content with what you have.",
   },
   {
     author: 'Tom Brady',
@@ -2027,11 +2027,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Doug Horton',
-    text: 'Be your own hero, it\'s cheaper than a movie ticket.',
+    text: "Be your own hero, it's cheaper than a movie ticket.",
   },
   {
     author: 'Doug Larson',
-    text: 'Wisdom is the reward you get for a lifetime of listening when you\'d have preferred to talk.',
+    text: "Wisdom is the reward you get for a lifetime of listening when you'd have preferred to talk.",
   },
   {
     author: 'Douglas Adams',
@@ -2043,7 +2043,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Dr. Seuss',
-    text: 'Don\'t cry because it\'s over. Smile because it happened.',
+    text: "Don't cry because it's over. Smile because it happened.",
   },
   {
     author: 'E. E. Cummings',
@@ -2083,11 +2083,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Eddie Cantor',
-    text: 'Slow down and enjoy life. It\'s not only the scenery you miss by going too fast you also miss the sense of where you are going and why.',
+    text: "Slow down and enjoy life. It's not only the scenery you miss by going too fast you also miss the sense of where you are going and why.",
   },
   {
     author: 'Eddie Cantor',
-    text: 'Slow down and enjoy life. It\'s not only the scenery you miss by going too fast - you also miss the sense of where you are going and why.',
+    text: "Slow down and enjoy life. It's not only the scenery you miss by going too fast - you also miss the sense of where you are going and why.",
   },
   {
     author: 'Eden Phillpotts',
@@ -2211,7 +2211,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Elizabeth Arden',
-    text: 'I\'m not interested in age. People who tell me their age are silly. You\'re as old as you feel.',
+    text: "I'm not interested in age. People who tell me their age are silly. You're as old as you feel.",
   },
   {
     author: 'Elizabeth Browning',
@@ -2219,7 +2219,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Elizabeth Browning',
-    text: 'Love doesn\'t make the world go round, love is what makes the ride worthwhile.',
+    text: "Love doesn't make the world go round, love is what makes the ride worthwhile.",
   },
   {
     author: 'Elizabeth Browning',
@@ -2235,7 +2235,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Ella Fitzgerald',
-    text: 'It isn\'t where you come from, it\'s where you\'re going that counts.',
+    text: "It isn't where you come from, it's where you're going that counts.",
   },
   {
     author: 'Ella Wilcox',
@@ -2247,7 +2247,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Ellen Gilchrist',
-    text: 'Don\'t ruin the present with the ruined past.',
+    text: "Don't ruin the present with the ruined past.",
   },
   {
     author: 'Ellen Parr',
@@ -2295,7 +2295,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Epictetus',
-    text: 'When you are offended at any man\'s fault, turn to yourself and study your own failings. Then you will forget your anger.',
+    text: "When you are offended at any man's fault, turn to yourself and study your own failings. Then you will forget your anger.",
   },
   {
     author: 'Epictetus',
@@ -2319,7 +2319,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Epictetus',
-    text: 'It\'s not what happens to you, but how you react to it that matters.',
+    text: "It's not what happens to you, but how you react to it that matters.",
   },
   {
     author: 'Epictetus',
@@ -2419,7 +2419,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Frank Crane',
-    text: 'You may be deceived if you trust too much, but you will live in torment if you don\'t trust enough.',
+    text: "You may be deceived if you trust too much, but you will live in torment if you don't trust enough.",
   },
   {
     author: 'Frank Herbert',
@@ -2475,7 +2475,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Frederick Wilcox',
-    text: 'Progress always involves risks. You can\'t steal second base and keep your foot on first.',
+    text: "Progress always involves risks. You can't steal second base and keep your foot on first.",
   },
   {
     author: 'Friedrich von Schiller',
@@ -2527,7 +2527,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'George Allen',
-    text: 'People of mediocre ability sometimes achieve outstanding success because they don\'t know when to quit. Most men succeed because they are determined to.',
+    text: "People of mediocre ability sometimes achieve outstanding success because they don't know when to quit. Most men succeed because they are determined to.",
   },
   {
     author: 'George Bernard Shaw',
@@ -2591,7 +2591,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Gloria Steinem',
-    text: 'If the shoe doesn\'t fit, must we change the foot?',
+    text: "If the shoe doesn't fit, must we change the foot?",
   },
   {
     author: 'Gloria Steinem',
@@ -2635,7 +2635,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'H. Jackson Browne',
-    text: 'Don\'t be afraid to go out on a limb. That\'s where the fruit is.',
+    text: "Don't be afraid to go out on a limb. That's where the fruit is.",
   },
   {
     author: 'H. W. Arnold',
@@ -2791,7 +2791,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Henry Ford',
-    text: 'If you think you can, you can. And if you think you can\'t, you\'re right.',
+    text: "If you think you can, you can. And if you think you can't, you're right.",
   },
   {
     author: 'Henry Ford',
@@ -2827,7 +2827,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Henry Moore',
-    text: 'There is no retirement for an artist, it\'s your way of living so there is no end to it.',
+    text: "There is no retirement for an artist, it's your way of living so there is no end to it.",
   },
   {
     author: 'Henry Reed',
@@ -2911,7 +2911,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Indira Gandhi',
-    text: 'You can\'t shake hands with a clenched fist.',
+    text: "You can't shake hands with a clenched fist.",
   },
   {
     author: 'Ingrid Bergman',
@@ -2959,7 +2959,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Jacob Braude',
-    text: 'Consider how hard it is to change yourself and you\'ll understand what little chance you have in trying to change others.',
+    text: "Consider how hard it is to change yourself and you'll understand what little chance you have in trying to change others.",
   },
   {
     author: 'James Barrie',
@@ -3011,7 +3011,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Janis Joplin',
-    text: 'Don\'t compromise yourself. You are all you\'ve got.',
+    text: "Don't compromise yourself. You are all you've got.",
   },
   {
     author: 'Japanese proverb',
@@ -3051,7 +3051,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Jean-Paul Sartre',
-    text: 'Freedom is what you do with what\'s been done to you.',
+    text: "Freedom is what you do with what's been done to you.",
   },
   {
     author: 'Jessamyn West',
@@ -3079,11 +3079,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Jim Rohn',
-    text: 'If you don\'t design your own life plan, chances are you\'ll fall into someone else\'s plan. And guess what they have planned for you? Not much.',
+    text: "If you don't design your own life plan, chances are you'll fall into someone else's plan. And guess what they have planned for you? Not much.",
   },
   {
     author: 'Jimmy Dean',
-    text: 'I can\'t change the direction of the wind, but I can adjust my sails to always reach my destination.',
+    text: "I can't change the direction of the wind, but I can adjust my sails to always reach my destination.",
   },
   {
     author: 'Joan Didion',
@@ -3095,11 +3095,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Joe Namath',
-    text: 'If you aren\'t going all the way, why go at all?',
+    text: "If you aren't going all the way, why go at all?",
   },
   {
     author: 'Joe Paterno',
-    text: 'Believe deep down in your heart that you\'re destined to do great things.',
+    text: "Believe deep down in your heart that you're destined to do great things.",
   },
   {
     author: 'Johann Wolfgang von Goethe',
@@ -3159,7 +3159,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Johann Wolfgang von Goethe',
-    text: 'The really unhappy person is the one who leaves undone what they can do, and starts doing what they don\'t understand; no wonder they come to grief.',
+    text: "The really unhappy person is the one who leaves undone what they can do, and starts doing what they don't understand; no wonder they come to grief.",
   },
   {
     author: 'Johann Wolfgang von Goethe',
@@ -3183,7 +3183,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'John Barrymore',
-    text: 'Happiness often sneaks in through a door you didn\'t know you left open.',
+    text: "Happiness often sneaks in through a door you didn't know you left open.",
   },
   {
     author: 'John Berry',
@@ -3191,7 +3191,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'John Cleese',
-    text: 'It\'s easier to do trivial things that are urgent than it is to do important things that are not, like thinking. And it\'s also easier to do little things we know we can do than to start on big things that we’re not so sure about.',
+    text: "It's easier to do trivial things that are urgent than it is to do important things that are not, like thinking. And it's also easier to do little things we know we can do than to start on big things that we’re not so sure about.",
   },
   {
     author: 'John De Paola',
@@ -3251,7 +3251,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'John Lennon',
-    text: 'Love is the flower you\'ve got to let grow.',
+    text: "Love is the flower you've got to let grow.",
   },
   {
     author: 'John Lennon',
@@ -3267,7 +3267,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'John Lennon',
-    text: 'You may say I\'m a dreamer, but I\'m not the only one, I hope someday you will join us, and the world will live as one.',
+    text: "You may say I'm a dreamer, but I'm not the only one, I hope someday you will join us, and the world will live as one.",
   },
   {
     author: 'John Lennon',
@@ -3279,7 +3279,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'John Lennon',
-    text: 'Life is what happens to you while you\'re busy making other plans.',
+    text: "Life is what happens to you while you're busy making other plans.",
   },
   {
     author: 'John Lennon',
@@ -3331,7 +3331,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'John Simone',
-    text: 'If you\'re in a bad situation, don\'t worry it\'ll change. If you\'re in a good situation, don\'t worry it\'ll change.',
+    text: "If you're in a bad situation, don't worry it'll change. If you're in a good situation, don't worry it'll change.",
   },
   {
     author: 'John Steinbeck',
@@ -3351,11 +3351,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'John Wooden',
-    text: 'You can\'t let praise or criticism get to you. It\'s a weakness to get caught up in either one.',
+    text: "You can't let praise or criticism get to you. It's a weakness to get caught up in either one.",
   },
   {
     author: 'Jon Kabat-Zinn',
-    text: 'You can\'t stop the waves, but you can learn to surf.',
+    text: "You can't stop the waves, but you can learn to surf.",
   },
   {
     author: 'Jonas Salk',
@@ -3395,7 +3395,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Joyce Brothers',
-    text: 'Trust your hunches. They\'re usually based on facts filed away just below the conscious level.',
+    text: "Trust your hunches. They're usually based on facts filed away just below the conscious level.",
   },
   {
     author: 'Jules Poincare',
@@ -3403,7 +3403,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Julie Morgenstern',
-    text: 'Some people thrive on huge, dramatic change. Some people prefer the slow and steady route. Do what\'s right for you.',
+    text: "Some people thrive on huge, dramatic change. Some people prefer the slow and steady route. Do what's right for you.",
   },
   {
     author: 'Julius Charles Hare',
@@ -3435,7 +3435,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Katherine Mansfield',
-    text: 'Make it a rule of life never to regret and never to look back. Regret is an appalling waste of energy; you can\'t build on it; it\'s only for wallowing in.',
+    text: "Make it a rule of life never to regret and never to look back. Regret is an appalling waste of energy; you can't build on it; it's only for wallowing in.",
   },
   {
     author: 'Kathleen Norris',
@@ -3443,11 +3443,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Ken Robinson',
-    text: 'If you\'re not prepared to be wrong, you\'ll never come up with anything original.',
+    text: "If you're not prepared to be wrong, you'll never come up with anything original.",
   },
   {
     author: 'Ken S. Keyes',
-    text: 'To be upset over what you don\'t have is to waste what you do have.',
+    text: "To be upset over what you don't have is to waste what you do have.",
   },
   {
     author: 'Kenji Miyazawa',
@@ -3463,11 +3463,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Kin Hubbard',
-    text: 'You won\'t skid if you stay in a rut.',
+    text: "You won't skid if you stay in a rut.",
   },
   {
     author: 'Korean proverb',
-    text: 'If you kick a stone in anger, you\'ll hurt your own foot.',
+    text: "If you kick a stone in anger, you'll hurt your own foot.",
   },
   {
     author: 'Lama Yeshe',
@@ -3531,7 +3531,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Lao Tzu',
-    text: 'When you are content to be simply yourself and don\'t compare or compete, everybody will respect you.',
+    text: "When you are content to be simply yourself and don't compare or compete, everybody will respect you.",
   },
   {
     author: 'Lao Tzu',
@@ -3655,7 +3655,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Lawrence Peter',
-    text: 'If you don\'t know where you are going, you will probably end up somewhere else.',
+    text: "If you don't know where you are going, you will probably end up somewhere else.",
   },
   {
     author: 'Lazurus Long',
@@ -3683,7 +3683,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Leo F. Buscaglia',
-    text: 'Don\'t smother each other. No one can grow in the shade.',
+    text: "Don't smother each other. No one can grow in the shade.",
   },
   {
     author: 'Leo Tolstoy',
@@ -3739,7 +3739,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Les Brown',
-    text: 'Shoot for the moon. Even if you miss, you\'ll land among the stars.',
+    text: "Shoot for the moon. Even if you miss, you'll land among the stars.",
   },
   {
     author: 'Lewis B. Smedes',
@@ -3767,7 +3767,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Lisa Alther',
-    text: 'Thats the risk you take if you change: that people you\'ve been involved with won\'t like the new you. But other people who do will come along.',
+    text: "Thats the risk you take if you change: that people you've been involved with won't like the new you. But other people who do will come along.",
   },
   {
     author: 'Lloyd Jones',
@@ -3783,11 +3783,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Lou Holtz',
-    text: 'Ability is what you\'re capable of doing. Motivation determines what you do.Attitude determines how well you do it.',
+    text: "Ability is what you're capable of doing. Motivation determines what you do.Attitude determines how well you do it.",
   },
   {
     author: 'Lou Holtz',
-    text: 'I can\'t believe that God put us on this earth to be ordinary.',
+    text: "I can't believe that God put us on this earth to be ordinary.",
   },
   {
     author: 'Louis Pasteur',
@@ -3799,11 +3799,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Louisa Alcott',
-    text: 'I\'m not afraid of storms, for I\'m learning how to sail my ship.',
+    text: "I'm not afraid of storms, for I'm learning how to sail my ship.",
   },
   {
     author: 'Louisa Alcott',
-    text: 'I\'m not afraid of storms, for Im learning how to sail my ship.',
+    text: "I'm not afraid of storms, for Im learning how to sail my ship.",
   },
   {
     author: 'Louise Hay',
@@ -3827,7 +3827,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'M. Scott Peck',
-    text: 'Until you value yourself, you won\'t value your time. Until you value your time, you won\'t do anything with it.',
+    text: "Until you value yourself, you won't value your time. Until you value your time, you won't do anything with it.",
   },
   {
     author: 'Mabel Newcomber',
@@ -4003,7 +4003,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Marian Edelman',
-    text: 'You\'re not obligated to win. You\'re obligated to keep trying to do the best you can every day.',
+    text: "You're not obligated to win. You're obligated to keep trying to do the best you can every day.",
   },
   {
     author: 'Marian Edelman',
@@ -4039,7 +4039,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Mark Twain',
-    text: 'Always tell the truth. That way, you don\'t have to remember what you said.',
+    text: "Always tell the truth. That way, you don't have to remember what you said.",
   },
   {
     author: 'Mark Twain',
@@ -4103,15 +4103,15 @@ const quotes: Quote[] = [
   },
   {
     author: 'Mary Kay Ash',
-    text: 'Aerodynamically the bumblebee shouldn\'t be able to fly, but the bumblebee doesn\'t know that so it goes on flying anyway.',
+    text: "Aerodynamically the bumblebee shouldn't be able to fly, but the bumblebee doesn't know that so it goes on flying anyway.",
   },
   {
     author: 'Mary Kay Ash',
-    text: 'Those who are blessed with the most talent don\'t necessarily outperform everyone else. It\'s the people with follow-through who excel.',
+    text: "Those who are blessed with the most talent don't necessarily outperform everyone else. It's the people with follow-through who excel.",
   },
   {
     author: 'Mary Kay Ash',
-    text: 'For every failure, there\'s an alternative course of action. You just have to find it. When you come to a roadblock, take a detour.',
+    text: "For every failure, there's an alternative course of action. You just have to find it. When you come to a roadblock, take a detour.",
   },
   {
     author: 'Mary Morrissey',
@@ -4151,7 +4151,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Maya Angelou',
-    text: 'If you don\'t like something, change it. If you can\'t change it, change your attitude.',
+    text: "If you don't like something, change it. If you can't change it, change your attitude.",
   },
   {
     author: 'Maya Angelou',
@@ -4179,7 +4179,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Maya Angelou',
-    text: 'You can\'t use up creativity. The more you use, the more you have.',
+    text: "You can't use up creativity. The more you use, the more you have.",
   },
   {
     author: 'Maya Lin',
@@ -4223,7 +4223,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Mike Ditka',
-    text: 'You\'re never a loser until you quit trying.',
+    text: "You're never a loser until you quit trying.",
   },
   {
     author: 'Mohandas Gandhi',
@@ -4259,7 +4259,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Morris West',
-    text: 'If you spend your whole life waiting for the storm, you\'ll never enjoy the sunshine.',
+    text: "If you spend your whole life waiting for the storm, you'll never enjoy the sunshine.",
   },
   {
     author: 'Mortimer Adler',
@@ -4283,7 +4283,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Mother Teresa',
-    text: 'If you can\'t feed a hundred people, then feed just one.',
+    text: "If you can't feed a hundred people, then feed just one.",
   },
   {
     author: 'Mother Teresa',
@@ -4359,7 +4359,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Napoleon Hill',
-    text: 'Don\'t wait. The time will never be just right.',
+    text: "Don't wait. The time will never be just right.",
   },
   {
     author: 'Napoleon Hill',
@@ -4495,7 +4495,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Nora Roberts',
-    text: 'If you don\'t go after what you want, you\'ll never have it. If you don\'t ask, the answer is always no. If you don\'t step forward, you\'re always in the same place.',
+    text: "If you don't go after what you want, you'll never have it. If you don't ask, the answer is always no. If you don't step forward, you're always in the same place.",
   },
   {
     author: 'Norman Cousins',
@@ -4559,7 +4559,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Oprah Winfrey',
-    text: 'I don\'t believe in failure. It is not failure if you enjoyed the process.',
+    text: "I don't believe in failure. It is not failure if you enjoyed the process.",
   },
   {
     author: 'Oprah Winfrey',
@@ -4571,7 +4571,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Oprah Winfrey',
-    text: 'Although there may be tragedy in your life, there\'s always a possibility to triumph. It doesn\'t matter who you are, where you come from. The ability to triumph begins with you. Always.',
+    text: "Although there may be tragedy in your life, there's always a possibility to triumph. It doesn't matter who you are, where you come from. The ability to triumph begins with you. Always.",
   },
   {
     author: 'Oprah Winfrey',
@@ -4579,7 +4579,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Oprah Winfrey',
-    text: 'I don\'t believe in failure. It\'s not failure if you enjoyed the process.',
+    text: "I don't believe in failure. It's not failure if you enjoyed the process.",
   },
   {
     author: 'Oprah Winfrey',
@@ -4587,7 +4587,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Oprah Winfrey',
-    text: 'Don\'t settle for a relationship that won\'t let you be yourself.',
+    text: "Don't settle for a relationship that won't let you be yourself.",
   },
   {
     author: 'Orison Marden',
@@ -4659,7 +4659,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Pablo Picasso',
-    text: 'He can who thinks he can, and he can\'t who thinks he can\'t. This is an inexorable, indisputable law.',
+    text: "He can who thinks he can, and he can't who thinks he can't. This is an inexorable, indisputable law.",
   },
   {
     author: 'Pablo Picasso',
@@ -4695,7 +4695,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Paul Graham',
-    text: 'The most dangerous way to lose time is not to spend it having fun, but to spend it doing fake work. When you spend time having fun, you know you\'re being self-indulgent.',
+    text: "The most dangerous way to lose time is not to spend it having fun, but to spend it doing fake work. When you spend time having fun, you know you're being self-indulgent.",
   },
   {
     author: 'Paul Tillich',
@@ -4739,7 +4739,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Pema Chodron',
-    text: 'When you begin to touch your heart or let your heart be touched, you begin to discover that it\'s bottomless.',
+    text: "When you begin to touch your heart or let your heart be touched, you begin to discover that it's bottomless.",
   },
   {
     author: 'Pema Chodron',
@@ -4763,7 +4763,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Pema Chodron',
-    text: 'It isn\'t what happens to us that causes us to suffer; it\'s what we say to ourselves about what happens.',
+    text: "It isn't what happens to us that causes us to suffer; it's what we say to ourselves about what happens.",
   },
   {
     author: 'Percy Shelley',
@@ -4887,7 +4887,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Rahul Dravid',
-    text: 'You don\'t play for revenge. You play for respect and pride',
+    text: "You don't play for revenge. You play for respect and pride",
   },
   {
     author: 'Rainer Maria Rilke',
@@ -5047,7 +5047,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Ralph Marston',
-    text: 'Let go of your attachment to being right, and suddenly your mind is more open. You\'re able to benefit from the unique viewpoints of others, without being crippled by your own judgement.',
+    text: "Let go of your attachment to being right, and suddenly your mind is more open. You're able to benefit from the unique viewpoints of others, without being crippled by your own judgement.",
   },
   {
     author: 'Ralph Waldo Emerson',
@@ -5111,7 +5111,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Richard Bach',
-    text: 'To bring anything into your life, imagine that it\'s already there.',
+    text: "To bring anything into your life, imagine that it's already there.",
   },
   {
     author: 'Richard Bach',
@@ -5139,7 +5139,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Richard Bach',
-    text: 'If you love someone, set them free. If they come back they\'re yours; if they don\'t they never were.',
+    text: "If you love someone, set them free. If they come back they're yours; if they don't they never were.",
   },
   {
     author: 'Richard Bach',
@@ -5147,15 +5147,15 @@ const quotes: Quote[] = [
   },
   {
     author: 'Richard Bach',
-    text: 'Can miles truly separate you from friends... If you want to be with someone you love, aren\'t you already there?',
+    text: "Can miles truly separate you from friends... If you want to be with someone you love, aren't you already there?",
   },
   {
     author: 'Richard Bach',
-    text: 'Don\'t turn away from possible futures before you\'re certain you don\'t have anything to learn from them.',
+    text: "Don't turn away from possible futures before you're certain you don't have anything to learn from them.",
   },
   {
     author: 'Richard Bach',
-    text: 'Don\'t believe what your eyes are telling you. All they show is limitation. Look with your understanding, find out what you already know, and you\'ll see the way to fly.',
+    text: "Don't believe what your eyes are telling you. All they show is limitation. Look with your understanding, find out what you already know, and you'll see the way to fly.",
   },
   {
     author: 'Richard Bach',
@@ -5215,7 +5215,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Richard Bach',
-    text: 'Don\'t be dismayed by good-byes. A farewell is necessary before you can meet again. And meeting again, after moments or lifetimes, is certain for those who are friends.',
+    text: "Don't be dismayed by good-byes. A farewell is necessary before you can meet again. And meeting again, after moments or lifetimes, is certain for those who are friends.",
   },
   {
     author: 'Richard Bach',
@@ -5223,7 +5223,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Richard Bach',
-    text: 'Argue for your limitations, and sure enough they\'re yours.',
+    text: "Argue for your limitations, and sure enough they're yours.",
   },
   {
     author: 'Richard Evans',
@@ -5271,7 +5271,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Robert Fulghum',
-    text: 'Peace is not something you wish for. It\'s something you make, something you do, something you are, and something you give away.',
+    text: "Peace is not something you wish for. It's something you make, something you do, something you are, and something you give away.",
   },
   {
     author: 'Robert Fulghum',
@@ -5283,7 +5283,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Robert Heller',
-    text: 'Never ignore a gut feeling, but never believe that it\'s enough.',
+    text: "Never ignore a gut feeling, but never believe that it's enough.",
   },
   {
     author: 'Robert Kennedy',
@@ -5299,7 +5299,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Robert M. Pirsig',
-    text: 'The place to improve the world is first in one\'s own heart and head and hands.',
+    text: "The place to improve the world is first in one's own heart and head and hands.",
   },
   {
     author: 'Robert McKain',
@@ -5307,7 +5307,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Robert Orben',
-    text: 'Don\'t think of it as failure. Think of it as time-released success.',
+    text: "Don't think of it as failure. Think of it as time-released success.",
   },
   {
     author: 'Robert Pirsig',
@@ -5319,7 +5319,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Robert Schuller',
-    text: 'Failure doesn\'t mean you are a failure it just means you haven\'t succeeded yet.',
+    text: "Failure doesn't mean you are a failure it just means you haven't succeeded yet.",
   },
   {
     author: 'Robert Southey',
@@ -5327,7 +5327,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Robert Stevenson',
-    text: 'Don\'t judge each day by the harvest you reap but by the seeds you plant.',
+    text: "Don't judge each day by the harvest you reap but by the seeds you plant.",
   },
   {
     author: 'Robert Stevenson',
@@ -5335,7 +5335,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Robert Stevenson',
-    text: 'Don\'t judge each day by the harvest you reap but by the seeds that you plant.',
+    text: "Don't judge each day by the harvest you reap but by the seeds that you plant.",
   },
   {
     author: 'Rodin',
@@ -5379,7 +5379,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Sam Levenson',
-    text: 'It\'s so simple to be wise. Just think of something stupid to say and then don\'t say it.',
+    text: "It's so simple to be wise. Just think of something stupid to say and then don't say it.",
   },
   {
     author: 'Sam Rayburn',
@@ -5399,7 +5399,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Satchel Paige',
-    text: 'Don\'t look back. Something might be gaining on you.',
+    text: "Don't look back. Something might be gaining on you.",
   },
   {
     author: 'Satya Nadella',
@@ -5479,7 +5479,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Sinvyest Tan',
-    text: 'Don\'t frown because you never know who is falling in love with your smile.',
+    text: "Don't frown because you never know who is falling in love with your smile.",
   },
   {
     author: 'Socrates',
@@ -5527,7 +5527,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Sophocles',
-    text: 'Ignorant men don\'t know what good they hold in their hands until they\'ve flung it away.',
+    text: "Ignorant men don't know what good they hold in their hands until they've flung it away.",
   },
   {
     author: 'Sophocles',
@@ -5555,7 +5555,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Stephen Kaggwa',
-    text: 'Try and fail, but don\'t fail to try.',
+    text: "Try and fail, but don't fail to try.",
   },
   {
     author: 'Stephen Sigmund',
@@ -5675,7 +5675,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Thich Nhat Hanh',
-    text: 'To be beautiful means to be yourself. You don\'t need to be accepted by others. You need to accept yourself.',
+    text: "To be beautiful means to be yourself. You don't need to be accepted by others. You need to accept yourself.",
   },
   {
     author: 'Thomas Carlyle',
@@ -5711,7 +5711,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Thomas Edison',
-    text: 'Many of life\'s failures are people who did not realize how close they were to success when they gave up.',
+    text: "Many of life's failures are people who did not realize how close they were to success when they gave up.",
   },
   {
     author: 'Thomas Edison',
@@ -5735,15 +5735,15 @@ const quotes: Quote[] = [
   },
   {
     author: 'Thomas Jefferson',
-    text: 'Do you want to know who you are? Don\'t ask. Act! Action will delineate and define you.',
+    text: "Do you want to know who you are? Don't ask. Act! Action will delineate and define you.",
   },
   {
     author: 'Thomas Jefferson',
-    text: 'I\'m a great believer in luck and I find the harder I work, the more I have of it.',
+    text: "I'm a great believer in luck and I find the harder I work, the more I have of it.",
   },
   {
     author: 'Thomas Jefferson',
-    text: 'Don\'t talk about what you have done or what you are going to do.',
+    text: "Don't talk about what you have done or what you are going to do.",
   },
   {
     author: 'Thomas Jefferson',
@@ -5839,7 +5839,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Tony Robbins',
-    text: 'If you do what you\'ve always done, you\'ll get what youve always gotten.',
+    text: "If you do what you've always done, you'll get what youve always gotten.",
   },
   {
     author: 'Tony Robbins',
@@ -5911,15 +5911,15 @@ const quotes: Quote[] = [
   },
   {
     author: 'Victoria Holt',
-    text: 'Never regret. If it\'s good, it\'s wonderful. If it\'s bad, it\'s experience.',
+    text: "Never regret. If it's good, it's wonderful. If it's bad, it's experience.",
   },
   {
     author: 'Vince Lombardi',
-    text: 'If you\'ll not settle for anything less than your best, you will be amazed at what you can accomplish in your lives.',
+    text: "If you'll not settle for anything less than your best, you will be amazed at what you can accomplish in your lives.",
   },
   {
     author: 'Vince Lombardi',
-    text: 'Leaders aren\'t born they are made. And they are made just like anything else, through hard work. And that\'s the price well have to pay to achieve that goal, or any goal.',
+    text: "Leaders aren't born they are made. And they are made just like anything else, through hard work. And that's the price well have to pay to achieve that goal, or any goal.",
   },
   {
     author: 'Vincent Lombardi',
@@ -5999,11 +5999,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Walter Cronkite',
-    text: 'I can\'t imagine a person becoming a success who doesn\'t give this game of life everything hes got.',
+    text: "I can't imagine a person becoming a success who doesn't give this game of life everything hes got.",
   },
   {
     author: 'Walter Linn',
-    text: 'It is surprising what a man can do when he has to, and how little most men will do when they don\'t have to.',
+    text: "It is surprising what a man can do when he has to, and how little most men will do when they don't have to.",
   },
   {
     author: 'Walter Lippmann',
@@ -6019,7 +6019,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Wayne Dyer',
-    text: 'You\'ll see it when you believe it.',
+    text: "You'll see it when you believe it.",
   },
   {
     author: 'Wayne Dyer',
@@ -6043,7 +6043,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Wayne Dyer',
-    text: 'Be miserable. Or motivate yourself. Whatever has to be done, it\'s always your choice.',
+    text: "Be miserable. Or motivate yourself. Whatever has to be done, it's always your choice.",
   },
   {
     author: 'Wayne Dyer',
@@ -6067,7 +6067,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Wayne Dyer',
-    text: 'When you dance, your purpose is not to get to a certain place on the floor. It\'s to enjoy each step along the way.',
+    text: "When you dance, your purpose is not to get to a certain place on the floor. It's to enjoy each step along the way.",
   },
   {
     author: 'Wayne Dyer',
@@ -6083,7 +6083,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Wayne Dyer',
-    text: 'You can\'t choose up sides on a round world.',
+    text: "You can't choose up sides on a round world.",
   },
   {
     author: 'Wayne Dyer',
@@ -6099,7 +6099,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Wayne Dyer',
-    text: 'You cannot be lonely if you like the person you\'re alone with.',
+    text: "You cannot be lonely if you like the person you're alone with.",
   },
   {
     author: 'Wayne Dyer',
@@ -6215,7 +6215,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'William Saroyan',
-    text: 'Good people are good because they\'ve come to wisdom through failure. We get very little wisdom from success, you know.',
+    text: "Good people are good because they've come to wisdom through failure. We get very little wisdom from success, you know.",
   },
   {
     author: 'William Scolavino',
@@ -6311,7 +6311,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Winston Churchill',
-    text: 'You have enemies? Good. That means you\'ve stood up for something, sometime in your life.',
+    text: "You have enemies? Good. That means you've stood up for something, sometime in your life.",
   },
   {
     author: 'Winston Churchill',
@@ -6375,7 +6375,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Ymber Delecto',
-    text: 'The time you think you\'re missing, misses you too.',
+    text: "The time you think you're missing, misses you too.",
   },
   {
     author: 'Yoda',
@@ -6391,11 +6391,11 @@ const quotes: Quote[] = [
   },
   {
     author: 'Yogi Berra',
-    text: 'You got to be careful if you don\'t know where you\'re going, because you might not get there.',
+    text: "You got to be careful if you don't know where you're going, because you might not get there.",
   },
   {
     author: 'Zadok Rabinowitz',
-    text: 'A man\'s dreams are an index to his greatness.',
+    text: "A man's dreams are an index to his greatness.",
   },
   {
     author: 'Zig Ziglar',
@@ -6435,7 +6435,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Diogenes of Sinope',
-    text: 'A philosopher named Aristippus, who had quite willingly sucked up to Dionysus and won himself a spot at his court, saw Diogenes cooking lentils for a meal. If you would only learn to compliment Dionysus, you wouldn\'t have to live on lentils. Diogenes replied, But if you would only learn to live on lentils, you wouldn\'t have to flatter Dionysus.',
+    text: "A philosopher named Aristippus, who had quite willingly sucked up to Dionysus and won himself a spot at his court, saw Diogenes cooking lentils for a meal. If you would only learn to compliment Dionysus, you wouldn't have to live on lentils. Diogenes replied, But if you would only learn to live on lentils, you wouldn't have to flatter Dionysus.",
   },
   {
     author: 'Diogenes',
@@ -6459,7 +6459,7 @@ const quotes: Quote[] = [
   },
   {
     author: 'Diogenes',
-    text: 'The art of being a slave is to rule one\'s master.',
+    text: "The art of being a slave is to rule one's master.",
   },
   {
     author: 'Epictetus',

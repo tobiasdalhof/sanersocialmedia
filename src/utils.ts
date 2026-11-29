@@ -38,7 +38,7 @@ export function waitForElement(
 ): Promise<HTMLElement | null> {
   const { timeoutMs = 1000 } = options
 
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     let timeoutId: number
 
     // Check if the element already exists
@@ -76,8 +76,7 @@ export function hasDarkBackground(element: HTMLElement): boolean {
     const color = findBackgroundColor(element)
     const colorObj = Color(color)
     return colorObj.isDark()
-  }
-  catch {
+  } catch {
     return false
   }
 }
@@ -107,7 +106,7 @@ function findBackgroundColor(element: HTMLElement): string {
 }
 
 export function mute(parent: HTMLElement) {
-  parent.querySelectorAll<HTMLVideoElement | HTMLAudioElement>('video, audio').forEach((element) => {
+  parent.querySelectorAll<HTMLVideoElement | HTMLAudioElement>('video, audio').forEach(element => {
     element.muted = true
     element.pause()
   })

@@ -16,7 +16,7 @@ async function init(url: URL) {
     return
   }
 
-  const store = await chrome.storage.sync.get() as Store
+  const store = (await chrome.storage.sync.get()) as Store
   if (!store.userConfig) {
     return
   }

@@ -11,4 +11,17 @@ import x from './x'
 import youtube from './youtube'
 import youtubeMobile from './youtube-mobile'
 
-export { facebook, github, hackernews, instagram, linkedin, pinterest, reddit, tiktok, twitch, x, youtube, youtubeMobile }
+export {
+  facebook,
+  github,
+  hackernews,
+  instagram,
+  linkedin,
+  pinterest,
+  reddit,
+  tiktok,
+  twitch,
+  x,
+  youtube,
+  youtubeMobile,
+}

@@ -40,12 +40,8 @@
       ],
       "all_frames": true,
       "run_at": "document_start",
-      "js": [
-        "content.js"
-      ],
-      "css": [
-        "content.css"
-      ]
+      "js": ["content.js"],
+      "css": ["content.css"]
     }
   ],
   "background": {
@@ -58,17 +54,11 @@
   "action": {
     "default_popup": "popup/index.html"
   },
-  "permissions": [
-    "storage"
-  ],
+  "permissions": ["storage"],
   "web_accessible_resources": [
     {
-      "resources": [
-        "options/index.html"
-      ],
-      "matches": [
-        "<all_urls>"
-      ]
+      "resources": ["options/index.html"],
+      "matches": ["<all_urls>"]
     }
   ]
 }

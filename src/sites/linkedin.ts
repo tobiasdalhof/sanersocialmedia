@@ -17,20 +17,21 @@ const linkedin = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('div[data-testid="mainFeed"]').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('div[data-testid="mainFeed"]').then(container => {
+          if (!container) {
+            return
+          }
+          mute(container)
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.paddingTop = '10px'
-        container.before(widget)
-      }),
+          widget.style.paddingTop = '10px'
+          container.before(widget)
+        }),
     }),
     new SiteAction({
       name: chrome.i18n.getMessage('blockSidebarFeed'),
@@ -41,19 +42,20 @@ const linkedin = new Site({
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('.scaffold-layout__aside .feed-follows-module').then((container) => {
-        if (!container) {
-          return
-        }
+      manipulateDom: ({ siteAction }) =>
+        waitForElement('.scaffold-layout__aside .feed-follows-module').then(container => {
+          if (!container) {
+            return
+          }
 
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
+          const widget = siteAction.createWidget(container)
+          if (!widget) {
+            return
+          }
 
-        widget.style.padding = '20px'
-        container.after(widget)
-      }),
+          widget.style.padding = '20px'
+          container.after(widget)
+        }),
     }),
   ],
 })
