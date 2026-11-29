@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 .pnpm-store
+.playwright-mcp
 
 # Editor directories and files
 !.vscode/extensions.json
