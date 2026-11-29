@@ -4,6 +4,8 @@
     "lib": ["ESNext", "DOM"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
     "paths": {
       "~/*": ["./src/*"]
     },

@@ -32,10 +32,10 @@ export async function toggleUserConfigKey(key: UserConfigKey) {
 
 export async function getSnoozeMinutes() {
   const result = await chrome.storage.sync.get(['snoozeMinutes'])
-  return (result.snoozeMinutes as number) ?? 5
+  return (result.snoozeMinutes as number | '') ?? 5
 }
 
-export function setSnoozeMinutes(minutes: number) {
+export function setSnoozeMinutes(minutes: number | '') {
   return chrome.storage.sync.set({ snoozeMinutes: minutes })
 }
 

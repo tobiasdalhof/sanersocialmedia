@@ -1,6 +1,5 @@
 import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
-import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
 const src = resolve(import.meta.dirname, 'src')
@@ -9,7 +8,7 @@ export default defineConfig({
   root: src,
   publicDir: resolve(import.meta.dirname, 'extension'),
   resolve: { alias: { '~': src } },
-  plugins: [vue(), tailwindcss()],
+  plugins: [tailwindcss()],
   builder: {
     async buildApp(builder) {
       // Build only the extension targets. Vite's default app build also tries
