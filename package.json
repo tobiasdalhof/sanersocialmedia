@@ -8,14 +8,11 @@
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run format:check && npm run typecheck",
+    "check": "pnpm run lint && pnpm run format:check && pnpm run typecheck",
     "dev": "pnpm run clean && vite build --watch",
     "build": "pnpm run clean && vite build",
     "zip": "pnpm run build && 7z a extension.zip \"./dist/*\"",
     "clean": "node scripts/clean.js"
-  },
-  "dependencies": {
-    "preact": "^11.2.0"
   },
   "devDependencies": {
     "@dalhof/oxc-config": "^0.1.4",
@@ -27,9 +24,10 @@
     "color": "^5.0.3",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
+    "preact": "^11.2.0",
     "super-tiny-icons": "^0.6.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vite": "^8.4.0"
   }
 }
