@@ -12,7 +12,7 @@
     "dev": "pnpm run clean && vite build --watch",
     "build": "pnpm run clean && vite build",
     "zip": "pnpm run build && 7z a extension.zip \"./dist/*\"",
-    "clean": "node scripts/clean.js"
+    "clean": "node scripts/clean.mjs"
   },
   "devDependencies": {
     "@dalhof/oxc-config": "^0.1.4",
