@@ -1,13 +1,8 @@
-import {
-  checkSnoozed,
-  getSnoozedUntilTimestamp,
-  openOptionsPage,
-  setSnoozedUntilTimestamp,
-} from '~/chrome'
+import { checkSnoozed, getSnoozeUntilUnix, setSnoozeUntilUnix } from '~/settings'
 
 chrome.runtime.onInstalled.addListener(details => {
   if (details.reason === 'install') {
-    openOptionsPage()
+    chrome.runtime.openOptionsPage()
   }
 })
 
@@ -15,11 +10,11 @@ let snoozeInterval: NodeJS.Timeout
 
 async function snoozeTick() {
   const now = Date.now()
-  const until = await getSnoozedUntilTimestamp()
+  const until = await getSnoozeUntilUnix()
   const diff = until - now
 
   if (diff <= 0) {
-    await setSnoozedUntilTimestamp(0)
+    await setSnoozeUntilUnix(0)
     return
   }
 

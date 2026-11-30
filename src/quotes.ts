@@ -1,4 +1,7 @@
-import type { Quote } from './types'
+interface Quote {
+  author: string
+  text: string
+}
 
 const quotes: Quote[] = [
   {

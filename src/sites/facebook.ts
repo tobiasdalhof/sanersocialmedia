@@ -1,40 +1,38 @@
 import logoSvg from 'super-tiny-icons/images/svg/facebook.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
+import { defineSite } from '~/site'
 import { mute, waitForElement } from '~/utils'
 
 const selectors = 'div[role="feed"], #ssrb_feed_start + div, .x1hc1fzr.x1unhpq9.x6o7n8i'
 
-const facebook = new Site({
+export default defineSite({
+  id: 'facebook',
   logoSvg,
   name: 'Facebook',
-  validateUrl: url => url.host.replace('www.', '') === 'facebook.com',
-  siteActions: [
-    new SiteAction({
+  matches: url => url.host.replace('www.', '') === 'facebook.com',
+  modifications: [
+    {
+      id: 'home-feed',
       name: 'Block home feed',
-      validateUrl: url => url.pathname === '/',
-      requiredUserConfigKey: UserConfigKey.FacebookHomeFeed,
-      injectCss: `
+      matches: url => url.pathname === '/',
+      css: `
         ${selectors} {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement(selectors).then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
+      async update({ createWidget, signal }) {
+        const container = await waitForElement(selectors)
+        if (!container || signal.aborted) {
+          return
+        }
+        mute(container)
 
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-          container.after(widget)
-        }),
-    }),
+        container.after(widget)
+      },
+    },
   ],
 })
-
-export default facebook

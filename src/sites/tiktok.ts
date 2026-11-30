@@ -1,40 +1,40 @@
 import logoSvg from 'super-tiny-icons/images/svg/tiktok.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
+import { defineSite } from '~/site'
 import { mute, waitForElement } from '~/utils'
 
-const tiktok = new Site({
+export default defineSite({
+  id: 'tiktok',
   logoSvg,
   name: 'TikTok',
-  validateUrl: url => url.host.replace('www.', '') === 'tiktok.com',
-  siteActions: [
-    new SiteAction({
+  matches: url => url.host.replace('www.', '') === 'tiktok.com',
+  modifications: [
+    {
+      id: 'home-feed',
       name: 'Block home feed',
-      validateUrl: url => url.pathname === '/',
-      requiredUserConfigKey: UserConfigKey.TikTokHomeFeed,
-      injectCss: `
+      matches: url => url.pathname === '/',
+      css: `
         [data-e2e="recommend-list-item-container"] {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('[data-e2e="recommend-list-item-container"]').then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
-          const widget = siteAction.createWidget(container)
-          if (widget) {
-            widget.style.padding = '40px'
-            container.before(widget)
-          }
-        }),
-    }),
-    new SiteAction({
+      async update({ createWidget, signal }) {
+        const container = await waitForElement('[data-e2e="recommend-list-item-container"]')
+        if (!container || signal.aborted) {
+          return
+        }
+        mute(container)
+        const widget = createWidget(container)
+        if (widget) {
+          widget.style.padding = '40px'
+          container.before(widget)
+        }
+      },
+    },
+    {
+      id: 'video-comments',
       name: 'Block video comments',
-      validateUrl: url => url.pathname.includes('/video/'),
-      requiredUserConfigKey: UserConfigKey.TikTokVideoComments,
-      injectCss: `
+      matches: url => url.pathname.includes('/video/'),
+      css: `
         .e1vrjtg50,
         .e1395o4f9 {
           opacity: 0!important;
@@ -42,13 +42,13 @@ const tiktok = new Site({
           overflow: hidden!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => {
+      update({ createWidget }) {
         waitForElement('.e178qcw44').then(container => {
           if (!container) {
             return
           }
 
-          const widget = siteAction.createWidget(container)
+          const widget = createWidget(container)
           if (!widget) {
             return
           }
@@ -61,7 +61,7 @@ const tiktok = new Site({
             return
           }
 
-          const widget = siteAction.createWidget(container)
+          const widget = createWidget(container)
           if (!widget) {
             return
           }
@@ -70,8 +70,6 @@ const tiktok = new Site({
           container.before(widget)
         })
       },
-    }),
+    },
   ],
 })
-
-export default tiktok

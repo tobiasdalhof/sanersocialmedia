@@ -1,89 +1,57 @@
+import type { ModificationContext } from '~/site'
 import logoSvg from 'super-tiny-icons/images/svg/instagram.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
+import { defineSite } from '~/site'
 import { mute, waitForElement } from '~/utils'
 
-const instagram = new Site({
+const feedSelector = 'main[role=main]'
+const feedCss = `
+  ${feedSelector} > :not([data-sanersocialmedia-widget]) {
+    display: none!important;
+  }
+`
+
+async function updateFeed({ createWidget, signal }: ModificationContext) {
+  const container = await waitForElement(feedSelector)
+  if (!container || signal.aborted) {
+    return
+  }
+  mute(container)
+
+  const widget = createWidget(container)
+  if (!widget) {
+    return
+  }
+
+  widget.style.padding = '25px 50px'
+  container.appendChild(widget)
+}
+
+export default defineSite({
+  id: 'instagram',
   logoSvg,
   name: 'Instagram',
-  validateUrl: url => url.host.replace('www.', '') === 'instagram.com',
-  siteActions: [
-    new SiteAction({
+  matches: url => url.host.replace('www.', '') === 'instagram.com',
+  modifications: [
+    {
+      id: 'home-feed',
       name: 'Block home feed',
-      validateUrl: url => ['/'].includes(url.pathname),
-      requiredUserConfigKey: UserConfigKey.InstagramHomeFeed,
-      injectCss: `
-        main[role=main] > :not([data-sanersocialmedia-widget]) {
-          display: none!important;
-        }
-      `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('main[role=main]').then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
-
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
-
-          widget.style.padding = '25px 50px'
-          container.appendChild(widget)
-        }),
-    }),
-    new SiteAction({
+      matches: url => ['/'].includes(url.pathname),
+      css: feedCss,
+      update: updateFeed,
+    },
+    {
+      id: 'explore',
       name: 'Block /explore feed',
-      validateUrl: url => ['/explore', '/explore/'].includes(url.pathname),
-      requiredUserConfigKey: UserConfigKey.InstagramExplore,
-      injectCss: `
-        main[role=main] > :not([data-sanersocialmedia-widget]) {
-          display: none!important;
-        }
-      `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('main[role=main]').then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
-
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
-
-          widget.style.padding = '25px 50px'
-          container.appendChild(widget)
-        }),
-    }),
-    new SiteAction({
+      matches: url => ['/explore', '/explore/'].includes(url.pathname),
+      css: feedCss,
+      update: updateFeed,
+    },
+    {
+      id: 'reels',
       name: 'Block /reels feed',
-      validateUrl: url => url.pathname.includes('/reels'),
-      requiredUserConfigKey: UserConfigKey.InstagramReels,
-      injectCss: `
-        main[role=main] > :not([data-sanersocialmedia-widget]) {
-          display: none!important;
-        }
-      `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('main[role=main]').then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
-
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
-
-          widget.style.padding = '25px 50px'
-          container.appendChild(widget)
-        }),
-    }),
+      matches: url => url.pathname.includes('/reels'),
+      css: feedCss,
+      update: updateFeed,
+    },
   ],
 })
-
-export default instagram

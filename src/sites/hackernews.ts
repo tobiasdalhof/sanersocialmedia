@@ -1,85 +1,61 @@
+import type { ModificationContext } from '~/site'
 import logoSvg from 'super-tiny-icons/images/svg/hackernews.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
+import { defineSite } from '~/site'
 import { waitForElement } from '~/utils'
 
-const hackernews = new Site({
+const feedContainerSelector = '#hnmain > tbody > tr:nth-child(3) > td'
+const hideHomeFeedCss = `
+  ${feedContainerSelector} > table {
+    display: none!important;
+  }
+`
+const hideFeedChildrenCss = `
+  ${feedContainerSelector} > :not([data-sanersocialmedia-widget]) {
+    display: none!important;
+  }
+`
+
+async function updateFeed({ createWidget }: ModificationContext) {
+  const container = await waitForElement(feedContainerSelector)
+  if (!container) {
+    return
+  }
+
+  const widget = createWidget(container)
+  if (!widget) {
+    return
+  }
+
+  widget.style.padding = '25px'
+  container.appendChild(widget)
+}
+
+export default defineSite({
+  id: 'hacker-news',
   logoSvg,
   name: 'Hacker News',
-  validateUrl: url => url.host === 'news.ycombinator.com',
-  siteActions: [
-    new SiteAction({
+  matches: url => url.host === 'news.ycombinator.com',
+  modifications: [
+    {
+      id: 'home-feed',
       name: 'Block home feed',
-      validateUrl: url => ['/', '/news'].includes(url.pathname),
-      requiredUserConfigKey: UserConfigKey.HackerNewsHomeFeed,
-      injectCss: `
-        #hnmain > tbody > tr:nth-child(3) > td > table {
-          display: none!important;
-        }
-      `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('#hnmain > tbody > tr:nth-child(3) > td').then(container => {
-          if (!container) {
-            return
-          }
-
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
-
-          widget.style.padding = '25px'
-          container.appendChild(widget)
-        }),
-    }),
-    new SiteAction({
+      matches: url => ['/', '/news'].includes(url.pathname),
+      css: hideHomeFeedCss,
+      update: updateFeed,
+    },
+    {
+      id: 'newest-feed',
       name: 'Block /newest feed',
-      validateUrl: url => url.pathname === '/newest',
-      requiredUserConfigKey: UserConfigKey.HackerNewsNewestFeed,
-      injectCss: `
-        #hnmain > tbody > tr:nth-child(3) > td > :not([data-sanersocialmedia-widget]) {
-          display: none!important;
-        }
-      `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('#hnmain > tbody > tr:nth-child(3) > td').then(container => {
-          if (!container) {
-            return
-          }
-
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
-
-          widget.style.padding = '25px'
-          container.appendChild(widget)
-        }),
-    }),
-    new SiteAction({
+      matches: url => url.pathname === '/newest',
+      css: hideFeedChildrenCss,
+      update: updateFeed,
+    },
+    {
+      id: 'front-feed',
       name: 'Block /front feed',
-      validateUrl: url => url.pathname === '/front',
-      requiredUserConfigKey: UserConfigKey.HackerNewsFrontFeed,
-      injectCss: `
-        #hnmain > tbody > tr:nth-child(3) > td > :not([data-sanersocialmedia-widget]) {
-          display: none!important;
-        }
-      `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('#hnmain > tbody > tr:nth-child(3) > td').then(container => {
-          if (!container) {
-            return
-          }
-
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
-          widget.style.padding = '25px'
-          container.appendChild(widget)
-        }),
-    }),
+      matches: url => url.pathname === '/front',
+      css: hideFeedChildrenCss,
+      update: updateFeed,
+    },
   ],
 })
-
-export default hackernews

@@ -1,63 +1,61 @@
 import logoSvg from 'super-tiny-icons/images/svg/linkedin.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
+import { defineSite } from '~/site'
 import { mute, waitForElement } from '~/utils'
 
-const linkedin = new Site({
+export default defineSite({
+  id: 'linkedin',
   logoSvg,
   name: 'LinkedIn',
-  validateUrl: url => url.host.replace('www.', '') === 'linkedin.com',
-  siteActions: [
-    new SiteAction({
+  matches: url => url.host.replace('www.', '') === 'linkedin.com',
+  modifications: [
+    {
+      id: 'home-feed',
       name: 'Block home feed',
-      validateUrl: url => ['/', '/feed', '/feed/'].includes(url.pathname),
-      requiredUserConfigKey: UserConfigKey.LinkedInHomeFeed,
-      injectCss: `
+      matches: url => ['/', '/feed', '/feed/'].includes(url.pathname),
+      css: `
         div[data-testid="mainFeed"] {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('div[data-testid="mainFeed"]').then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
+      async update({ createWidget, signal }) {
+        const container = await waitForElement('div[data-testid="mainFeed"]')
+        if (!container || signal.aborted) {
+          return
+        }
+        mute(container)
 
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-          widget.style.paddingTop = '10px'
-          container.before(widget)
-        }),
-    }),
-    new SiteAction({
+        widget.style.paddingTop = '10px'
+        container.before(widget)
+      },
+    },
+    {
+      id: 'sidebar-feed',
       name: 'Block sidebar feed',
-      validateUrl: () => true,
-      requiredUserConfigKey: UserConfigKey.LinkedInSidebarFeed,
-      injectCss: `
+      matches: () => true,
+      css: `
         .scaffold-layout__aside .feed-follows-module {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('.scaffold-layout__aside .feed-follows-module').then(container => {
-          if (!container) {
-            return
-          }
+      async update({ createWidget }) {
+        const container = await waitForElement('.scaffold-layout__aside .feed-follows-module')
+        if (!container) {
+          return
+        }
 
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-          widget.style.padding = '20px'
-          container.after(widget)
-        }),
-    }),
+        widget.style.padding = '20px'
+        container.after(widget)
+      },
+    },
   ],
 })
-
-export default linkedin

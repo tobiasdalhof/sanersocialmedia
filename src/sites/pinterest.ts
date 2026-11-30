@@ -1,64 +1,62 @@
 import logoSvg from 'super-tiny-icons/images/svg/pinterest.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
+import { defineSite } from '~/site'
 import { mute, waitForElement } from '~/utils'
 
-const pinterest = new Site({
+export default defineSite({
+  id: 'pinterest',
   logoSvg,
   name: 'Pinterest',
-  validateUrl: url => url.host.replace('www.', '').includes('pinterest.'),
-  siteActions: [
-    new SiteAction({
+  matches: url => url.host.replace('www.', '').includes('pinterest.'),
+  modifications: [
+    {
+      id: 'home-feed',
       name: 'Block home feed',
-      validateUrl: () => true,
-      requiredUserConfigKey: UserConfigKey.PinterestHomeFeed,
-      injectCss: `
+      matches: () => true,
+      css: `
         [data-test-id="homefeed-feed"] {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('[data-test-id="homefeed-feed"]').then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
+      async update({ createWidget, signal }) {
+        const container = await waitForElement('[data-test-id="homefeed-feed"]')
+        if (!container || signal.aborted) {
+          return
+        }
+        mute(container)
 
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-          widget.style.padding = '24px'
-          container.after(widget)
-        }),
-    }),
-    new SiteAction({
+        widget.style.padding = '24px'
+        container.after(widget)
+      },
+    },
+    {
+      id: 'related-pins',
       name: 'Block related pins',
-      validateUrl: url => url.pathname.includes('/pin/'),
-      requiredUserConfigKey: UserConfigKey.PinterestRelatedPins,
-      injectCss: `
+      matches: url => url.pathname.includes('/pin/'),
+      css: `
         [data-test-id="relatedPins"] {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('[data-test-id="relatedPins"]').then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
+      async update({ createWidget, signal }) {
+        const container = await waitForElement('[data-test-id="relatedPins"]')
+        if (!container || signal.aborted) {
+          return
+        }
+        mute(container)
 
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-          widget.style.padding = '24px'
-          container.after(widget)
-        }),
-    }),
+        widget.style.padding = '24px'
+        container.after(widget)
+      },
+    },
   ],
 })
-
-export default pinterest

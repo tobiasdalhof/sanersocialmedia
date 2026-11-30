@@ -1,113 +1,98 @@
+import type { ModificationContext } from '~/site'
 import logoSvg from 'super-tiny-icons/images/svg/youtube.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
+import { defineSite } from '~/site'
 import { mute, waitForElement } from '~/utils'
 
-const youtubeMobile = new Site({
+const feedSelector = '.page-container'
+const feedCss = `
+  ${feedSelector} {
+    display: none!important;
+  }
+`
+
+async function updateFeed({ createWidget, signal }: ModificationContext) {
+  const container = await waitForElement(feedSelector)
+  if (!container || signal.aborted) {
+    return
+  }
+  mute(container)
+
+  const widget = createWidget(container)
+  if (!widget) {
+    return
+  }
+
+  widget.style.padding = '20px'
+  container.after(widget)
+}
+
+export default defineSite({
+  id: 'youtube-mobile',
   logoSvg,
   name: 'YouTube Mobile',
-  validateUrl: url => url.host === 'm.youtube.com',
-  siteActions: [
-    new SiteAction({
+  matches: url => url.host === 'm.youtube.com',
+  modifications: [
+    {
+      id: 'home-feed',
       name: 'Block home feed',
-      validateUrl: url => url.pathname === '/',
-      requiredUserConfigKey: UserConfigKey.YouTubeMobileHomeFeed,
-      injectCss: `
-        .page-container {
-          display: none!important;
-        }
-      `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('.page-container').then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
-
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
-
-          widget.style.padding = '20px'
-          container.after(widget)
-        }),
-    }),
-    new SiteAction({
+      matches: url => url.pathname === '/',
+      css: feedCss,
+      update: updateFeed,
+    },
+    {
+      id: 'video-suggestions',
       name: 'Block /watch recommendations below video',
-      validateUrl: url => url.href.includes('/watch?v='),
-      requiredUserConfigKey: UserConfigKey.YouTubeMobileVideoSuggestions,
-      injectCss: `
+      matches: url => url.href.includes('/watch?v='),
+      css: `
         .related-items-container {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('.related-items-container').then(container => {
-          if (!container) {
-            return
-          }
+      async update({ createWidget }) {
+        const container = await waitForElement('.related-items-container')
+        if (!container) {
+          return
+        }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
-
-          widget.style.padding = '20px'
-          container.after(widget)
-        }),
-    }),
-    new SiteAction({
+        widget.style.padding = '20px'
+        container.after(widget)
+      },
+    },
+    {
+      id: 'shorts',
       name: 'Block /shorts feed',
-      validateUrl: url => url.pathname.includes('/shorts/'),
-      requiredUserConfigKey: UserConfigKey.YouTubeMobileShorts,
-      injectCss: `
+      matches: url => url.pathname.includes('/shorts/'),
+      css: `
         shorts-video {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('shorts-video').then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
-
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
-
-          widget.style.padding = '80px 20px'
-          container.after(widget)
-        }),
-    }),
-    new SiteAction({
-      name: 'Block /feed/subscriptions feed',
-      validateUrl: url => url.pathname === '/feed/subscriptions',
-      requiredUserConfigKey: UserConfigKey.YouTubeMobileSubscriptionsFeed,
-      injectCss: `
-        .page-container {
-          display: none!important;
+      async update({ createWidget, signal }) {
+        const container = await waitForElement('shorts-video')
+        if (!container || signal.aborted) {
+          return
         }
-      `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('.page-container').then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
+        mute(container)
 
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-          widget.style.padding = '20px'
-          container.after(widget)
-        }),
-    }),
+        widget.style.padding = '80px 20px'
+        container.after(widget)
+      },
+    },
+    {
+      id: 'subscriptions-feed',
+      name: 'Block /feed/subscriptions feed',
+      matches: url => url.pathname === '/feed/subscriptions',
+      css: feedCss,
+      update: updateFeed,
+    },
   ],
 })
-
-export default youtubeMobile

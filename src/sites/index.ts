@@ -1,3 +1,4 @@
+import type { Site, SiteModification } from '~/site'
 import facebook from './facebook'
 import github from './github'
 import hackernews from './hackernews'
@@ -11,17 +12,34 @@ import x from './x'
 import youtube from './youtube'
 import youtubeMobile from './youtube-mobile'
 
-export {
-  facebook,
-  github,
-  hackernews,
-  instagram,
-  linkedin,
-  pinterest,
-  reddit,
-  tiktok,
-  twitch,
-  x,
+export const sites = [
   youtube,
   youtubeMobile,
+  x,
+  instagram,
+  facebook,
+  tiktok,
+  pinterest,
+  linkedin,
+  twitch,
+  reddit,
+  github,
+  hackernews,
+] as const satisfies readonly Site[]
+
+export type RegisteredSite = (typeof sites)[number]
+export type SiteId = RegisteredSite['id']
+
+type ModificationKeyFor<T extends Site> = T extends Site
+  ? `${T['id']}:${T['modifications'][number]['id']}`
+  : never
+
+export type ModificationKey = ModificationKeyFor<RegisteredSite>
+
+export function getSiteModifications(site: RegisteredSite) {
+  return site.modifications.map((modification: SiteModification) => ({
+    modification,
+    // Iterating this site's modifications keeps the pair valid.
+    key: `${site.id}:${modification.id}` as ModificationKey,
+  }))
 }

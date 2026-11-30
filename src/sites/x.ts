@@ -1,91 +1,89 @@
 import logoSvg from 'super-tiny-icons/images/svg/x.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
+import { defineSite } from '~/site'
 import { mute, waitForElement } from '~/utils'
 
-const x = new Site({
+export default defineSite({
+  id: 'x',
   logoSvg,
   name: 'X',
-  validateUrl: url => url.host.replace('www.', '') === 'x.com',
-  siteActions: [
-    new SiteAction({
+  matches: url => url.host.replace('www.', '') === 'x.com',
+  modifications: [
+    {
+      id: 'home-feed',
       name: 'Block home feed',
-      validateUrl: () => true,
-      requiredUserConfigKey: UserConfigKey.XHomeFeed,
-      injectCss: `
+      matches: () => true,
+      css: `
         [data-testid="primaryColumn"] > div:last-child > div:nth-child(5) {
           width: 0px!important;
           height: 0px!important;
           overflow: hidden!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('[data-testid="primaryColumn"] > div:last-child > div:nth-child(5)').then(
-          container => {
-            if (!container) {
-              return
-            }
-            mute(container)
+      async update({ createWidget, signal }) {
+        const container = await waitForElement(
+          '[data-testid="primaryColumn"] > div:last-child > div:nth-child(5)',
+        )
+        if (!container || signal.aborted) {
+          return
+        }
+        mute(container)
 
-            const widget = siteAction.createWidget(container)
-            if (!widget) {
-              return
-            }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-            widget.style.padding = '40px'
-            container.after(widget)
-          },
-        ),
-    }),
-    new SiteAction({
+        widget.style.padding = '40px'
+        container.after(widget)
+      },
+    },
+    {
+      id: 'sidebar-trends',
       name: 'Block sidebar trends',
-      validateUrl: () => true,
-      requiredUserConfigKey: UserConfigKey.XSidebarTrends,
-      injectCss: `
+      matches: () => true,
+      css: `
         [data-testid="sidebarColumn"] section {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('[data-testid="sidebarColumn"] section').then(container => {
-          if (!container) {
-            return
-          }
+      async update({ createWidget }) {
+        const container = await waitForElement('[data-testid="sidebarColumn"] section')
+        if (!container) {
+          return
+        }
 
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-          widget.style.padding = '20px'
-          container.after(widget)
-        }),
-    }),
-    new SiteAction({
+        widget.style.padding = '20px'
+        container.after(widget)
+      },
+    },
+    {
+      id: 'sidebar-follow-suggestions',
       name: 'Block sidebar follow suggestions',
-      validateUrl: () => true,
-      requiredUserConfigKey: UserConfigKey.XSidebarFollowSuggestions,
-      injectCss: `
+      matches: () => true,
+      css: `
         [data-testid="sidebarColumn"] aside {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('[data-testid="sidebarColumn"] aside').then(container => {
-          if (!container) {
-            return
-          }
+      async update({ createWidget }) {
+        const container = await waitForElement('[data-testid="sidebarColumn"] aside')
+        if (!container) {
+          return
+        }
 
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-          widget.style.padding = '20px'
-          container.after(widget)
-        }),
-    }),
+        widget.style.padding = '20px'
+        container.after(widget)
+      },
+    },
   ],
 })
-
-export default x

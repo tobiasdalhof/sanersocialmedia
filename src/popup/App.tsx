@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'preact/hooks'
 import logo from '~/assets/logo.svg'
 import {
-  getSnoozedUntilTimestamp,
   getSnoozeMinutes,
-  openOptionsPage,
-  setSnoozedUntilTimestamp,
+  getSnoozeUntilUnix,
   setSnoozeMinutes,
-} from '~/chrome'
+  setSnoozeUntilUnix,
+} from '~/settings'
 import EnterCode from './EnterCode'
 
 type Screen = 'blocked' | 'unblocked' | 'enter_code'
@@ -18,27 +17,21 @@ function withLeadingZero(value: number) {
 export default function App() {
   const [screen, setScreen] = useState<Screen>()
   const [minutes, setMinutes] = useState<number | ''>(0)
-  const [snoozedUntil, setSnoozedUntil] = useState(0)
+  const [snoozeUntilUnix, setSnoozeUntil] = useState(0)
   const [remainingSeconds, setRemainingSeconds] = useState(0)
 
   useEffect(() => {
     async function init() {
-      const [until, storedMinutes] = await Promise.all([
-        getSnoozedUntilTimestamp(),
-        getSnoozeMinutes(),
-      ])
-      setSnoozedUntil(until)
+      const [until, storedMinutes] = await Promise.all([getSnoozeUntilUnix(), getSnoozeMinutes()])
+      setSnoozeUntil(until)
       setMinutes(storedMinutes)
       setScreen(until > Date.now() ? 'unblocked' : 'blocked')
-      if (storedMinutes !== 0) {
-        void setSnoozeMinutes(storedMinutes)
-      }
     }
 
     function onStorageChanged(changes: Record<string, chrome.storage.StorageChange>, area: string) {
-      if (area === 'sync' && changes.snoozedUntilTimestamp) {
-        const until = changes.snoozedUntilTimestamp.newValue as number | undefined
-        setSnoozedUntil(until ?? 0)
+      if (area === 'sync' && changes.snoozeUntilUnix) {
+        const until = changes.snoozeUntilUnix.newValue as number | undefined
+        setSnoozeUntil(until ?? 0)
       }
     }
 
@@ -55,7 +48,7 @@ export default function App() {
     let timeout: number | undefined
 
     function updateTimer() {
-      const remaining = snoozedUntil - Date.now()
+      const remaining = snoozeUntilUnix - Date.now()
       if (remaining <= 0) {
         setScreen('blocked')
         return
@@ -67,19 +60,19 @@ export default function App() {
 
     updateTimer()
     return () => window.clearTimeout(timeout)
-  }, [screen, snoozedUntil])
+  }, [screen, snoozeUntilUnix])
 
   function snooze() {
     const until = Date.now() + Number(minutes) * 60 * 1000
     setScreen('unblocked')
-    setSnoozedUntil(until)
-    return setSnoozedUntilTimestamp(until)
+    setSnoozeUntil(until)
+    return setSnoozeUntilUnix(until)
   }
 
   function unsnooze() {
     setScreen('blocked')
-    setSnoozedUntil(0)
-    return setSnoozedUntilTimestamp(0)
+    setSnoozeUntil(0)
+    return setSnoozeUntilUnix(0)
   }
 
   if (!screen) {
@@ -92,7 +85,7 @@ export default function App() {
         <img src={logo} alt="Saner Social Media" class="mr-2 h-7 rounded-full" />
         <button
           class="flex cursor-pointer items-center rounded-sm bg-dark-800 px-3 py-2 leading-none font-semibold ring-blue-500 hover:bg-dark-500 active:ring-2"
-          onClick={() => openOptionsPage()}
+          onClick={() => chrome.runtime.openOptionsPage()}
         >
           <span aria-hidden="true" class="mr-1.5 icon-[mdi--cog]" />
           <span>Settings</span>

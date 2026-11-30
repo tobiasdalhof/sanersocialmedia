@@ -1,39 +1,37 @@
 import logoSvg from 'super-tiny-icons/images/svg/twitch.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
+import { defineSite } from '~/site'
 import { mute, waitForElement } from '~/utils'
 
-const twitch = new Site({
+export default defineSite({
+  id: 'twitch',
   logoSvg,
   name: 'Twitch',
-  validateUrl: url => url.host.replace('www.', '') === 'twitch.tv',
-  siteActions: [
-    new SiteAction({
+  matches: url => url.host.replace('www.', '') === 'twitch.tv',
+  modifications: [
+    {
+      id: 'home-feed',
       name: 'Block home feed',
-      validateUrl: url => url.pathname === '/',
-      requiredUserConfigKey: UserConfigKey.TwitchHomeFeed,
-      injectCss: `
+      matches: url => url.pathname === '/',
+      css: `
         .root-scrollable {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('.root-scrollable').then(container => {
-          if (!container) {
-            return
-          }
-          mute(container)
+      async update({ createWidget, signal }) {
+        const container = await waitForElement('.root-scrollable')
+        if (!container || signal.aborted) {
+          return
+        }
+        mute(container)
 
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-          widget.style.padding = '30px'
-          container.before(widget)
-        }),
-    }),
+        widget.style.padding = '30px'
+        container.before(widget)
+      },
+    },
   ],
 })
-
-export default twitch

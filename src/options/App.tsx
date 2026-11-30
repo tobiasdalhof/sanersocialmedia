@@ -1,75 +1,33 @@
-import type { SiteAction } from '~/site'
-import type { UserConfig } from '~/types'
+import type { SitesSettings } from '~/settings'
 import { useEffect, useState } from 'preact/hooks'
 import logo from '~/assets/logo.svg'
-import { getStore, setUserConfig, toggleUserConfigKey } from '~/chrome'
-import {
-  facebook,
-  github,
-  hackernews,
-  instagram,
-  linkedin,
-  pinterest,
-  reddit,
-  tiktok,
-  twitch,
-  x,
-  youtube,
-  youtubeMobile,
-} from '~/sites'
+import { getSitesSettings, setAllModifications, toggleModification, toggleSite } from '~/settings'
+import { sites } from '~/sites'
 
 const chromeWebStoreLink =
   'https://chromewebstore.google.com/detail/saner-social-media-feed-b/opnoobcmpioggidgaejfkbopdphbfkkk'
 const githubLink = 'https://github.com/tobiasdalhof/sanersocialmedia'
 
-const sites = [
-  youtube,
-  youtubeMobile,
-  x,
-  instagram,
-  facebook,
-  tiktok,
-  pinterest,
-  linkedin,
-  twitch,
-  reddit,
-  github,
-  hackernews,
-]
-
 export default function App() {
-  const [userConfig, updateUserConfig] = useState<UserConfig>()
-  const [ready, setReady] = useState(false)
+  const [sitesSettings, updateSitesSettings] = useState<SitesSettings>()
 
   useEffect(() => {
-    async function getUserConfig() {
-      const store = await getStore()
-      updateUserConfig(store.userConfig)
-      setReady(true)
+    async function loadSitesSettings() {
+      updateSitesSettings(await getSitesSettings())
     }
 
-    chrome.storage.onChanged.addListener(getUserConfig)
-    void getUserConfig()
-    return () => chrome.storage.onChanged.removeListener(getUserConfig)
-  }, [])
-
-  function isSiteEnabled(siteAction: SiteAction): boolean {
-    return userConfig?.[siteAction.params.requiredUserConfigKey] === true
-  }
-
-  function setAllSiteActions(enabled: boolean) {
-    const config: UserConfig = { ...userConfig }
-
-    for (const site of sites) {
-      for (const siteAction of site.params.siteActions) {
-        config[siteAction.params.requiredUserConfigKey] = enabled
+    function onStorageChanged(changes: Record<string, chrome.storage.StorageChange>, area: string) {
+      if (area === 'sync' && changes.sites) {
+        void loadSitesSettings()
       }
     }
 
-    return setUserConfig(config)
-  }
+    chrome.storage.onChanged.addListener(onStorageChanged)
+    void loadSitesSettings()
+    return () => chrome.storage.onChanged.removeListener(onStorageChanged)
+  }, [])
 
-  if (!ready) {
+  if (!sitesSettings) {
     return null
   }
 
@@ -100,7 +58,7 @@ export default function App() {
             class="w-full cursor-pointer rounded-sm bg-dark-800 px-4 py-2.5 text-sm leading-none ring-blue-500 transition-all hover:bg-dark-500 active:ring-2"
             onClick={event => {
               event.preventDefault()
-              void setAllSiteActions(true)
+              void setAllModifications(true)
             }}
           >
             <span>Enable all blocking</span>
@@ -109,52 +67,72 @@ export default function App() {
             class="w-full cursor-pointer rounded-sm bg-dark-800 px-4 py-2.5 text-sm leading-none ring-blue-500 transition-all hover:bg-dark-500 active:ring-2"
             onClick={event => {
               event.preventDefault()
-              void setAllSiteActions(false)
+              void setAllModifications(false)
             }}
           >
             <span>Disable all blocking</span>
           </button>
         </div>
 
-        <div class="mb-8">
-          {sites.map(site => (
-            <div key={site.params.name}>
-              {site.params.siteActions.map(siteAction => {
-                const { requiredUserConfigKey, name } = siteAction.params
-                const enabled = isSiteEnabled(siteAction)
-                return (
-                  <div
-                    key={requiredUserConfigKey}
-                    class={`mb-2 flex cursor-pointer items-center justify-between rounded-sm bg-dark-800-translucent px-3 py-2 leading-none ring-blue-500 transition-all hover:bg-dark-500 active:ring-2 ${enabled ? '' : 'opacity-40'}`}
-                    onClick={() => toggleUserConfigKey(requiredUserConfigKey)}
-                  >
-                    <div class="flex items-center">
-                      <div
-                        class="mr-4 h-7 w-7 rounded-full bg-center"
-                        style={{ backgroundImage: `url(${site.params.logoSvg})` }}
-                      />
-                      <div>{site.params.name}</div>
-                      <span aria-hidden="true" class="mx-1 icon-[mdi--chevron-right] text-[24px]" />
-                      <div>{name}</div>
-                    </div>
-                    <div class="ml-4">
-                      {enabled ? (
-                        <span
-                          aria-hidden="true"
-                          class="icon-[mdi--check] block text-[28px] text-green-500"
-                        />
-                      ) : (
-                        <span
-                          aria-hidden="true"
-                          class="icon-[mdi--close] block text-[28px] text-red-500"
-                        />
-                      )}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          ))}
+        <div class="mb-8 space-y-5">
+          {sites.map(site => {
+            const { enabled: siteEnabled, modifications } = sitesSettings[site.id]
+            const headingId = `site-${site.id}`
+
+            return (
+              <section key={site.id} aria-labelledby={headingId}>
+                <div class="mb-2 flex items-center justify-between gap-3 px-3 py-2">
+                  <h2 id={headingId} class="flex items-center gap-2 font-semibold">
+                    <img src={site.logoSvg} alt="" class="h-7 w-7 shrink-0" />
+                    {site.name}
+                  </h2>
+                  <label class="inline-flex cursor-pointer items-center gap-2 text-sm">
+                    Allow blocking
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      class="peer sr-only"
+                      aria-label={`Allow blocking on ${site.name}`}
+                      checked={siteEnabled}
+                      onChange={() => toggleSite(site)}
+                    />
+                    <span
+                      aria-hidden="true"
+                      class="relative h-6 w-10 shrink-0 rounded-full bg-gray-500 ring-blue-500 peer-checked:bg-green-700 peer-focus-visible:ring-2 after:absolute after:top-1 after:left-1 after:size-4 after:rounded-full after:bg-white peer-checked:after:translate-x-4"
+                    />
+                  </label>
+                </div>
+                <div class="space-y-2">
+                  {site.modifications.map(modification => {
+                    const { enabled } = modifications[modification.id]
+                    return (
+                      <button
+                        key={modification.id}
+                        type="button"
+                        aria-pressed={enabled}
+                        disabled={!siteEnabled}
+                        class={`flex w-full items-center justify-between gap-3 rounded-sm bg-dark-800-translucent px-3 py-2 text-left leading-tight ring-blue-500 focus-visible:ring-2 enabled:cursor-pointer enabled:hover:bg-dark-500 ${siteEnabled && enabled ? '' : 'opacity-50'}`}
+                        onClick={() => toggleModification(site, modification.id)}
+                      >
+                        {modification.name}
+                        {enabled ? (
+                          <span
+                            aria-hidden="true"
+                            class="icon-[mdi--check] block shrink-0 text-[28px] text-green-500"
+                          />
+                        ) : (
+                          <span
+                            aria-hidden="true"
+                            class="icon-[mdi--close] block shrink-0 text-[28px] text-red-500"
+                          />
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              </section>
+            )
+          })}
         </div>
       </div>
     </div>

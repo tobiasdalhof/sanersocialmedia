@@ -1,37 +1,35 @@
 import logoSvg from 'super-tiny-icons/images/svg/github.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
+import { defineSite } from '~/site'
 import { waitForElement } from '~/utils'
 
-const github = new Site({
+export default defineSite({
+  id: 'github',
   logoSvg,
   name: 'GitHub',
-  validateUrl: url => url.host.replace('www.', '') === 'github.com',
-  siteActions: [
-    new SiteAction({
+  matches: url => url.host.replace('www.', '') === 'github.com',
+  modifications: [
+    {
+      id: 'home-feed',
       name: 'Block home feed',
-      validateUrl: url => url.pathname === '/',
-      requiredUserConfigKey: UserConfigKey.GitHubHomeFeed,
-      injectCss: `
+      matches: url => url.pathname === '/',
+      css: `
         #dashboard, [aria-label="Explore"] {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) =>
-        waitForElement('#dashboard').then(container => {
-          if (!container) {
-            return
-          }
+      async update({ createWidget }) {
+        const container = await waitForElement('#dashboard')
+        if (!container) {
+          return
+        }
 
-          const widget = siteAction.createWidget(container)
-          if (!widget) {
-            return
-          }
+        const widget = createWidget(container)
+        if (!widget) {
+          return
+        }
 
-          container.after(widget)
-        }),
-    }),
+        container.after(widget)
+      },
+    },
   ],
 })
-
-export default github

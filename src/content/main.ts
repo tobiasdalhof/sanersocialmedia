@@ -1,7 +1,7 @@
-import type { Store } from '~/types'
-import { getSiteByUrl } from '~/site'
-import * as sites from '~/sites'
+import { getSiteSettings } from '~/settings'
+import { sites } from '~/sites'
 import { onRouteChange } from '~/utils'
+import { syncPage } from './sync-page'
 import './styles.css'
 
 let waitInit = false
@@ -11,21 +11,24 @@ async function init(url: URL) {
   }
 
   waitInit = true
-  const site = getSiteByUrl(Object.values(sites), url)
-  if (!site) {
-    return
-  }
+  try {
+    const site = sites.find(site => site.matches(url))
+    if (!site) {
+      return
+    }
 
-  const store = (await chrome.storage.sync.get()) as Store
-  if (!store.userConfig) {
-    return
+    const siteSettings = await getSiteSettings(site)
+    await syncPage(site, url, siteSettings)
+  } finally {
+    waitInit = false
   }
-
-  await site.runSiteActions(url, store.userConfig)
-  waitInit = false
 }
 
 init(new URL(window.location.href))
 setInterval(() => init(new URL(window.location.href)), 1000)
 onRouteChange(() => init(new URL(window.location.href)))
-chrome.storage.onChanged.addListener(() => init(new URL(window.location.href)))
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'sync' && (changes.sites || changes.snoozeUntilUnix)) {
+    void init(new URL(window.location.href))
+  }
+})
