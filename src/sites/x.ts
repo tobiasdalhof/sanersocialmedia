@@ -1,6 +1,6 @@
 import logoSvg from 'super-tiny-icons/images/svg/x.svg'
 import { defineSite } from '~/site'
-import { mute, waitForElement } from '~/utils'
+import { waitForElement } from '~/utils'
 
 export default defineSite({
   id: 'x',
@@ -19,14 +19,14 @@ export default defineSite({
           overflow: hidden!important;
         }
       `,
-      async update({ createWidget, signal }) {
+      async update({ createWidget, muteMedia }) {
         const container = await waitForElement(
           '[data-testid="primaryColumn"] > div:last-child > div:nth-child(5)',
         )
-        if (!container || signal.aborted) {
+        if (!container) {
           return
         }
-        mute(container)
+        muteMedia(container)
 
         const widget = createWidget(container)
         if (!widget) {

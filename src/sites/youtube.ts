@@ -1,7 +1,7 @@
 import type { ModificationContext } from '~/site'
 import logoSvg from 'super-tiny-icons/images/svg/youtube.svg'
 import { defineSite } from '~/site'
-import { mute, waitForElement } from '~/utils'
+import { waitForElement } from '~/utils'
 
 const homeFeedSelector = 'ytd-browse[page-subtype="home"] #primary'
 const subscriptionsFeedSelector = 'ytd-browse[page-subtype="subscriptions"] #primary'
@@ -19,13 +19,13 @@ function hideFeedCss(selector: string) {
   `
 }
 
-async function updateFeed(selector: string, { createWidget, signal }: ModificationContext) {
+async function updateFeed(selector: string, { createWidget, muteMedia }: ModificationContext) {
   const container = await waitForElement(selector)
-  if (!container || signal.aborted) {
+  if (!container) {
     return
   }
 
-  mute(container)
+  muteMedia(container)
 
   const widget = createWidget(container)
   if (!widget) {
@@ -124,13 +124,13 @@ export default defineSite({
           overflow: hidden!important;
         }
       `,
-      async update({ createWidget, signal }) {
+      async update({ createWidget, muteMedia }) {
         const container = await waitForElement('ytd-shorts')
-        if (!container || signal.aborted) {
+        if (!container) {
           return
         }
 
-        mute(container)
+        muteMedia(container)
 
         const widget = createWidget(container)
         if (!widget) {

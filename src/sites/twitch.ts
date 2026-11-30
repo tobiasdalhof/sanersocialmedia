@@ -1,6 +1,6 @@
 import logoSvg from 'super-tiny-icons/images/svg/twitch.svg'
 import { defineSite } from '~/site'
-import { mute, waitForElement } from '~/utils'
+import { waitForElement } from '~/utils'
 
 export default defineSite({
   id: 'twitch',
@@ -17,12 +17,12 @@ export default defineSite({
           display: none!important;
         }
       `,
-      async update({ createWidget, signal }) {
+      async update({ createWidget, muteMedia }) {
         const container = await waitForElement('.root-scrollable')
-        if (!container || signal.aborted) {
+        if (!container) {
           return
         }
-        mute(container)
+        muteMedia(container)
 
         const widget = createWidget(container)
         if (!widget) {

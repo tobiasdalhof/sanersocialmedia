@@ -1,6 +1,6 @@
 import logoSvg from 'super-tiny-icons/images/svg/facebook.svg'
 import { defineSite } from '~/site'
-import { mute, waitForElement } from '~/utils'
+import { waitForElement } from '~/utils'
 
 const selectors = 'div[role="feed"], #ssrb_feed_start + div, .x1hc1fzr.x1unhpq9.x6o7n8i'
 
@@ -19,12 +19,12 @@ export default defineSite({
           display: none!important;
         }
       `,
-      async update({ createWidget, signal }) {
+      async update({ createWidget, muteMedia }) {
         const container = await waitForElement(selectors)
-        if (!container || signal.aborted) {
+        if (!container) {
           return
         }
-        mute(container)
+        muteMedia(container)
 
         const widget = createWidget(container)
         if (!widget) {

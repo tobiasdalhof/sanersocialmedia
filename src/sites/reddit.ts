@@ -1,7 +1,7 @@
 import type { ModificationContext } from '~/site'
 import logoSvg from 'super-tiny-icons/images/svg/reddit.svg'
 import { defineSite } from '~/site'
-import { mute, waitForElement } from '~/utils'
+import { waitForElement } from '~/utils'
 
 const feedCss = `
   main > :not([data-sanersocialmedia-widget]) {
@@ -9,12 +9,12 @@ const feedCss = `
   }
 `
 
-async function updateFeed({ createWidget, signal }: ModificationContext) {
+async function updateFeed({ createWidget, muteMedia }: ModificationContext) {
   const container = await waitForElement('main')
-  if (!container || signal.aborted) {
+  if (!container) {
     return
   }
-  mute(container)
+  muteMedia(container)
 
   const widget = createWidget(container)
   if (!widget) {

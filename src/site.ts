@@ -21,5 +21,6 @@ export interface SiteModification {
 
 export interface ModificationContext {
   createWidget: (target: HTMLElement) => HTMLElement | undefined
-  signal: AbortSignal
+  /** Mutes and pauses media within the target while the modification is active. */
+  muteMedia: (target: HTMLElement) => void
 }

@@ -1,6 +1,6 @@
 import logoSvg from 'super-tiny-icons/images/svg/pinterest.svg'
 import { defineSite } from '~/site'
-import { mute, waitForElement } from '~/utils'
+import { waitForElement } from '~/utils'
 
 export default defineSite({
   id: 'pinterest',
@@ -17,12 +17,12 @@ export default defineSite({
           display: none!important;
         }
       `,
-      async update({ createWidget, signal }) {
+      async update({ createWidget, muteMedia }) {
         const container = await waitForElement('[data-test-id="homefeed-feed"]')
-        if (!container || signal.aborted) {
+        if (!container) {
           return
         }
-        mute(container)
+        muteMedia(container)
 
         const widget = createWidget(container)
         if (!widget) {
@@ -42,12 +42,12 @@ export default defineSite({
           display: none!important;
         }
       `,
-      async update({ createWidget, signal }) {
+      async update({ createWidget, muteMedia }) {
         const container = await waitForElement('[data-test-id="relatedPins"]')
-        if (!container || signal.aborted) {
+        if (!container) {
           return
         }
-        mute(container)
+        muteMedia(container)
 
         const widget = createWidget(container)
         if (!widget) {
