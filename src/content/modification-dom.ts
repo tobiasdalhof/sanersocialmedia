@@ -1,10 +1,11 @@
 import type { ModificationKey } from '~/sites'
-import { getRandomQuote } from '~/quotes'
-import { hasDarkBg } from '~/utils'
+import type { QuoteWidgetOptions } from '~/sites/site'
+import { hasDarkBackground } from './background-color'
+import { getRandomQuote } from './quotes'
 
 const modificationIdAttribute = 'data-site-action-id'
 
-export function ensureCss(id: ModificationKey, css: string) {
+export function ensureModificationCss(id: ModificationKey, css: string) {
   if (document.querySelector(`style[${modificationIdAttribute}="${id}"]`)) {
     return
   }
@@ -15,12 +16,12 @@ export function ensureCss(id: ModificationKey, css: string) {
   document.querySelector('head')!.appendChild(style)
 }
 
-export function removeInjectedElements(id: ModificationKey) {
+export function removeModificationElements(id: ModificationKey) {
   const elements = document.querySelectorAll(`[${modificationIdAttribute}="${id}"]`)
   elements.forEach(element => element.remove())
 }
 
-export function createWidget(id: ModificationKey, target: HTMLElement): HTMLElement | undefined {
+function createQuoteWidget(id: ModificationKey, target: HTMLElement): HTMLElement | undefined {
   const foundWidget = target.parentElement?.querySelector(
     `[${modificationIdAttribute}="${id}"][data-sanersocialmedia-widget]`,
   )
@@ -32,7 +33,7 @@ export function createWidget(id: ModificationKey, target: HTMLElement): HTMLElem
   const widget = document.createElement('div')
   widget.setAttribute(modificationIdAttribute, id)
   widget.setAttribute('data-sanersocialmedia-widget', '')
-  if (hasDarkBg(target)) {
+  if (hasDarkBackground(target)) {
     widget.setAttribute('data-is-dark', '')
   } else {
     widget.setAttribute('data-is-light', '')
@@ -54,4 +55,64 @@ export function createWidget(id: ModificationKey, target: HTMLElement): HTMLElem
   widget.appendChild(quote)
 
   return widget
+}
+
+function waitForElement(selector: string): Promise<HTMLElement | null> {
+  return new Promise(resolve => {
+    const element = document.querySelector<HTMLElement>(selector)
+    if (element) {
+      return resolve(element)
+    }
+
+    const observer = new MutationObserver(() => {
+      const element = document.querySelector<HTMLElement>(selector)
+      if (element) {
+        window.clearTimeout(timeoutId)
+        observer.disconnect()
+        resolve(element)
+      }
+    })
+
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+    })
+
+    const timeoutId = window.setTimeout(() => {
+      observer.disconnect()
+      resolve(null)
+    }, 1000)
+  })
+}
+
+function muteAndPauseMedia(target: HTMLElement) {
+  target.querySelectorAll<HTMLMediaElement>('video, audio').forEach(element => {
+    element.muted = true
+    element.pause()
+  })
+}
+
+export async function insertQuoteWidget(
+  id: ModificationKey,
+  signal: AbortSignal,
+  selector: string,
+  { placement, muteMedia, style }: QuoteWidgetOptions,
+) {
+  const target = await waitForElement(selector)
+  if (!target || signal.aborted) {
+    return
+  }
+
+  if (muteMedia) {
+    muteAndPauseMedia(target)
+  }
+
+  const widget = createQuoteWidget(id, target)
+  if (!widget) {
+    return
+  }
+
+  Object.assign(widget.style, style)
+  target[placement](widget)
 }

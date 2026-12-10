@@ -20,8 +20,13 @@ export interface SiteModification {
   update?: (context: ModificationContext) => void | Promise<void>
 }
 
-export interface ModificationContext {
-  createWidget: (target: HTMLElement) => HTMLElement | undefined
+export interface QuoteWidgetOptions {
+  placement: 'before' | 'after' | 'append'
   /** Mutes and pauses media within the target while the modification is active. */
-  muteMedia: (target: HTMLElement) => void
+  muteMedia?: boolean
+  style?: Partial<CSSStyleDeclaration>
+}
+
+export interface ModificationContext {
+  insertQuoteWidget: (selector: string, options: QuoteWidgetOptions) => Promise<void>
 }

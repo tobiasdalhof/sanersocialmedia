@@ -1,7 +1,6 @@
-import type { ModificationContext } from '~/site'
+import type { ModificationContext } from './site'
 import logoSvg from '~/assets/instagram.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
 
 const feedSelector = 'main[role=main]'
 const feedCss = `
@@ -10,20 +9,12 @@ const feedCss = `
   }
 `
 
-async function updateFeed({ createWidget, muteMedia }: ModificationContext) {
-  const container = await waitForElement(feedSelector)
-  if (!container) {
-    return
-  }
-  muteMedia(container)
-
-  const widget = createWidget(container)
-  if (!widget) {
-    return
-  }
-
-  widget.style.padding = '25px 50px'
-  container.appendChild(widget)
+function updateFeed({ insertQuoteWidget }: ModificationContext) {
+  return insertQuoteWidget(feedSelector, {
+    placement: 'append',
+    muteMedia: true,
+    style: { padding: '25px 50px' },
+  })
 }
 
 export default defineSite({

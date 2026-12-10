@@ -1,6 +1,7 @@
 import logoSvg from '~/assets/twitch.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
+
+const feedSelector = '.root-scrollable'
 
 export default defineSite({
   id: 'twitch',
@@ -13,25 +14,16 @@ export default defineSite({
       name: 'Home feed',
       matches: url => url.pathname === '/',
       css: `
-        .root-scrollable {
+        ${feedSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget, muteMedia }) {
-        const container = await waitForElement('.root-scrollable')
-        if (!container) {
-          return
-        }
-        muteMedia(container)
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '30px'
-        container.before(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(feedSelector, {
+          placement: 'before',
+          muteMedia: true,
+          style: { padding: '30px' },
+        }),
     },
   ],
 })

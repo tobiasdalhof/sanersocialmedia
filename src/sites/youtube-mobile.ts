@@ -1,29 +1,22 @@
-import type { ModificationContext } from '~/site'
+import type { ModificationContext } from './site'
 import logoSvg from '~/assets/youtube.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
 
 const feedSelector = '.page-container'
+const videoSuggestionsSelector = '.related-items-container'
+const shortsSelector = 'shorts-video'
 const feedCss = `
   ${feedSelector} {
     display: none!important;
   }
 `
 
-async function updateFeed({ createWidget, muteMedia }: ModificationContext) {
-  const container = await waitForElement(feedSelector)
-  if (!container) {
-    return
-  }
-  muteMedia(container)
-
-  const widget = createWidget(container)
-  if (!widget) {
-    return
-  }
-
-  widget.style.padding = '20px'
-  container.after(widget)
+function updateFeed({ insertQuoteWidget }: ModificationContext) {
+  return insertQuoteWidget(feedSelector, {
+    placement: 'after',
+    muteMedia: true,
+    style: { padding: '20px' },
+  })
 }
 
 export default defineSite({
@@ -44,48 +37,31 @@ export default defineSite({
       name: 'Recommendations below video',
       matches: url => url.href.includes('/watch?v='),
       css: `
-        .related-items-container {
+        ${videoSuggestionsSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget }) {
-        const container = await waitForElement('.related-items-container')
-        if (!container) {
-          return
-        }
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '20px'
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(videoSuggestionsSelector, {
+          placement: 'after',
+          style: { padding: '20px' },
+        }),
     },
     {
       id: 'shorts',
       name: 'Shorts feed',
       matches: url => url.pathname.includes('/shorts/'),
       css: `
-        shorts-video {
+        ${shortsSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget, muteMedia }) {
-        const container = await waitForElement('shorts-video')
-        if (!container) {
-          return
-        }
-        muteMedia(container)
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '80px 20px'
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(shortsSelector, {
+          placement: 'after',
+          muteMedia: true,
+          style: { padding: '80px 20px' },
+        }),
     },
     {
       id: 'subscriptions-feed',

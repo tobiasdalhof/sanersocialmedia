@@ -1,10 +1,12 @@
-import type { ModificationContext } from '~/site'
+import type { ModificationContext } from './site'
 import logoSvg from '~/assets/youtube.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
 
 const homeFeedSelector = 'ytd-browse[page-subtype="home"] #primary'
 const subscriptionsFeedSelector = 'ytd-browse[page-subtype="subscriptions"] #primary'
+const sidebarSuggestionsSelector = '#secondary #related'
+const commentsSelector = '#comments #contents'
+const shortsSelector = 'ytd-shorts'
 const hideShortsShelfCss = `
   ytd-rich-shelf-renderer[is-shorts] {
     display: none!important;
@@ -19,21 +21,12 @@ function hideFeedCss(selector: string) {
   `
 }
 
-async function updateFeed(selector: string, { createWidget, muteMedia }: ModificationContext) {
-  const container = await waitForElement(selector)
-  if (!container) {
-    return
-  }
-
-  muteMedia(container)
-
-  const widget = createWidget(container)
-  if (!widget) {
-    return
-  }
-
-  widget.style.padding = '40px'
-  container.after(widget)
+function updateFeed(selector: string, { insertQuoteWidget }: ModificationContext) {
+  return insertQuoteWidget(selector, {
+    placement: 'after',
+    muteMedia: true,
+    style: { padding: '40px' },
+  })
 }
 
 export default defineSite({
@@ -63,23 +56,15 @@ export default defineSite({
       group: 'Video',
       matches: () => true,
       css: `
-        #secondary #related {
+        ${sidebarSuggestionsSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget }) {
-        const container = await waitForElement('#secondary #related')
-        if (!container) {
-          return
-        }
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.paddingBottom = '40px'
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(sidebarSuggestionsSelector, {
+          placement: 'after',
+          style: { paddingBottom: '40px' },
+        }),
     },
     {
       id: 'video-comments',
@@ -87,25 +72,17 @@ export default defineSite({
       group: 'Video',
       matches: () => true,
       css: `
-        #comments #contents {
+        ${commentsSelector} {
           opacity: 0!important;
           height: 0px!important;
           overflow: hidden!important;
         }
       `,
-      async update({ createWidget }) {
-        const container = await waitForElement('#comments #contents')
-        if (!container) {
-          return
-        }
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.paddingBottom = '40px'
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(commentsSelector, {
+          placement: 'after',
+          style: { paddingBottom: '40px' },
+        }),
     },
     {
       id: 'video-end-recommendations',
@@ -124,29 +101,18 @@ export default defineSite({
       group: 'Shorts',
       matches: url => url.pathname.includes('/shorts/'),
       css: `
-        ytd-shorts {
+        ${shortsSelector} {
           opacity: 0!important;
           height: 0px!important;
           overflow: hidden!important;
         }
       `,
-      async update({ createWidget, muteMedia }) {
-        const container = await waitForElement('ytd-shorts')
-        if (!container) {
-          return
-        }
-
-        muteMedia(container)
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '40px'
-        widget.style.width = '100%'
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(shortsSelector, {
+          placement: 'after',
+          muteMedia: true,
+          style: { padding: '40px', width: '100%' },
+        }),
     },
     {
       id: 'subscriptions-feed',

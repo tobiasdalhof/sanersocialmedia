@@ -1,38 +1,38 @@
 import { render } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import logo from '~/assets/logo.svg'
-import {
-  getSnoozeMinutes,
-  getSnoozeUntilUnix,
-  setSnoozeMinutes,
-  setSnoozeUntilUnix,
-} from '~/settings'
+import { getSettings, setSettings } from '~/settings'
 import EnterCode from './EnterCode'
 import '~/ui.css'
 
 type Screen = 'blocked' | 'unblocked' | 'enter_code'
 
-function withLeadingZero(value: number) {
-  return value < 10 ? `0${value}` : value
+function formatCountdown(remainingSeconds: number) {
+  const minutes = String(Math.floor(remainingSeconds / 60)).padStart(2, '0')
+  const seconds = String(remainingSeconds % 60).padStart(2, '0')
+  return `${minutes}:${seconds}`
 }
 
 function App() {
   const [screen, setScreen] = useState<Screen>()
-  const [minutes, setMinutes] = useState<number | ''>(0)
-  const [snoozeUntilUnix, setSnoozeUntil] = useState(0)
+  const [minutes, setMinutes] = useState(0)
+  const [snoozeUntilMs, setSnoozeUntil] = useState(0)
   const [remainingSeconds, setRemainingSeconds] = useState(0)
 
   useEffect(() => {
     async function init() {
-      const [until, storedMinutes] = await Promise.all([getSnoozeUntilUnix(), getSnoozeMinutes()])
-      setSnoozeUntil(until)
-      setMinutes(storedMinutes)
-      setScreen(until > Date.now() ? 'unblocked' : 'blocked')
+      const { snoozeDurationMinutes, snoozeUntilMs } = await getSettings(
+        'snoozeDurationMinutes',
+        'snoozeUntilMs',
+      )
+      setSnoozeUntil(snoozeUntilMs)
+      setMinutes(snoozeDurationMinutes)
+      setScreen(snoozeUntilMs > Date.now() ? 'unblocked' : 'blocked')
     }
 
     function onStorageChanged(changes: Record<string, chrome.storage.StorageChange>, area: string) {
-      if (area === 'sync' && changes.snoozeUntilUnix) {
-        const until = changes.snoozeUntilUnix.newValue as number | undefined
+      if (area === 'sync' && changes.snoozeUntilMs) {
+        const until = changes.snoozeUntilMs.newValue as number | undefined
         setSnoozeUntil(until ?? 0)
       }
     }
@@ -50,7 +50,7 @@ function App() {
     let timeout: number | undefined
 
     function updateTimer() {
-      const remaining = snoozeUntilUnix - Date.now()
+      const remaining = snoozeUntilMs - Date.now()
       if (remaining <= 0) {
         setScreen('blocked')
         return
@@ -62,19 +62,19 @@ function App() {
 
     updateTimer()
     return () => window.clearTimeout(timeout)
-  }, [screen, snoozeUntilUnix])
+  }, [screen, snoozeUntilMs])
 
   function snooze() {
-    const until = Date.now() + Number(minutes) * 60 * 1000
+    const until = Date.now() + minutes * 60 * 1000
     setScreen('unblocked')
     setSnoozeUntil(until)
-    return setSnoozeUntilUnix(until)
+    return setSettings({ snoozeUntilMs: until })
   }
 
   function unsnooze() {
     setScreen('blocked')
     setSnoozeUntil(0)
-    return setSnoozeUntilUnix(0)
+    return setSettings({ snoozeUntilMs: 0 })
   }
 
   if (!screen) {
@@ -104,17 +104,14 @@ function App() {
                 value={minutes}
                 onInput={event => {
                   const { value } = event.currentTarget
-                  const newMinutes = value === '' ? '' : Number.parseFloat(value)
+                  const newMinutes = Number(value)
                   if (newMinutes !== minutes) {
                     setMinutes(newMinutes)
-                    void setSnoozeMinutes(newMinutes)
+                    void setSettings({ snoozeDurationMinutes: newMinutes })
                   }
                 }}
                 onChange={event => {
-                  const { value } = event.currentTarget
-                  if (value !== '') {
-                    event.currentTarget.value = String(Number.parseFloat(value))
-                  }
+                  event.currentTarget.value = String(Number(event.currentTarget.value))
                 }}
                 class="mx-2 my-2 inline-block w-10 rounded-sm bg-white p-0.5 text-center text-dark-500 [&::-webkit-inner-spin-button]:opacity-100"
                 type="number"
@@ -135,7 +132,7 @@ function App() {
           <div>
             <h2 class="mb-2 font-bold">Blocking is snoozed</h2>
             <div class="mb-4 text-4xl font-light text-blue-500">
-              {`${withLeadingZero(Math.floor(remainingSeconds / 60))}:${withLeadingZero(remainingSeconds % 60)}`}
+              {formatCountdown(remainingSeconds)}
             </div>
             <button
               class="block w-full cursor-pointer rounded-sm bg-blue-500 px-3 py-2 text-center leading-none font-semibold text-blue-50 hover:bg-blue-600 active:bg-blue-700"

@@ -1,31 +1,37 @@
 import type { SiteSettings } from '~/settings'
 import type { ModificationKey, RegisteredSite } from '~/sites'
-import { checkSnoozed } from '~/settings'
-import { getSiteModifications } from '~/sites'
-import { mute } from '~/utils'
-import { createWidget, ensureCss, removeInjectedElements } from './modification-dom'
+import { getModificationMode } from '~/settings'
+import { getSiteModificationEntries } from '~/sites'
+import {
+  ensureModificationCss,
+  insertQuoteWidget,
+  removeModificationElements,
+} from './modification-dom'
 
 const activeModifications = new Map<ModificationKey, AbortController>()
 
-export async function syncPage(site: RegisteredSite, url: URL, siteSettings: SiteSettings) {
-  const snoozed = await checkSnoozed()
-
-  for (const { key, modification } of getSiteModifications(site)) {
-    const { enabled, keepEnabledWhenSnoozed } = siteSettings.modifications[modification.id]
+export function syncSiteModifications(
+  site: RegisteredSite,
+  url: URL,
+  siteSettings: SiteSettings,
+  snoozed: boolean,
+) {
+  for (const { key, modification } of getSiteModificationEntries(site)) {
+    const mode = getModificationMode(siteSettings.modifications[modification.id])
     if (
       !siteSettings.enabled ||
-      !enabled ||
-      (snoozed && !keepEnabledWhenSnoozed) ||
+      mode === 'off' ||
+      (snoozed && mode !== 'always') ||
       !modification.matches(url)
     ) {
       activeModifications.get(key)?.abort()
       activeModifications.delete(key)
-      removeInjectedElements(key)
+      removeModificationElements(key)
       continue
     }
 
     if (modification.css !== undefined) {
-      ensureCss(key, modification.css)
+      ensureModificationCss(key, modification.css)
     }
 
     const controller = activeModifications.get(key) ?? new AbortController()
@@ -33,12 +39,7 @@ export async function syncPage(site: RegisteredSite, url: URL, siteSettings: Sit
     const { signal } = controller
 
     void modification.update?.({
-      createWidget: target => (signal.aborted ? undefined : createWidget(key, target)),
-      muteMedia: target => {
-        if (!signal.aborted) {
-          mute(target)
-        }
-      },
+      insertQuoteWidget: (selector, options) => insertQuoteWidget(key, signal, selector, options),
     })
   }
 }

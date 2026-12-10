@@ -1,12 +1,23 @@
 import type { TargetedInputEvent } from 'preact'
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
-import { generateRandomCode } from '~/utils'
 
 const codeLength = 5
 
 interface EnterCodeProps {
   onConfirmed: () => void
   onCancel: () => void
+}
+
+function generateRandomCode(length: number): string {
+  const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+  let result = ''
+
+  for (let i = 0; i < length; i++) {
+    const randomIndex = Math.floor(Math.random() * characters.length)
+    result += characters[randomIndex]
+  }
+
+  return result
 }
 
 export default function EnterCode({ onConfirmed, onCancel }: EnterCodeProps) {

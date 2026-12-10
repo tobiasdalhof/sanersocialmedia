@@ -1,10 +1,16 @@
 import type { ModificationMode, SiteSettings, SitesSettings } from '~/settings'
-import type { SiteModification } from '~/site'
+import type { SiteModification } from '~/sites/site'
 import type { RegisteredSite } from '~/sites'
 import { render } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import logo from '~/assets/logo.svg'
-import { getSitesSettings, setAllSitesEnabled, setModificationMode, toggleSite } from '~/settings'
+import {
+  getModificationMode,
+  getSitesSettings,
+  setAllSitesEnabled,
+  setModificationMode,
+  toggleSite,
+} from '~/settings'
 import { sites } from '~/sites'
 import '~/ui.css'
 
@@ -32,8 +38,7 @@ function SiteRules({ site, settings }: { site: RegisteredSite; settings: SiteSet
           {group && <h3 class="mb-1 text-xs font-medium text-gray-400">{group}</h3>}
           <div class="space-y-1">
             {modifications.map(modification => {
-              const { enabled, keepEnabledWhenSnoozed } = settings.modifications[modification.id]
-              const mode = !enabled ? 'off' : keepEnabledWhenSnoozed ? 'always' : 'block'
+              const mode = getModificationMode(settings.modifications[modification.id])
 
               return (
                 <label
@@ -49,7 +54,7 @@ function SiteRules({ site, settings }: { site: RegisteredSite; settings: SiteSet
                     aria-label={`${site.name}: ${modification.name}`}
                     value={mode}
                     disabled={!settings.enabled}
-                    class={`min-h-9 w-32 shrink-0 rounded-md border border-dark-300 bg-dark-500 px-2.5 py-1.5 text-sm scheme-dark ring-blue-500 transition-colors focus-visible:ring-2 enabled:cursor-pointer enabled:hover:border-dark-100 disabled:opacity-50 sm:w-36 ${enabled ? 'text-light-800' : 'text-gray-400'}`}
+                    class={`min-h-9 w-32 shrink-0 rounded-md border border-dark-300 bg-dark-500 px-2.5 py-1.5 text-sm scheme-dark ring-blue-500 transition-colors focus-visible:ring-2 enabled:cursor-pointer enabled:hover:border-dark-100 disabled:opacity-50 sm:w-36 ${mode !== 'off' ? 'text-light-800' : 'text-gray-400'}`}
                     onChange={event =>
                       setModificationMode(
                         site,

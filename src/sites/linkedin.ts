@@ -1,6 +1,8 @@
 import logoSvg from '~/assets/linkedin.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
+
+const feedSelector = 'div[data-testid="mainFeed"]'
+const sidebarFeedSelector = '.scaffold-layout__aside .feed-follows-module'
 
 export default defineSite({
   id: 'linkedin',
@@ -13,49 +15,31 @@ export default defineSite({
       name: 'Home feed',
       matches: url => ['/', '/feed', '/feed/'].includes(url.pathname),
       css: `
-        div[data-testid="mainFeed"] {
+        ${feedSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget, muteMedia }) {
-        const container = await waitForElement('div[data-testid="mainFeed"]')
-        if (!container) {
-          return
-        }
-        muteMedia(container)
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.paddingTop = '10px'
-        container.before(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(feedSelector, {
+          placement: 'before',
+          muteMedia: true,
+          style: { paddingTop: '10px' },
+        }),
     },
     {
       id: 'sidebar-feed',
       name: 'Sidebar feed',
       matches: () => true,
       css: `
-        .scaffold-layout__aside .feed-follows-module {
+        ${sidebarFeedSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget }) {
-        const container = await waitForElement('.scaffold-layout__aside .feed-follows-module')
-        if (!container) {
-          return
-        }
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '20px'
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(sidebarFeedSelector, {
+          placement: 'after',
+          style: { padding: '20px' },
+        }),
     },
   ],
 })

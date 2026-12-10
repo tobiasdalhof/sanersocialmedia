@@ -1,34 +1,50 @@
-import { getSiteSettings } from '~/settings'
+import { getSettings, getSiteSettings } from '~/settings'
 import { sites } from '~/sites'
-import { onRouteChange } from '~/utils'
-import { syncPage } from './sync-page'
-import './styles.css'
+import { syncSiteModifications } from './sync-page'
+import './quote-widget.css'
 
-let waitInit = false
-async function init(url: URL) {
-  if (waitInit) {
+function onPathnameChange(handler: () => void) {
+  let previousPath = window.location.pathname
+
+  function checkPathChanged() {
+    const currentPath = window.location.pathname
+    if (currentPath !== previousPath) {
+      handler()
+      previousPath = currentPath
+    }
+  }
+
+  window.addEventListener('popstate', checkPathChanged)
+  window.setInterval(checkPathChanged, 100)
+}
+
+let isSyncing = false
+async function syncCurrentPage() {
+  if (isSyncing) {
     return
   }
 
-  waitInit = true
+  isSyncing = true
   try {
+    const url = new URL(window.location.href)
     const site = sites.find(site => site.matches(url))
     if (!site) {
       return
     }
 
-    const siteSettings = await getSiteSettings(site)
-    await syncPage(site, url, siteSettings)
+    const { sites: storedSites, snoozeUntilMs } = await getSettings('sites', 'snoozeUntilMs')
+    const siteSettings = getSiteSettings(site, storedSites)
+    syncSiteModifications(site, url, siteSettings, snoozeUntilMs > Date.now())
   } finally {
-    waitInit = false
+    isSyncing = false
   }
 }
 
-init(new URL(window.location.href))
-setInterval(() => init(new URL(window.location.href)), 1000)
-onRouteChange(() => init(new URL(window.location.href)))
+void syncCurrentPage()
+setInterval(syncCurrentPage, 1000)
+onPathnameChange(syncCurrentPage)
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'sync' && (changes.sites || changes.snoozeUntilUnix)) {
-    void init(new URL(window.location.href))
+  if (area === 'sync' && (changes.sites || changes.snoozeUntilMs)) {
+    void syncCurrentPage()
   }
 })

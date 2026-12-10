@@ -1,7 +1,7 @@
-import type { Site, SiteModification } from '~/site'
+import type { Site, SiteModification } from './site'
 import facebook from './facebook'
 import github from './github'
-import hackernews from './hackernews'
+import hackerNews from './hacker-news'
 import instagram from './instagram'
 import linkedin from './linkedin'
 import pinterest from './pinterest'
@@ -24,7 +24,7 @@ export const sites = [
   twitch,
   reddit,
   github,
-  hackernews,
+  hackerNews,
 ] as const satisfies readonly Site[]
 
 export type RegisteredSite = (typeof sites)[number]
@@ -36,7 +36,7 @@ type ModificationKeyFor<T extends Site> = T extends Site
 
 export type ModificationKey = ModificationKeyFor<RegisteredSite>
 
-export function getSiteModifications(site: RegisteredSite) {
+export function getSiteModificationEntries(site: RegisteredSite) {
   return site.modifications.map((modification: SiteModification) => ({
     modification,
     // Iterating this site's modifications keeps the pair valid.

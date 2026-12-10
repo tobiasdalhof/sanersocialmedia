@@ -1,7 +1,6 @@
-import type { ModificationContext } from '~/site'
+import type { ModificationContext } from './site'
 import logoSvg from '~/assets/hackernews.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
 
 const feedContainerSelector = '#hnmain > tbody > tr:nth-child(3) > td'
 const hideHomeFeedCss = `
@@ -15,19 +14,11 @@ const hideFeedChildrenCss = `
   }
 `
 
-async function updateFeed({ createWidget }: ModificationContext) {
-  const container = await waitForElement(feedContainerSelector)
-  if (!container) {
-    return
-  }
-
-  const widget = createWidget(container)
-  if (!widget) {
-    return
-  }
-
-  widget.style.padding = '25px'
-  container.appendChild(widget)
+function updateFeed({ insertQuoteWidget }: ModificationContext) {
+  return insertQuoteWidget(feedContainerSelector, {
+    placement: 'append',
+    style: { padding: '25px' },
+  })
 }
 
 export default defineSite({

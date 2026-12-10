@@ -1,28 +1,21 @@
-import type { ModificationContext } from '~/site'
+import type { ModificationContext } from './site'
 import logoSvg from '~/assets/reddit.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
+
+const feedSelector = 'main'
 
 const feedCss = `
-  main > :not([data-sanersocialmedia-widget]) {
+  ${feedSelector} > :not([data-sanersocialmedia-widget]) {
     display: none!important;
   }
 `
 
-async function updateFeed({ createWidget, muteMedia }: ModificationContext) {
-  const container = await waitForElement('main')
-  if (!container) {
-    return
-  }
-  muteMedia(container)
-
-  const widget = createWidget(container)
-  if (!widget) {
-    return
-  }
-
-  widget.style.paddingTop = '25px'
-  container.appendChild(widget)
+function updateFeed({ insertQuoteWidget }: ModificationContext) {
+  return insertQuoteWidget(feedSelector, {
+    placement: 'append',
+    muteMedia: true,
+    style: { paddingTop: '25px' },
+  })
 }
 
 export default defineSite({

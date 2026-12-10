@@ -1,4 +1,4 @@
-import { checkSnoozed, getSnoozeUntilUnix, setSnoozeUntilUnix } from '~/settings'
+import { getSettings, setSettings } from '~/settings'
 
 chrome.runtime.onInstalled.addListener(details => {
   if (details.reason === 'install') {
@@ -10,11 +10,11 @@ let snoozeInterval: NodeJS.Timeout
 
 async function snoozeTick() {
   const now = Date.now()
-  const until = await getSnoozeUntilUnix()
-  const diff = until - now
+  const { snoozeUntilMs } = await getSettings('snoozeUntilMs')
+  const diff = snoozeUntilMs - now
 
   if (diff <= 0) {
-    await setSnoozeUntilUnix(0)
+    await setSettings({ snoozeUntilMs: 0 })
     return
   }
 
@@ -27,8 +27,8 @@ async function snoozeTick() {
 
 async function setupSnooze() {
   clearInterval(snoozeInterval)
-  const snoozed = await checkSnoozed()
-  if (!snoozed) {
+  const { snoozeUntilMs } = await getSettings('snoozeUntilMs')
+  if (snoozeUntilMs <= Date.now()) {
     await chrome.action.setBadgeText({ text: '' })
     return
   }

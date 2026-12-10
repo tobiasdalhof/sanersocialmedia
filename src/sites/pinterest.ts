@@ -1,6 +1,8 @@
 import logoSvg from '~/assets/pinterest.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
+
+const feedSelector = '[data-test-id="homefeed-feed"]'
+const relatedPinsSelector = '[data-test-id="relatedPins"]'
 
 export default defineSite({
   id: 'pinterest',
@@ -13,50 +15,32 @@ export default defineSite({
       name: 'Home feed',
       matches: () => true,
       css: `
-        [data-test-id="homefeed-feed"] {
+        ${feedSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget, muteMedia }) {
-        const container = await waitForElement('[data-test-id="homefeed-feed"]')
-        if (!container) {
-          return
-        }
-        muteMedia(container)
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '24px'
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(feedSelector, {
+          placement: 'after',
+          muteMedia: true,
+          style: { padding: '24px' },
+        }),
     },
     {
       id: 'related-pins',
       name: 'Related pins',
       matches: url => url.pathname.includes('/pin/'),
       css: `
-        [data-test-id="relatedPins"] {
+        ${relatedPinsSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget, muteMedia }) {
-        const container = await waitForElement('[data-test-id="relatedPins"]')
-        if (!container) {
-          return
-        }
-        muteMedia(container)
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '24px'
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(relatedPinsSelector, {
+          placement: 'after',
+          muteMedia: true,
+          style: { padding: '24px' },
+        }),
     },
   ],
 })

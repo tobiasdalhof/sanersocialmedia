@@ -1,6 +1,7 @@
 import logoSvg from '~/assets/tiktok.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
+
+const feedSelector = '[data-e2e="recommend-list-item-container"]'
 
 export default defineSite({
   id: 'tiktok',
@@ -13,22 +14,16 @@ export default defineSite({
       name: 'Home feed',
       matches: url => url.pathname === '/',
       css: `
-        [data-e2e="recommend-list-item-container"] {
+        ${feedSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget, muteMedia }) {
-        const container = await waitForElement('[data-e2e="recommend-list-item-container"]')
-        if (!container) {
-          return
-        }
-        muteMedia(container)
-        const widget = createWidget(container)
-        if (widget) {
-          widget.style.padding = '40px'
-          container.before(widget)
-        }
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(feedSelector, {
+          placement: 'before',
+          muteMedia: true,
+          style: { padding: '40px' },
+        }),
     },
     {
       id: 'video-comments',
@@ -42,32 +37,14 @@ export default defineSite({
           overflow: hidden!important;
         }
       `,
-      update({ createWidget }) {
-        waitForElement('.e178qcw44').then(container => {
-          if (!container) {
-            return
-          }
-
-          const widget = createWidget(container)
-          if (!widget) {
-            return
-          }
-
-          widget.style.paddingTop = '10px'
-          container.after(widget)
+      update({ insertQuoteWidget }) {
+        void insertQuoteWidget('.e178qcw44', {
+          placement: 'after',
+          style: { paddingTop: '10px' },
         })
-        waitForElement('.e1v8eaq60').then(container => {
-          if (!container) {
-            return
-          }
-
-          const widget = createWidget(container)
-          if (!widget) {
-            return
-          }
-
-          widget.style.paddingTop = '10px'
-          container.before(widget)
+        void insertQuoteWidget('.e1v8eaq60', {
+          placement: 'before',
+          style: { paddingTop: '10px' },
         })
       },
     },

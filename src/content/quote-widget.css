@@ -26,16 +26,3 @@
   font-size: 16px;
   opacity: 0.8;
 }
-[data-sanersocialmedia-widget] [data-footer] {
-  margin-top: 10px;
-}
-[data-sanersocialmedia-widget] [data-footer] a {
-  font-size: 14px;
-  color: inherit;
-  opacity: 0.4;
-  text-decoration: none;
-}
-[data-sanersocialmedia-widget] [data-footer] a:hover {
-  opacity: 0.8;
-  text-decoration: underline;
-}

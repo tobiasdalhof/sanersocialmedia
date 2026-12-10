@@ -1,6 +1,7 @@
 import logoSvg from '~/assets/github.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
+
+const feedSelector = '#dashboard'
 
 export default defineSite({
   id: 'github',
@@ -13,23 +14,11 @@ export default defineSite({
       name: 'Home feed',
       matches: url => url.pathname === '/',
       css: `
-        #dashboard, [aria-label="Explore"] {
+        ${feedSelector}, [aria-label="Explore"] {
           display: none!important;
         }
       `,
-      async update({ createWidget }) {
-        const container = await waitForElement('#dashboard')
-        if (!container) {
-          return
-        }
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) => insertQuoteWidget(feedSelector, { placement: 'after' }),
     },
   ],
 })

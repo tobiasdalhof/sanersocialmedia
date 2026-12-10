@@ -1,8 +1,7 @@
 import logoSvg from '~/assets/facebook.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
 
-const selectors = 'div[role="feed"], #ssrb_feed_start + div, .x1hc1fzr.x1unhpq9.x6o7n8i'
+const feedSelector = 'div[role="feed"], #ssrb_feed_start + div, .x1hc1fzr.x1unhpq9.x6o7n8i'
 
 export default defineSite({
   id: 'facebook',
@@ -15,24 +14,15 @@ export default defineSite({
       name: 'Home feed',
       matches: url => url.pathname === '/',
       css: `
-        ${selectors} {
+        ${feedSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget, muteMedia }) {
-        const container = await waitForElement(selectors)
-        if (!container) {
-          return
-        }
-        muteMedia(container)
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(feedSelector, {
+          placement: 'after',
+          muteMedia: true,
+        }),
     },
   ],
 })

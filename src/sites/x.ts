@@ -1,6 +1,9 @@
 import logoSvg from '~/assets/x.svg'
-import { defineSite } from '~/site'
-import { waitForElement } from '~/utils'
+import { defineSite } from './site'
+
+const feedSelector = '[data-testid="primaryColumn"] > div:last-child > div:nth-child(5)'
+const trendsSelector = '[data-testid="sidebarColumn"] section'
+const followSuggestionsSelector = '[data-testid="sidebarColumn"] aside'
 
 export default defineSite({
   id: 'x',
@@ -13,77 +16,48 @@ export default defineSite({
       name: 'Home feed',
       matches: () => true,
       css: `
-        [data-testid="primaryColumn"] > div:last-child > div:nth-child(5) {
+        ${feedSelector} {
           width: 0px!important;
           height: 0px!important;
           overflow: hidden!important;
         }
       `,
-      async update({ createWidget, muteMedia }) {
-        const container = await waitForElement(
-          '[data-testid="primaryColumn"] > div:last-child > div:nth-child(5)',
-        )
-        if (!container) {
-          return
-        }
-        muteMedia(container)
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '40px'
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(feedSelector, {
+          placement: 'after',
+          muteMedia: true,
+          style: { padding: '40px' },
+        }),
     },
     {
       id: 'sidebar-trends',
       name: 'Sidebar trends',
       matches: () => true,
       css: `
-        [data-testid="sidebarColumn"] section {
+        ${trendsSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget }) {
-        const container = await waitForElement('[data-testid="sidebarColumn"] section')
-        if (!container) {
-          return
-        }
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '20px'
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(trendsSelector, {
+          placement: 'after',
+          style: { padding: '20px' },
+        }),
     },
     {
       id: 'sidebar-follow-suggestions',
       name: 'Sidebar follow suggestions',
       matches: () => true,
       css: `
-        [data-testid="sidebarColumn"] aside {
+        ${followSuggestionsSelector} {
           display: none!important;
         }
       `,
-      async update({ createWidget }) {
-        const container = await waitForElement('[data-testid="sidebarColumn"] aside')
-        if (!container) {
-          return
-        }
-
-        const widget = createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '20px'
-        container.after(widget)
-      },
+      update: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(followSuggestionsSelector, {
+          placement: 'after',
+          style: { padding: '20px' },
+        }),
     },
   ],
 })
