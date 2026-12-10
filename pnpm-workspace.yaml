@@ -1,7 +1,5 @@
 allowBuilds:
-  '@parcel/watcher': true
-  esbuild: true
   super-tiny-icons: true
 
 minimumReleaseAgeExclude:
-  - '@dalhof/oxc-config@0.1.4'
+  - '@dalhof/oxc-config@0.1.5'
