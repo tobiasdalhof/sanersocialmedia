@@ -4,6 +4,9 @@ import type { RegisteredSite } from '~/sites'
 import { render } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import logo from '~/assets/logo.svg'
+import Button from '~/components/Button'
+import Select from '~/components/Select'
+import Switch from '~/components/Switch'
 import {
   getModificationMode,
   getSitesSettings,
@@ -31,30 +34,34 @@ function SiteRules({ site, settings }: { site: RegisteredSite; settings: SiteSet
   return (
     <div class="space-y-4 px-4 py-4 sm:px-5">
       {!settings.enabled && (
-        <p class="text-xs text-gray-300">Enable site blocking in the list to edit these rules.</p>
+        <p class="text-xs text-foreground-muted">
+          Enable site blocking in the list to edit these rules.
+        </p>
       )}
       {Array.from(groups, ([group, modifications]) => (
         <div key={group ?? ''}>
-          {group && <h3 class="mb-1 text-xs font-medium text-gray-400">{group}</h3>}
+          {group && <h3 class="mb-1 text-xs font-medium text-foreground-subtle">{group}</h3>}
           <div class="space-y-1">
             {modifications.map(modification => {
               const mode = getModificationMode(settings.modifications[modification.id])
+              const labelId = `rule-${site.id}-${modification.id}`
 
               return (
-                <label
+                <div
                   key={modification.id}
-                  class="flex min-h-11 items-center justify-between gap-3 py-1 text-sm leading-snug"
+                  class="flex min-h-10 items-center justify-between gap-3 py-1 text-sm leading-snug"
                 >
                   <span
-                    class={`min-w-0 wrap-break-word ${settings.enabled ? '' : 'text-gray-400'}`}
+                    id={labelId}
+                    class={`min-w-0 wrap-break-word ${settings.enabled ? '' : 'text-foreground-subtle'}`}
                   >
                     {modification.name}
                   </span>
-                  <select
-                    aria-label={`${site.name}: ${modification.name}`}
+                  <Select
+                    aria-labelledby={labelId}
                     value={mode}
                     disabled={!settings.enabled}
-                    class={`min-h-9 w-32 shrink-0 rounded-md border border-dark-300 bg-dark-500 px-2.5 py-1.5 text-sm scheme-dark ring-blue-500 transition-colors focus-visible:ring-2 enabled:cursor-pointer enabled:hover:border-dark-100 disabled:opacity-50 sm:w-36 ${mode !== 'off' ? 'text-light-800' : 'text-gray-400'}`}
+                    class={`w-32 shrink-0 sm:w-36 ${mode !== 'off' ? 'text-foreground' : 'text-foreground-subtle'}`}
                     onChange={event =>
                       setModificationMode(
                         site,
@@ -66,8 +73,8 @@ function SiteRules({ site, settings }: { site: RegisteredSite; settings: SiteSet
                     <option value="off">Off</option>
                     <option value="block">Block</option>
                     <option value="always">Always block</option>
-                  </select>
-                </label>
+                  </Select>
+                </div>
               )
             })}
           </div>
@@ -96,7 +103,7 @@ function SiteSettingsDialog({
     <dialog
       ref={dialogRef}
       aria-labelledby="site-settings-heading"
-      class="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain rounded-lg border border-dark-300 bg-dark-800 text-light-800 shadow-xl backdrop:bg-black/70"
+      class="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain rounded-lg border border-border bg-surface text-foreground shadow-xl backdrop:bg-overlay/70"
       onClose={onClose}
       onClick={event => {
         if (event.target === event.currentTarget) {
@@ -104,19 +111,14 @@ function SiteSettingsDialog({
         }
       }}
     >
-      <header class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-dark-300 bg-dark-800 px-4 py-2 sm:px-5">
+      <header class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-2 sm:px-5">
         <h2 id="site-settings-heading" class="flex min-w-0 items-center gap-3 font-semibold">
           <img src={site.logoSvg} alt="" class="size-7 shrink-0 rounded-md" />
           {site.name} settings
         </h2>
-        <button
-          type="button"
-          aria-label="Close"
-          class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-gray-400 ring-blue-500 transition-colors hover:bg-dark-500 hover:text-white focus-visible:ring-2"
-          onClick={() => dialogRef.current?.close()}
-        >
+        <Button size="icon" aria-label="Close" onClick={() => dialogRef.current?.close()}>
           <span aria-hidden="true" class="icon-[mdi--close] text-lg" />
-        </button>
+        </Button>
       </header>
       <SiteRules site={site} settings={settings} />
     </dialog>
@@ -133,35 +135,34 @@ function SiteRow({
   onEdit: () => void
 }) {
   return (
-    <li class="flex items-center gap-2 bg-dark-800 px-4 py-1 sm:gap-3 sm:px-5">
-      <div class="flex min-w-0 flex-1 items-center gap-3 font-semibold">
+    <li class="flex items-center gap-2 bg-surface px-4 py-1 max-[360px]:gap-1 max-[360px]:px-2 sm:gap-3 sm:px-5">
+      <div class="flex min-w-0 flex-1 items-center gap-3 font-semibold max-[360px]:gap-2">
         <img src={site.logoSvg} alt="" class="size-7 shrink-0 rounded-md" />
-        <span class="min-w-0">{site.name}</span>
+        <span class="min-w-0 wrap-break-word">{site.name}</span>
       </div>
-      <button
-        type="button"
-        aria-label={`Edit ${site.name} settings`}
-        aria-haspopup="dialog"
-        class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-gray-400 ring-blue-500 transition-colors hover:bg-dark-500 hover:text-white focus-visible:ring-2"
-        onClick={onEdit}
-      >
-        <span aria-hidden="true" class="icon-[mdi--cog] text-lg" />
-      </button>
-      <label class="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm">
-        <input
-          type="checkbox"
-          role="switch"
-          class="peer sr-only"
-          aria-label={`Allow blocking on ${site.name}`}
-          checked={settings.enabled}
-          onChange={() => toggleSite(site)}
-        />
-        <span
-          aria-hidden="true"
-          class="relative h-5 w-9 shrink-0 rounded-full bg-gray-500 ring-blue-500 transition-colors peer-checked:bg-green-700 peer-focus-visible:ring-2 after:absolute after:top-0.75 after:left-0.75 after:size-3.5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4 motion-reduce:transition-none motion-reduce:after:transition-none"
-        />
-      </label>
+      <Button aria-label={`Edit ${site.name} settings`} aria-haspopup="dialog" onClick={onEdit}>
+        <span aria-hidden="true" class="icon-[mdi--cog]" />
+        Settings
+      </Button>
+      <Switch
+        aria-label={`Allow blocking on ${site.name}`}
+        checked={settings.enabled}
+        onChange={() => toggleSite(site)}
+      />
     </li>
+  )
+}
+
+function SupportLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a
+      href={href}
+      class="rounded-sm underline underline-offset-2 ring-focus hover:text-foreground-strong focus-visible:ring-2"
+      target="_blank"
+      rel="noreferrer"
+    >
+      {children}
+    </a>
   )
 }
 
@@ -190,40 +191,23 @@ function App() {
   }
 
   return (
-    <div class="mx-auto max-w-2xl px-4 pt-6 pb-8 sm:px-6 sm:pt-8">
-      <header class="mb-6">
+    <div class="mx-auto max-w-2xl px-4 pt-6 pb-8 max-[360px]:px-2 sm:px-6 sm:pt-8">
+      <header class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div class="flex items-center gap-3">
-          <img src={logo} alt="" class="size-7 rounded-full" />
+          <img src={logo} alt="" class="size-7 shrink-0 rounded-full" />
           <h1 class="font-semibold">Saner Social Media</h1>
         </div>
-        <p class="mt-2 text-sm text-gray-400">Manage distractions across your sites.</p>
+        <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
+          <Button onClick={() => void setAllSitesEnabled(true)}>Enable all</Button>
+          <Button onClick={() => void setAllSitesEnabled(false)}>Disable all</Button>
+        </div>
       </header>
 
       <main>
-        <div class="mb-2 flex flex-wrap items-center justify-between gap-x-3">
-          <h2 class="font-semibold">Sites</h2>
-          <div class="flex items-center gap-1">
-            <button
-              type="button"
-              class="min-h-10 cursor-pointer rounded-md px-2 text-sm text-gray-400 ring-blue-500 transition-colors hover:bg-dark-500 hover:text-white focus-visible:ring-2"
-              onClick={() => void setAllSitesEnabled(true)}
-            >
-              Enable all
-            </button>
-            <span aria-hidden="true" class="text-gray-500">
-              ·
-            </span>
-            <button
-              type="button"
-              class="min-h-10 cursor-pointer rounded-md px-2 text-sm text-gray-400 ring-blue-500 transition-colors hover:bg-dark-500 hover:text-white focus-visible:ring-2"
-              onClick={() => void setAllSitesEnabled(false)}
-            >
-              Disable all
-            </button>
-          </div>
-        </div>
-
-        <ul class="divide-y divide-dark-300 overflow-hidden rounded-lg border border-dark-300">
+        <ul
+          aria-label="Sites"
+          class="divide-y divide-border overflow-hidden rounded-lg border border-border"
+        >
           {sites.map(site => (
             <SiteRow
               key={site.id}
@@ -242,26 +226,16 @@ function App() {
           />
         )}
 
-        <footer class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-gray-300">
-          <a
-            href={chromeWebStoreLink}
-            class="inline-flex min-h-11 items-center gap-2 rounded-sm px-1 ring-blue-500 hover:text-white focus-visible:ring-2"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span aria-hidden="true" class="icon-[mdi--google-chrome] text-lg" />
-            Write a review
-          </a>
-          <a
-            href={githubLink}
-            class="inline-flex min-h-11 items-center gap-2 rounded-sm px-1 ring-blue-500 hover:text-white focus-visible:ring-2"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span aria-hidden="true" class="icon-[mdi--github] text-lg" />
-            Source code
-          </a>
-        </footer>
+        <section class="mt-6">
+          <h2 class="mb-2 font-semibold">Support the project</h2>
+          <p class="text-sm leading-relaxed text-foreground-muted">
+            {'Enjoying Saner Social Media? You can help improve the project by '}
+            <SupportLink href={`${chromeWebStoreLink}/reviews`}>writing a review</SupportLink>
+            {' or '}
+            <SupportLink href={`${githubLink}/issues`}>reporting issues on GitHub</SupportLink>.
+            Thanks for your support!
+          </p>
+        </section>
       </main>
     </div>
   )

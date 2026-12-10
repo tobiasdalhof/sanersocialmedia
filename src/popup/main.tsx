@@ -1,6 +1,7 @@
 import { render } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import logo from '~/assets/logo.svg'
+import Button from '~/components/Button'
 import { getSettings, setSettings } from '~/settings'
 import EnterCode from './EnterCode'
 import '~/ui.css'
@@ -85,15 +86,12 @@ function App() {
     <div class="w-64 p-3 select-none">
       <header class="mb-3 flex items-center justify-between">
         <img src={logo} alt="Saner Social Media" class="mr-2 h-7 rounded-full" />
-        <button
-          class="flex cursor-pointer items-center rounded-sm bg-dark-800 px-3 py-2 leading-none font-semibold ring-blue-500 hover:bg-dark-500 active:ring-2"
-          onClick={() => chrome.runtime.openOptionsPage()}
-        >
-          <span aria-hidden="true" class="mr-1.5 icon-[mdi--cog]" />
+        <Button onClick={() => chrome.runtime.openOptionsPage()}>
+          <span aria-hidden="true" class="icon-[mdi--cog]" />
           <span>Settings</span>
-        </button>
+        </Button>
       </header>
-      <section class="flex min-h-42 flex-col justify-center rounded-lg border border-dark-300 bg-dark-500 p-4 text-center">
+      <section class="flex min-h-42 flex-col justify-center rounded-lg border border-border bg-surface-raised p-4 text-center">
         {screen === 'blocked' && (
           <div>
             <h2 class="mb-2 font-bold">Extension is active</h2>
@@ -113,33 +111,27 @@ function App() {
                 onChange={event => {
                   event.currentTarget.value = String(Number(event.currentTarget.value))
                 }}
-                class="mx-2 my-2 inline-block w-10 rounded-sm bg-white p-0.5 text-center text-dark-500 [&::-webkit-inner-spin-button]:opacity-100"
+                class="mx-2 my-2 inline-block w-10 rounded-sm bg-input p-0.5 text-center text-input-foreground [&::-webkit-inner-spin-button]:opacity-100"
                 type="number"
                 min="1"
                 step="1"
               />
               <label for="minutes">minutes.</label>
             </div>
-            <button
-              class="block w-full cursor-pointer rounded-sm bg-red-500 px-3 py-2 text-center leading-none font-semibold text-red-50 hover:bg-red-600 active:bg-red-700"
-              onClick={() => setScreen('enter_code')}
-            >
+            <Button variant="critical" class="w-full" onClick={() => setScreen('enter_code')}>
               Pause blocking
-            </button>
+            </Button>
           </div>
         )}
         {screen === 'unblocked' && (
           <div>
             <h2 class="mb-2 font-bold">Blocking is snoozed</h2>
-            <div class="mb-4 text-4xl font-light text-blue-500">
+            <div class="mb-4 text-4xl font-light text-primary tabular-nums">
               {formatCountdown(remainingSeconds)}
             </div>
-            <button
-              class="block w-full cursor-pointer rounded-sm bg-blue-500 px-3 py-2 text-center leading-none font-semibold text-blue-50 hover:bg-blue-600 active:bg-blue-700"
-              onClick={unsnooze}
-            >
+            <Button variant="primary" class="w-full" onClick={unsnooze}>
               Resume blocking
-            </button>
+            </Button>
           </div>
         )}
         {screen === 'enter_code' && (

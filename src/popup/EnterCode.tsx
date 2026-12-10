@@ -1,5 +1,6 @@
 import type { TargetedInputEvent } from 'preact'
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
+import Button from '~/components/Button'
 
 const codeLength = 5
 
@@ -54,14 +55,14 @@ export default function EnterCode({ onConfirmed, onCancel }: EnterCodeProps) {
   return (
     <div class="flex flex-col items-center">
       <div class="mb-2 flex flex-col items-center">
-        <div class="text-sm text-yellow-400">Enter code to confirm</div>
+        <div class="text-sm text-warning">Enter code to confirm</div>
         <div class="font-mono text-2xl font-bold tracking-widest">{code}</div>
       </div>
       <div class="mb-4 flex gap-2">
         {enteredCode.map((char, index) => (
           <div
             key={`char-${index}`}
-            class="flex h-7 w-7 items-center justify-center rounded-sm bg-dark-100 font-mono text-lg"
+            class="flex h-7 w-7 items-center justify-center rounded-sm bg-surface-emphasized font-mono text-lg"
           >
             {char}
           </div>
@@ -71,22 +72,19 @@ export default function EnterCode({ onConfirmed, onCancel }: EnterCodeProps) {
           value={inputChar}
           type="text"
           maxLength={1}
-          class={`h-7 w-7 rounded-sm bg-white text-center font-mono text-lg leading-none outline-hidden ${hasError ? 'text-red-600' : 'text-gray-600'}`}
+          class={`h-7 w-7 rounded-sm bg-input text-center font-mono text-lg leading-none outline-hidden ${hasError ? 'text-critical-text' : 'text-input-foreground-muted'}`}
           onInput={handleInput}
         />
         {Array.from({ length: emptySlots }, (_, index) => (
           <div
             key={`placeholder-${index}`}
-            class="flex h-7 w-7 items-center justify-center rounded-sm bg-dark-100/50"
+            class="flex h-7 w-7 items-center justify-center rounded-sm bg-surface-emphasized/50"
           />
         ))}
       </div>
-      <button
-        class="block w-full cursor-pointer rounded-sm bg-blue-500 px-3 py-2 text-center leading-none font-semibold text-blue-50 hover:bg-blue-600 active:bg-blue-700"
-        onClick={onCancel}
-      >
+      <Button variant="primary" class="w-full" onClick={onCancel}>
         Cancel
-      </button>
+      </Button>
     </div>
   )
 }
