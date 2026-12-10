@@ -38,9 +38,6 @@ importers:
       preact:
         specifier: ^11.3.0
         version: 11.3.0
-      super-tiny-icons:
-        specifier: ^0.6.0
-        version: 0.6.0
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -871,10 +868,6 @@ packages:
   nth-check@2.1.1:
     resolution: {integrity: sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==}
 
-  opencollective-postinstall@2.0.3:
-    resolution: {integrity: sha512-8AV/sCtuzUeTo8gQK5qDZzARrulB3egtLzFgteqB2tcT4Mw7B8Kt7JcDHmltjz6FOAHsvTevk70gZEbhM4ZS9Q==}
-    hasBin: true
-
   oxfmt@0.82.0:
     resolution: {integrity: sha512-eiQrzNIwQd5Ew2UT6MX1a5vIYYocIlXv2w0eNooVMWaD0+DoeR7l4SflissRIMx8mNjHBlPi+xDBf6nAKJxYQw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -941,9 +934,6 @@ packages:
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
-
-  super-tiny-icons@0.6.0:
-    resolution: {integrity: sha512-xJ7jIAO8qCnmXQBcHdBA4oSdvyiDM4aWX/mViWaLNhBnDE9/xwsKTakObdhEUs36JZ/rfzqI+Uc72LgnPxvPUw==}
 
   svgo@4.1.0:
     resolution: {integrity: sha512-bkxnTg1kSU0guhIBmibA6UUhrQmPVA1XsQLN+ylCd+UWzbnLkySOcXpyk1mrl05f+pcaCx2eHb+sp6BgMZWX+Q==}
@@ -1543,8 +1533,6 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  opencollective-postinstall@2.0.3: {}
-
   oxfmt@0.82.0:
     dependencies:
       tinypool: 2.2.0
@@ -1632,10 +1620,6 @@ snapshots:
   sax@1.6.1: {}
 
   source-map-js@1.3.0: {}
-
-  super-tiny-icons@0.6.0:
-    dependencies:
-      opencollective-postinstall: 2.0.3
 
   svgo@4.1.0:
     dependencies:

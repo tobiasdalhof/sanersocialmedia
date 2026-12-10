@@ -1,4 +1,4 @@
-import logoSvg from 'super-tiny-icons/images/svg/facebook.svg'
+import logoSvg from '~/assets/facebook.svg'
 import { defineSite } from '~/site'
 import { waitForElement } from '~/utils'
 

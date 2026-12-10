@@ -1,4 +1,4 @@
-import logoSvg from 'super-tiny-icons/images/svg/x.svg'
+import logoSvg from '~/assets/x.svg'
 import { defineSite } from '~/site'
 import { waitForElement } from '~/utils'
 

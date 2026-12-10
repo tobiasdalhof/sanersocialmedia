@@ -1,5 +1,5 @@
 import type { ModificationContext } from '~/site'
-import logoSvg from 'super-tiny-icons/images/svg/youtube.svg'
+import logoSvg from '~/assets/youtube.svg'
 import { defineSite } from '~/site'
 import { waitForElement } from '~/utils'
 

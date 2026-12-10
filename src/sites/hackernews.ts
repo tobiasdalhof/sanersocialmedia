@@ -1,5 +1,5 @@
 import type { ModificationContext } from '~/site'
-import logoSvg from 'super-tiny-icons/images/svg/hackernews.svg'
+import logoSvg from '~/assets/hackernews.svg'
 import { defineSite } from '~/site'
 import { waitForElement } from '~/utils'
 

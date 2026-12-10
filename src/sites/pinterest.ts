@@ -1,4 +1,4 @@
-import logoSvg from 'super-tiny-icons/images/svg/pinterest.svg'
+import logoSvg from '~/assets/pinterest.svg'
 import { defineSite } from '~/site'
 import { waitForElement } from '~/utils'
 

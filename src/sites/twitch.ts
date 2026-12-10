@@ -1,4 +1,4 @@
-import logoSvg from 'super-tiny-icons/images/svg/twitch.svg'
+import logoSvg from '~/assets/twitch.svg'
 import { defineSite } from '~/site'
 import { waitForElement } from '~/utils'
 

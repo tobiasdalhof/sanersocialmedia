@@ -1,4 +1,4 @@
-import logoSvg from 'super-tiny-icons/images/svg/tiktok.svg'
+import logoSvg from '~/assets/tiktok.svg'
 import { defineSite } from '~/site'
 import { waitForElement } from '~/utils'
 
