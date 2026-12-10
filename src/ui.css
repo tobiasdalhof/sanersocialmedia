@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 @plugin '@iconify/tailwind4';
@@ -7,7 +7,7 @@
 @source './popup';
 
 @theme {
-  --font-sans: 'Readex Pro', sans-serif;
+  --font-sans: 'Inter', sans-serif;
   --font-mono: monospace;
 
   --color-dark-100: #3c3c3c;
