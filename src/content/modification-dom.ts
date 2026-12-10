@@ -1,6 +1,6 @@
 import type { ModificationKey } from '~/sites'
 import { getRandomQuote } from '~/quotes'
-import { hasDarkBackground } from '~/utils'
+import { hasDarkBg } from '~/utils'
 
 const modificationIdAttribute = 'data-site-action-id'
 
@@ -32,7 +32,7 @@ export function createWidget(id: ModificationKey, target: HTMLElement): HTMLElem
   const widget = document.createElement('div')
   widget.setAttribute(modificationIdAttribute, id)
   widget.setAttribute('data-sanersocialmedia-widget', '')
-  if (hasDarkBackground(target)) {
+  if (hasDarkBg(target)) {
     widget.setAttribute('data-is-dark', '')
   } else {
     widget.setAttribute('data-is-light', '')
