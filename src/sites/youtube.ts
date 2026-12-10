@@ -1,4 +1,4 @@
-import type { ModificationContext } from './site'
+import type { RuleContext } from './site'
 import logoSvg from '~/assets/youtube.svg'
 import { defineSite } from './site'
 
@@ -21,7 +21,7 @@ function hideFeedCss(selector: string) {
   `
 }
 
-function updateFeed(selector: string, { insertQuoteWidget }: ModificationContext) {
+function updateFeed(selector: string, { insertQuoteWidget }: RuleContext) {
   return insertQuoteWidget(selector, {
     placement: 'after',
     muteMedia: true,
@@ -34,14 +34,14 @@ export default defineSite({
   logoSvg,
   name: 'YouTube',
   matches: url => url.host.replace('www.', '') === 'youtube.com',
-  modifications: [
+  rules: [
     {
       id: 'home-feed',
       name: 'Home feed',
       group: 'Home',
       matches: url => url.pathname === '/',
       css: hideFeedCss(homeFeedSelector),
-      update: context => updateFeed(homeFeedSelector, context),
+      updateDom: context => updateFeed(homeFeedSelector, context),
     },
     {
       id: 'home-feed-shorts',
@@ -60,7 +60,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(sidebarSuggestionsSelector, {
           placement: 'after',
           style: { paddingBottom: '40px' },
@@ -78,7 +78,7 @@ export default defineSite({
           overflow: hidden!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(commentsSelector, {
           placement: 'after',
           style: { paddingBottom: '40px' },
@@ -107,7 +107,7 @@ export default defineSite({
           overflow: hidden!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(shortsSelector, {
           placement: 'after',
           muteMedia: true,
@@ -120,7 +120,7 @@ export default defineSite({
       group: 'Subscriptions',
       matches: url => url.pathname === '/feed/subscriptions',
       css: hideFeedCss(subscriptionsFeedSelector),
-      update: context => updateFeed(subscriptionsFeedSelector, context),
+      updateDom: context => updateFeed(subscriptionsFeedSelector, context),
     },
     {
       id: 'subscriptions-feed-shorts',

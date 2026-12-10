@@ -8,7 +8,7 @@ export default defineSite({
   logoSvg,
   name: 'TikTok',
   matches: url => url.host.replace('www.', '') === 'tiktok.com',
-  modifications: [
+  rules: [
     {
       id: 'home-feed',
       name: 'Home feed',
@@ -18,7 +18,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(feedSelector, {
           placement: 'before',
           muteMedia: true,
@@ -37,7 +37,7 @@ export default defineSite({
           overflow: hidden!important;
         }
       `,
-      update({ insertQuoteWidget }) {
+      updateDom({ insertQuoteWidget }) {
         void insertQuoteWidget('.e178qcw44', {
           placement: 'after',
           style: { paddingTop: '10px' },

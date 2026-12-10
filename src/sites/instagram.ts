@@ -1,4 +1,4 @@
-import type { ModificationContext } from './site'
+import type { RuleContext } from './site'
 import logoSvg from '~/assets/instagram.svg'
 import { defineSite } from './site'
 
@@ -9,7 +9,7 @@ const feedCss = `
   }
 `
 
-function updateFeed({ insertQuoteWidget }: ModificationContext) {
+function updateFeed({ insertQuoteWidget }: RuleContext) {
   return insertQuoteWidget(feedSelector, {
     placement: 'append',
     muteMedia: true,
@@ -22,27 +22,27 @@ export default defineSite({
   logoSvg,
   name: 'Instagram',
   matches: url => url.host.replace('www.', '') === 'instagram.com',
-  modifications: [
+  rules: [
     {
       id: 'home-feed',
       name: 'Home feed',
       matches: url => ['/'].includes(url.pathname),
       css: feedCss,
-      update: updateFeed,
+      updateDom: updateFeed,
     },
     {
       id: 'explore',
       name: 'Explore feed',
       matches: url => ['/explore', '/explore/'].includes(url.pathname),
       css: feedCss,
-      update: updateFeed,
+      updateDom: updateFeed,
     },
     {
       id: 'reels',
       name: 'Reels feed',
       matches: url => url.pathname.includes('/reels'),
       css: feedCss,
-      update: updateFeed,
+      updateDom: updateFeed,
     },
   ],
 })

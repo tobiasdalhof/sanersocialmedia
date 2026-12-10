@@ -10,7 +10,7 @@ export default defineSite({
   logoSvg,
   name: 'X',
   matches: url => url.host.replace('www.', '') === 'x.com',
-  modifications: [
+  rules: [
     {
       id: 'home-feed',
       name: 'Home feed',
@@ -22,7 +22,7 @@ export default defineSite({
           overflow: hidden!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(feedSelector, {
           placement: 'after',
           muteMedia: true,
@@ -38,7 +38,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(trendsSelector, {
           placement: 'after',
           style: { padding: '20px' },
@@ -53,7 +53,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(followSuggestionsSelector, {
           placement: 'after',
           style: { padding: '20px' },

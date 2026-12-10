@@ -1,4 +1,4 @@
-import type { ModificationContext } from './site'
+import type { RuleContext } from './site'
 import logoSvg from '~/assets/reddit.svg'
 import { defineSite } from './site'
 
@@ -10,7 +10,7 @@ const feedCss = `
   }
 `
 
-function updateFeed({ insertQuoteWidget }: ModificationContext) {
+function updateFeed({ insertQuoteWidget }: RuleContext) {
   return insertQuoteWidget(feedSelector, {
     placement: 'append',
     muteMedia: true,
@@ -23,20 +23,20 @@ export default defineSite({
   logoSvg,
   name: 'Reddit',
   matches: url => url.host.replace('www.', '') === 'reddit.com',
-  modifications: [
+  rules: [
     {
       id: 'home-feed',
       name: 'Home feed',
       matches: url => url.pathname === '/',
       css: feedCss,
-      update: updateFeed,
+      updateDom: updateFeed,
     },
     {
       id: 'subreddit-feed',
       name: 'Subreddit feeds',
       matches: url => url.pathname.includes('/r/') && !url.pathname.includes('/comments/'),
       css: feedCss,
-      update: updateFeed,
+      updateDom: updateFeed,
     },
   ],
 })

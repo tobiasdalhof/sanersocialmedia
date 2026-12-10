@@ -9,7 +9,7 @@ export default defineSite({
   logoSvg,
   name: 'LinkedIn',
   matches: url => url.host.replace('www.', '') === 'linkedin.com',
-  modifications: [
+  rules: [
     {
       id: 'home-feed',
       name: 'Home feed',
@@ -19,7 +19,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(feedSelector, {
           placement: 'before',
           muteMedia: true,
@@ -35,7 +35,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(sidebarFeedSelector, {
           placement: 'after',
           style: { padding: '20px' },

@@ -9,7 +9,7 @@ export default defineSite({
   logoSvg,
   name: 'Pinterest',
   matches: url => url.host.replace('www.', '').includes('pinterest.'),
-  modifications: [
+  rules: [
     {
       id: 'home-feed',
       name: 'Home feed',
@@ -19,7 +19,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(feedSelector, {
           placement: 'after',
           muteMedia: true,
@@ -35,7 +35,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(relatedPinsSelector, {
           placement: 'after',
           muteMedia: true,

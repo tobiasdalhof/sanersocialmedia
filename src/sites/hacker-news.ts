@@ -1,4 +1,4 @@
-import type { ModificationContext } from './site'
+import type { RuleContext } from './site'
 import logoSvg from '~/assets/hackernews.svg'
 import { defineSite } from './site'
 
@@ -14,7 +14,7 @@ const hideFeedChildrenCss = `
   }
 `
 
-function updateFeed({ insertQuoteWidget }: ModificationContext) {
+function updateFeed({ insertQuoteWidget }: RuleContext) {
   return insertQuoteWidget(feedContainerSelector, {
     placement: 'append',
     style: { padding: '25px' },
@@ -26,27 +26,27 @@ export default defineSite({
   logoSvg,
   name: 'Hacker News',
   matches: url => url.host === 'news.ycombinator.com',
-  modifications: [
+  rules: [
     {
       id: 'home-feed',
       name: 'Home feed',
       matches: url => ['/', '/news'].includes(url.pathname),
       css: hideHomeFeedCss,
-      update: updateFeed,
+      updateDom: updateFeed,
     },
     {
       id: 'newest-feed',
       name: 'Newest feed',
       matches: url => url.pathname === '/newest',
       css: hideFeedChildrenCss,
-      update: updateFeed,
+      updateDom: updateFeed,
     },
     {
       id: 'front-feed',
       name: 'Front feed',
       matches: url => url.pathname === '/front',
       css: hideFeedChildrenCss,
-      update: updateFeed,
+      updateDom: updateFeed,
     },
   ],
 })

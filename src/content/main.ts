@@ -1,6 +1,6 @@
 import { getSettings, getSiteSettings } from '~/settings'
 import { sites } from '~/sites'
-import { syncSiteModifications } from './sync-page'
+import { syncSiteRules } from './sync-page'
 import './quote-widget.css'
 
 function onPathnameChange(handler: () => void) {
@@ -32,9 +32,9 @@ async function syncCurrentPage() {
       return
     }
 
-    const { sites: storedSites, snoozeUntilMs } = await getSettings('sites', 'snoozeUntilMs')
+    const { sites: storedSites, pauseUntilMs } = await getSettings('sites', 'pauseUntilMs')
     const siteSettings = getSiteSettings(site, storedSites)
-    syncSiteModifications(site, url, siteSettings, snoozeUntilMs > Date.now())
+    syncSiteRules(site, url, siteSettings, pauseUntilMs > Date.now())
   } finally {
     isSyncing = false
   }
@@ -44,7 +44,7 @@ void syncCurrentPage()
 setInterval(syncCurrentPage, 1000)
 onPathnameChange(syncCurrentPage)
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'sync' && (changes.sites || changes.snoozeUntilMs)) {
+  if (area === 'sync' && (changes.sites || changes.pauseUntilMs)) {
     void syncCurrentPage()
   }
 })

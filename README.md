@@ -29,7 +29,8 @@ Tired of social media draining your time and energy? Saner Social Media helps yo
 
 ## Other features
 
-- Temporarily unblock sites for a set amount of time
+- Configure site rules individually as Off, On, or Always on
+- Pause rules for a set amount of time, while always-on rules remain active
 - Shows over 1600 different inspiring and uplifting quotes
 - It works with dark modes
 

@@ -1,5 +1,5 @@
-import type { ModificationMode, SiteSettings, SitesSettings } from '~/settings'
-import type { SiteModification } from '~/sites/site'
+import type { RuleMode, SiteSettings, SitesSettings } from '~/settings'
+import type { SiteRule } from '~/sites/site'
 import type { RegisteredSite } from '~/sites'
 import { render } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
@@ -8,10 +8,10 @@ import Button from '~/components/Button'
 import Select from '~/components/Select'
 import Switch from '~/components/Switch'
 import {
-  getModificationMode,
+  getRuleMode,
   getSitesSettings,
   setAllSitesEnabled,
-  setModificationMode,
+  setRuleMode,
   toggleSite,
 } from '~/settings'
 import { sites } from '~/sites'
@@ -22,40 +22,39 @@ const chromeWebStoreLink =
 const githubLink = 'https://github.com/tobiasdalhof/sanersocialmedia'
 
 function SiteRules({ site, settings }: { site: RegisteredSite; settings: SiteSettings }) {
-  const groups = new Map<string | undefined, SiteModification[]>()
-  const modifications: readonly SiteModification[] = site.modifications
+  const groups = new Map<string | undefined, SiteRule[]>()
+  const rules: readonly SiteRule[] = site.rules
 
-  for (const modification of modifications) {
-    const group = groups.get(modification.group) ?? []
-    group.push(modification)
-    groups.set(modification.group, group)
+  for (const rule of rules) {
+    const group = groups.get(rule.group) ?? []
+    group.push(rule)
+    groups.set(rule.group, group)
   }
 
   return (
     <div class="space-y-4 px-4 py-4 sm:px-5">
       {!settings.enabled && (
-        <p class="text-xs text-foreground-muted">
-          Enable site blocking in the list to edit these rules.
-        </p>
+        <p class="text-xs text-foreground-muted">Enable this site in the list to edit its rules.</p>
       )}
-      {Array.from(groups, ([group, modifications]) => (
+      <p class="text-xs text-foreground-muted">Always-on rules remain active during a pause.</p>
+      {Array.from(groups, ([group, rules]) => (
         <div key={group ?? ''}>
           {group && <h3 class="mb-1 text-xs font-medium text-foreground-subtle">{group}</h3>}
           <div class="space-y-1">
-            {modifications.map(modification => {
-              const mode = getModificationMode(settings.modifications[modification.id])
-              const labelId = `rule-${site.id}-${modification.id}`
+            {rules.map(rule => {
+              const mode = getRuleMode(settings.rules[rule.id])
+              const labelId = `rule-${site.id}-${rule.id}`
 
               return (
                 <div
-                  key={modification.id}
+                  key={rule.id}
                   class="flex min-h-10 items-center justify-between gap-3 py-1 text-sm leading-snug"
                 >
                   <span
                     id={labelId}
                     class={`min-w-0 wrap-break-word ${settings.enabled ? '' : 'text-foreground-subtle'}`}
                   >
-                    {modification.name}
+                    {rule.name}
                   </span>
                   <Select
                     aria-labelledby={labelId}
@@ -63,16 +62,12 @@ function SiteRules({ site, settings }: { site: RegisteredSite; settings: SiteSet
                     disabled={!settings.enabled}
                     class={`w-32 shrink-0 sm:w-36 ${mode !== 'off' ? 'text-foreground' : 'text-foreground-subtle'}`}
                     onChange={event =>
-                      setModificationMode(
-                        site,
-                        modification.id,
-                        event.currentTarget.value as ModificationMode,
-                      )
+                      setRuleMode(site, rule.id, event.currentTarget.value as RuleMode)
                     }
                   >
                     <option value="off">Off</option>
-                    <option value="block">Block</option>
-                    <option value="always">Always block</option>
+                    <option value="on">On</option>
+                    <option value="always">Always on</option>
                   </Select>
                 </div>
               )
@@ -145,7 +140,7 @@ function SiteRow({
         Settings
       </Button>
       <Switch
-        aria-label={`Allow blocking on ${site.name}`}
+        aria-label={`Enable rules for ${site.name}`}
         checked={settings.enabled}
         onChange={() => toggleSite(site)}
       />

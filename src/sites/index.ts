@@ -1,4 +1,4 @@
-import type { Site, SiteModification } from './site'
+import type { Site, SiteRule } from './site'
 import facebook from './facebook'
 import github from './github'
 import hackerNews from './hacker-news'
@@ -30,16 +30,14 @@ export const sites = [
 export type RegisteredSite = (typeof sites)[number]
 export type SiteId = RegisteredSite['id']
 
-type ModificationKeyFor<T extends Site> = T extends Site
-  ? `${T['id']}:${T['modifications'][number]['id']}`
-  : never
+type RuleKeyFor<T extends Site> = T extends Site ? `${T['id']}:${T['rules'][number]['id']}` : never
 
-export type ModificationKey = ModificationKeyFor<RegisteredSite>
+export type RuleKey = RuleKeyFor<RegisteredSite>
 
-export function getSiteModificationEntries(site: RegisteredSite) {
-  return site.modifications.map((modification: SiteModification) => ({
-    modification,
-    // Iterating this site's modifications keeps the pair valid.
-    key: `${site.id}:${modification.id}` as ModificationKey,
+export function getSiteRuleEntries(site: RegisteredSite) {
+  return site.rules.map((rule: SiteRule) => ({
+    rule,
+    // Iterating this site's rules keeps the pair valid.
+    key: `${site.id}:${rule.id}` as RuleKey,
   }))
 }

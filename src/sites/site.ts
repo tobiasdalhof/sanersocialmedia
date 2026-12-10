@@ -3,30 +3,30 @@ export interface Site {
   name: string
   logoSvg: string
   matches: (url: URL) => boolean
-  modifications: readonly SiteModification[]
+  rules: readonly SiteRule[]
 }
 
 export function defineSite<const T extends Site>(site: T): T {
   return site
 }
 
-export interface SiteModification {
+export interface SiteRule {
   id: string
   name: string
   group?: string
   matches: (url: URL) => boolean
-  /** Installed while the modification is active, before update runs. */
+  /** Installed while the rule is active, before updateDom runs. */
   css?: string
-  update?: (context: ModificationContext) => void | Promise<void>
+  updateDom?: (context: RuleContext) => void | Promise<void>
 }
 
 export interface QuoteWidgetOptions {
   placement: 'before' | 'after' | 'append'
-  /** Mutes and pauses media within the target while the modification is active. */
+  /** Mutes and pauses media within the target while the rule is active. */
   muteMedia?: boolean
   style?: Partial<CSSStyleDeclaration>
 }
 
-export interface ModificationContext {
+export interface RuleContext {
   insertQuoteWidget: (selector: string, options: QuoteWidgetOptions) => Promise<void>
 }

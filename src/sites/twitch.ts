@@ -8,7 +8,7 @@ export default defineSite({
   logoSvg,
   name: 'Twitch',
   matches: url => url.host.replace('www.', '') === 'twitch.tv',
-  modifications: [
+  rules: [
     {
       id: 'home-feed',
       name: 'Home feed',
@@ -18,7 +18,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(feedSelector, {
           placement: 'before',
           muteMedia: true,

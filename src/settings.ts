@@ -1,16 +1,16 @@
 import type { RegisteredSite, SiteId } from './sites'
 import { sites } from './sites'
 
-interface ModificationSettings {
+interface RuleSettings {
   enabled: boolean
-  keepEnabledWhenSnoozed?: boolean
+  keepEnabledWhenPaused?: boolean
 }
 
-export type ModificationMode = 'off' | 'block' | 'always'
+export type RuleMode = 'off' | 'on' | 'always'
 
 export interface SiteSettings {
   enabled: boolean
-  modifications: Record<string, ModificationSettings>
+  rules: Record<string, RuleSettings>
 }
 
 export type SitesSettings = Record<SiteId, SiteSettings>
@@ -18,9 +18,9 @@ type StoredSitesSettings = Partial<Record<SiteId, Partial<SiteSettings>>>
 
 interface StorageSettings {
   sites: StoredSitesSettings
-  snoozeDurationMinutes: number
-  /** Unix time in milliseconds, or 0 when not snoozed. */
-  snoozeUntilMs: number
+  pauseDurationMinutes: number
+  /** Unix time in milliseconds, or 0 when not paused. */
+  pauseUntilMs: number
 }
 
 export async function getSettings<K extends keyof StorageSettings>(
@@ -28,8 +28,8 @@ export async function getSettings<K extends keyof StorageSettings>(
 ): Promise<Pick<StorageSettings, K>> {
   const defaults: StorageSettings = {
     sites: {},
-    snoozeDurationMinutes: 5,
-    snoozeUntilMs: 0,
+    pauseDurationMinutes: 5,
+    pauseUntilMs: 0,
   }
   const stored = await chrome.storage.sync.get<Partial<Pick<StorageSettings, K>>>(keys)
   return Object.fromEntries(keys.map(key => [key, stored[key] ?? defaults[key]])) as Pick<
@@ -47,11 +47,11 @@ export function getSiteSettings(
   storedSites: StoredSitesSettings,
 ): SiteSettings {
   const settings = storedSites[site.id]
-  const modifications = { ...settings?.modifications }
-  for (const { id } of site.modifications) {
-    modifications[id] ??= { enabled: true }
+  const rules = { ...settings?.rules }
+  for (const { id } of site.rules) {
+    rules[id] ??= { enabled: true }
   }
-  return { enabled: settings?.enabled ?? true, modifications }
+  return { enabled: settings?.enabled ?? true, rules }
 }
 
 export async function getSitesSettings(): Promise<SitesSettings> {
@@ -67,31 +67,27 @@ async function updateSitesSettings(update: (storedSites: StoredSitesSettings) =>
   await setSettings({ sites: storedSites })
 }
 
-export function setModificationMode(
-  site: RegisteredSite,
-  modificationId: string,
-  mode: ModificationMode,
-) {
+export function setRuleMode(site: RegisteredSite, ruleId: string, mode: RuleMode) {
   return updateSitesSettings(storedSites => {
     const settings = getSiteSettings(site, storedSites)
-    const modification = settings.modifications[modificationId]
-    settings.modifications[modificationId] = {
-      ...modification,
+    const rule = settings.rules[ruleId]
+    settings.rules[ruleId] = {
+      ...rule,
       enabled: mode !== 'off',
     }
     if (mode !== 'off') {
-      settings.modifications[modificationId].keepEnabledWhenSnoozed = mode === 'always'
+      settings.rules[ruleId].keepEnabledWhenPaused = mode === 'always'
     }
     storedSites[site.id] = settings
   })
 }
 
-export function getModificationMode(settings: ModificationSettings): ModificationMode {
+export function getRuleMode(settings: RuleSettings): RuleMode {
   if (!settings.enabled) {
     return 'off'
   }
 
-  return settings.keepEnabledWhenSnoozed ? 'always' : 'block'
+  return settings.keepEnabledWhenPaused ? 'always' : 'on'
 }
 
 export function toggleSite(site: RegisteredSite) {

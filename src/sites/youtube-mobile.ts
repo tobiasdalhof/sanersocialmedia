@@ -1,4 +1,4 @@
-import type { ModificationContext } from './site'
+import type { RuleContext } from './site'
 import logoSvg from '~/assets/youtube.svg'
 import { defineSite } from './site'
 
@@ -11,7 +11,7 @@ const feedCss = `
   }
 `
 
-function updateFeed({ insertQuoteWidget }: ModificationContext) {
+function updateFeed({ insertQuoteWidget }: RuleContext) {
   return insertQuoteWidget(feedSelector, {
     placement: 'after',
     muteMedia: true,
@@ -24,13 +24,13 @@ export default defineSite({
   logoSvg,
   name: 'YouTube Mobile',
   matches: url => url.host === 'm.youtube.com',
-  modifications: [
+  rules: [
     {
       id: 'home-feed',
       name: 'Home feed',
       matches: url => url.pathname === '/',
       css: feedCss,
-      update: updateFeed,
+      updateDom: updateFeed,
     },
     {
       id: 'video-suggestions',
@@ -41,7 +41,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(videoSuggestionsSelector, {
           placement: 'after',
           style: { padding: '20px' },
@@ -56,7 +56,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) =>
+      updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(shortsSelector, {
           placement: 'after',
           muteMedia: true,
@@ -68,7 +68,7 @@ export default defineSite({
       name: 'Subscriptions feed',
       matches: url => url.pathname === '/feed/subscriptions',
       css: feedCss,
-      update: updateFeed,
+      updateDom: updateFeed,
     },
   ],
 })

@@ -8,7 +8,7 @@ export default defineSite({
   logoSvg,
   name: 'GitHub',
   matches: url => url.host.replace('www.', '') === 'github.com',
-  modifications: [
+  rules: [
     {
       id: 'home-feed',
       name: 'Home feed',
@@ -18,7 +18,7 @@ export default defineSite({
           display: none!important;
         }
       `,
-      update: ({ insertQuoteWidget }) => insertQuoteWidget(feedSelector, { placement: 'after' }),
+      updateDom: ({ insertQuoteWidget }) => insertQuoteWidget(feedSelector, { placement: 'after' }),
     },
   ],
 })

@@ -6,7 +6,7 @@ import { getSettings, setSettings } from '~/settings'
 import EnterCode from './EnterCode'
 import '~/ui.css'
 
-type Screen = 'blocked' | 'unblocked' | 'enter_code'
+type Screen = 'active' | 'paused' | 'enter_code'
 
 function formatCountdown(remainingSeconds: number) {
   const minutes = String(Math.floor(remainingSeconds / 60)).padStart(2, '0')
@@ -17,24 +17,24 @@ function formatCountdown(remainingSeconds: number) {
 function App() {
   const [screen, setScreen] = useState<Screen>()
   const [minutes, setMinutes] = useState(0)
-  const [snoozeUntilMs, setSnoozeUntil] = useState(0)
+  const [pauseUntilMs, setPauseUntil] = useState(0)
   const [remainingSeconds, setRemainingSeconds] = useState(0)
 
   useEffect(() => {
     async function init() {
-      const { snoozeDurationMinutes, snoozeUntilMs } = await getSettings(
-        'snoozeDurationMinutes',
-        'snoozeUntilMs',
+      const { pauseDurationMinutes, pauseUntilMs } = await getSettings(
+        'pauseDurationMinutes',
+        'pauseUntilMs',
       )
-      setSnoozeUntil(snoozeUntilMs)
-      setMinutes(snoozeDurationMinutes)
-      setScreen(snoozeUntilMs > Date.now() ? 'unblocked' : 'blocked')
+      setPauseUntil(pauseUntilMs)
+      setMinutes(pauseDurationMinutes)
+      setScreen(pauseUntilMs > Date.now() ? 'paused' : 'active')
     }
 
     function onStorageChanged(changes: Record<string, chrome.storage.StorageChange>, area: string) {
-      if (area === 'sync' && changes.snoozeUntilMs) {
-        const until = changes.snoozeUntilMs.newValue as number | undefined
-        setSnoozeUntil(until ?? 0)
+      if (area === 'sync' && changes.pauseUntilMs) {
+        const until = changes.pauseUntilMs.newValue as number | undefined
+        setPauseUntil(until ?? 0)
       }
     }
 
@@ -44,16 +44,16 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (screen !== 'unblocked') {
+    if (screen !== 'paused') {
       return
     }
 
     let timeout: number | undefined
 
     function updateTimer() {
-      const remaining = snoozeUntilMs - Date.now()
+      const remaining = pauseUntilMs - Date.now()
       if (remaining <= 0) {
-        setScreen('blocked')
+        setScreen('active')
         return
       }
 
@@ -63,19 +63,19 @@ function App() {
 
     updateTimer()
     return () => window.clearTimeout(timeout)
-  }, [screen, snoozeUntilMs])
+  }, [screen, pauseUntilMs])
 
-  function snooze() {
+  function pause() {
     const until = Date.now() + minutes * 60 * 1000
-    setScreen('unblocked')
-    setSnoozeUntil(until)
-    return setSettings({ snoozeUntilMs: until })
+    setScreen('paused')
+    setPauseUntil(until)
+    return setSettings({ pauseUntilMs: until })
   }
 
-  function unsnooze() {
-    setScreen('blocked')
-    setSnoozeUntil(0)
-    return setSettings({ snoozeUntilMs: 0 })
+  function resume() {
+    setScreen('active')
+    setPauseUntil(0)
+    return setSettings({ pauseUntilMs: 0 })
   }
 
   if (!screen) {
@@ -92,11 +92,11 @@ function App() {
         </Button>
       </header>
       <section class="flex min-h-42 flex-col justify-center rounded-lg border border-border bg-surface-raised p-4 text-center">
-        {screen === 'blocked' && (
+        {screen === 'active' && (
           <div>
             <h2 class="mb-2 font-bold">Extension is active</h2>
             <div class="mb-2">
-              <label for="minutes">Temporarily pause blocking for</label>
+              <label for="minutes">Pause rules for</label>
               <input
                 id="minutes"
                 value={minutes}
@@ -105,7 +105,7 @@ function App() {
                   const newMinutes = Number(value)
                   if (newMinutes !== minutes) {
                     setMinutes(newMinutes)
-                    void setSettings({ snoozeDurationMinutes: newMinutes })
+                    void setSettings({ pauseDurationMinutes: newMinutes })
                   }
                 }}
                 onChange={event => {
@@ -119,23 +119,23 @@ function App() {
               <label for="minutes">minutes.</label>
             </div>
             <Button variant="critical" class="w-full" onClick={() => setScreen('enter_code')}>
-              Pause blocking
+              Pause
             </Button>
           </div>
         )}
-        {screen === 'unblocked' && (
+        {screen === 'paused' && (
           <div>
-            <h2 class="mb-2 font-bold">Blocking is snoozed</h2>
+            <h2 class="mb-2 font-bold">Rules are paused</h2>
             <div class="mb-4 text-4xl font-light text-primary tabular-nums">
               {formatCountdown(remainingSeconds)}
             </div>
-            <Button variant="primary" class="w-full" onClick={unsnooze}>
-              Resume blocking
+            <Button variant="primary" class="w-full" onClick={resume}>
+              Resume
             </Button>
           </div>
         )}
         {screen === 'enter_code' && (
-          <EnterCode onConfirmed={snooze} onCancel={() => setScreen('blocked')} />
+          <EnterCode onConfirmed={pause} onCancel={() => setScreen('active')} />
         )}
       </section>
     </div>

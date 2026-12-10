@@ -1,29 +1,29 @@
-import type { ModificationKey } from '~/sites'
+import type { RuleKey } from '~/sites'
 import type { QuoteWidgetOptions } from '~/sites/site'
 import { hasDarkBackground } from './background-color'
 import { getRandomQuote } from './quotes'
 
-const modificationIdAttribute = 'data-site-modification-id'
+const ruleIdAttribute = 'data-site-rule-id'
 
-export function ensureModificationCss(id: ModificationKey, css: string) {
-  if (document.querySelector(`style[${modificationIdAttribute}="${id}"]`)) {
+export function ensureRuleCss(id: RuleKey, css: string) {
+  if (document.querySelector(`style[${ruleIdAttribute}="${id}"]`)) {
     return
   }
 
   const style = document.createElement('style')
   style.appendChild(document.createTextNode(css))
-  style.setAttribute(modificationIdAttribute, id)
+  style.setAttribute(ruleIdAttribute, id)
   document.querySelector('head')!.appendChild(style)
 }
 
-export function removeModificationElements(id: ModificationKey) {
-  const elements = document.querySelectorAll(`[${modificationIdAttribute}="${id}"]`)
+export function removeRuleElements(id: RuleKey) {
+  const elements = document.querySelectorAll(`[${ruleIdAttribute}="${id}"]`)
   elements.forEach(element => element.remove())
 }
 
-function createQuoteWidget(id: ModificationKey, target: HTMLElement): HTMLElement | undefined {
+function createQuoteWidget(id: RuleKey, target: HTMLElement): HTMLElement | undefined {
   const foundWidget = target.parentElement?.querySelector(
-    `[${modificationIdAttribute}="${id}"][data-sanersocialmedia-widget]`,
+    `[${ruleIdAttribute}="${id}"][data-sanersocialmedia-widget]`,
   )
   if (foundWidget) {
     return undefined
@@ -31,7 +31,7 @@ function createQuoteWidget(id: ModificationKey, target: HTMLElement): HTMLElemen
 
   const randomQuote = getRandomQuote()
   const widget = document.createElement('div')
-  widget.setAttribute(modificationIdAttribute, id)
+  widget.setAttribute(ruleIdAttribute, id)
   widget.setAttribute('data-sanersocialmedia-widget', '')
   if (hasDarkBackground(target)) {
     widget.setAttribute('data-is-dark', '')
@@ -94,7 +94,7 @@ function muteAndPauseMedia(target: HTMLElement) {
 }
 
 export async function insertQuoteWidget(
-  id: ModificationKey,
+  id: RuleKey,
   signal: AbortSignal,
   selector: string,
   { placement, muteMedia, style }: QuoteWidgetOptions,
