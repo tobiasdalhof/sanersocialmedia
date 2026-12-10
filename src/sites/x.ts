@@ -13,7 +13,7 @@ export default defineSite({
   rules: [
     {
       id: 'home-feed',
-      name: 'Home feed',
+      name: 'Hide home feed',
       matches: () => true,
       css: `
         ${feedSelector} {
@@ -31,7 +31,7 @@ export default defineSite({
     },
     {
       id: 'sidebar-trends',
-      name: 'Sidebar trends',
+      name: 'Hide sidebar trends',
       matches: () => true,
       css: `
         ${trendsSelector} {
@@ -46,7 +46,7 @@ export default defineSite({
     },
     {
       id: 'sidebar-follow-suggestions',
-      name: 'Sidebar follow suggestions',
+      name: 'Hide sidebar follow suggestions',
       matches: () => true,
       css: `
         ${followSuggestionsSelector} {

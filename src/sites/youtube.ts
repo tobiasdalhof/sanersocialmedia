@@ -37,23 +37,24 @@ export default defineSite({
   rules: [
     {
       id: 'home-feed',
-      name: 'Home feed',
-      group: 'Home',
+      name: 'Hide home feed',
+      group: 'Feeds',
       matches: url => url.pathname === '/',
       css: hideFeedCss(homeFeedSelector),
       updateDom: context => updateFeed(homeFeedSelector, context),
     },
     {
-      id: 'home-feed-shorts',
-      name: 'Shorts on home',
-      group: 'Home',
-      matches: url => url.pathname === '/',
-      css: hideShortsShelfCss,
+      id: 'subscriptions-feed',
+      name: 'Hide /feed/subscriptions feed',
+      group: 'Feeds',
+      matches: url => url.pathname === '/feed/subscriptions',
+      css: hideFeedCss(subscriptionsFeedSelector),
+      updateDom: context => updateFeed(subscriptionsFeedSelector, context),
     },
     {
-      id: 'video-sidebar-suggestions',
-      name: 'Sidebar recommendations',
-      group: 'Video',
+      id: 'video-sidebar-recommendations',
+      name: 'Hide sidebar recommendations',
+      group: 'Video pages',
       matches: () => true,
       css: `
         ${sidebarSuggestionsSelector} {
@@ -68,8 +69,8 @@ export default defineSite({
     },
     {
       id: 'video-comments',
-      name: 'Comments',
-      group: 'Video',
+      name: 'Hide comments',
+      group: 'Video pages',
       matches: () => true,
       css: `
         ${commentsSelector} {
@@ -85,9 +86,9 @@ export default defineSite({
         }),
     },
     {
-      id: 'video-end-recommendations',
-      name: 'End screen recommendations',
-      group: 'Video',
+      id: 'video-end-screen-recommendations',
+      name: 'Hide end-screen recommendations',
+      group: 'Video pages',
       matches: url => url.href.includes('/watch?v='),
       css: `
         .ytp-fullscreen-grid-main-content {
@@ -96,8 +97,8 @@ export default defineSite({
       `,
     },
     {
-      id: 'shorts',
-      name: 'Shorts feed',
+      id: 'shorts-feed',
+      name: 'Hide /shorts feed',
       group: 'Shorts',
       matches: url => url.pathname.includes('/shorts/'),
       css: `
@@ -115,23 +116,22 @@ export default defineSite({
         }),
     },
     {
-      id: 'subscriptions-feed',
-      name: 'Subscriptions feed',
-      group: 'Subscriptions',
-      matches: url => url.pathname === '/feed/subscriptions',
-      css: hideFeedCss(subscriptionsFeedSelector),
-      updateDom: context => updateFeed(subscriptionsFeedSelector, context),
+      id: 'home-shorts',
+      name: 'Hide Shorts in home feed',
+      group: 'Shorts',
+      matches: url => url.pathname === '/',
+      css: hideShortsShelfCss,
     },
     {
-      id: 'subscriptions-feed-shorts',
-      name: 'Shorts in subscriptions',
-      group: 'Subscriptions',
+      id: 'subscriptions-shorts',
+      name: 'Hide Shorts in /feed/subscriptions',
+      group: 'Shorts',
       matches: url => url.pathname === '/feed/subscriptions',
       css: hideShortsShelfCss,
     },
     {
       id: 'search-results-shorts',
-      name: 'Shorts in search results',
+      name: 'Hide Shorts in /results',
       group: 'Shorts',
       matches: url => url.pathname === '/results',
       css: `

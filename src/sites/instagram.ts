@@ -25,21 +25,21 @@ export default defineSite({
   rules: [
     {
       id: 'home-feed',
-      name: 'Home feed',
+      name: 'Hide home feed',
       matches: url => ['/'].includes(url.pathname),
       css: feedCss,
       updateDom: updateFeed,
     },
     {
-      id: 'explore',
-      name: 'Explore feed',
+      id: 'explore-feed',
+      name: 'Hide /explore feed',
       matches: url => ['/explore', '/explore/'].includes(url.pathname),
       css: feedCss,
       updateDom: updateFeed,
     },
     {
-      id: 'reels',
-      name: 'Reels feed',
+      id: 'reels-feed',
+      name: 'Hide /reels feed',
       matches: url => url.pathname.includes('/reels'),
       css: feedCss,
       updateDom: updateFeed,

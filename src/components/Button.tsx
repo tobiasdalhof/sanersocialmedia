@@ -21,7 +21,7 @@ export default function Button({
   class: className = '',
   ...props
 }: ButtonProps) {
-  const sizeClasses = size === 'icon' ? 'size-11' : 'px-3 py-2'
+  const sizeClasses = size === 'icon' ? 'size-8' : 'px-3 py-2'
   const classes = `inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-sm text-center text-sm leading-none font-semibold whitespace-nowrap ring-focus transition-colors outline-hidden focus-visible:ring-2 ${sizeClasses} ${variants[variant]} ${className}`
 
   if (props.href !== undefined) {

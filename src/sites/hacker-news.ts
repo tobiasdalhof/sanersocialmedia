@@ -29,21 +29,21 @@ export default defineSite({
   rules: [
     {
       id: 'home-feed',
-      name: 'Home feed',
+      name: 'Hide home feed',
       matches: url => ['/', '/news'].includes(url.pathname),
       css: hideHomeFeedCss,
       updateDom: updateFeed,
     },
     {
       id: 'newest-feed',
-      name: 'Newest feed',
+      name: 'Hide /newest feed',
       matches: url => url.pathname === '/newest',
       css: hideFeedChildrenCss,
       updateDom: updateFeed,
     },
     {
       id: 'front-feed',
-      name: 'Front feed',
+      name: 'Hide /front feed',
       matches: url => url.pathname === '/front',
       css: hideFeedChildrenCss,
       updateDom: updateFeed,

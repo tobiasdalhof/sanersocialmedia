@@ -26,14 +26,14 @@ export default defineSite({
   rules: [
     {
       id: 'home-feed',
-      name: 'Home feed',
+      name: 'Hide home feed',
       matches: url => url.pathname === '/',
       css: feedCss,
       updateDom: updateFeed,
     },
     {
       id: 'subreddit-feed',
-      name: 'Subreddit feeds',
+      name: 'Hide /r/* feeds',
       matches: url => url.pathname.includes('/r/') && !url.pathname.includes('/comments/'),
       css: feedCss,
       updateDom: updateFeed,

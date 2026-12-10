@@ -27,14 +27,21 @@ export default defineSite({
   rules: [
     {
       id: 'home-feed',
-      name: 'Home feed',
+      name: 'Hide home feed',
       matches: url => url.pathname === '/',
       css: feedCss,
       updateDom: updateFeed,
     },
     {
-      id: 'video-suggestions',
-      name: 'Recommendations below video',
+      id: 'subscriptions-feed',
+      name: 'Hide /feed/subscriptions feed',
+      matches: url => url.pathname === '/feed/subscriptions',
+      css: feedCss,
+      updateDom: updateFeed,
+    },
+    {
+      id: 'video-below-player-recommendations',
+      name: 'Hide recommendations below video',
       matches: url => url.href.includes('/watch?v='),
       css: `
         ${videoSuggestionsSelector} {
@@ -48,8 +55,8 @@ export default defineSite({
         }),
     },
     {
-      id: 'shorts',
-      name: 'Shorts feed',
+      id: 'shorts-feed',
+      name: 'Hide /shorts feed',
       matches: url => url.pathname.includes('/shorts/'),
       css: `
         ${shortsSelector} {
@@ -62,13 +69,6 @@ export default defineSite({
           muteMedia: true,
           style: { padding: '80px 20px' },
         }),
-    },
-    {
-      id: 'subscriptions-feed',
-      name: 'Subscriptions feed',
-      matches: url => url.pathname === '/feed/subscriptions',
-      css: feedCss,
-      updateDom: updateFeed,
     },
   ],
 })

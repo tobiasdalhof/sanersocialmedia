@@ -36,7 +36,6 @@ function SiteRules({ site, settings }: { site: RegisteredSite; settings: SiteSet
       {!settings.enabled && (
         <p class="text-xs text-foreground-muted">Enable this site in the list to edit its rules.</p>
       )}
-      <p class="text-xs text-foreground-muted">Always-on rules remain active during a pause.</p>
       {Array.from(groups, ([group, rules]) => (
         <div key={group ?? ''}>
           {group && <h3 class="mb-1 text-xs font-medium text-foreground-subtle">{group}</h3>}
@@ -106,10 +105,10 @@ function SiteSettingsDialog({
         }
       }}
     >
-      <header class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-2 sm:px-5">
+      <header class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-4 sm:px-5">
         <h2 id="site-settings-heading" class="flex min-w-0 items-center gap-3 font-semibold">
           <img src={site.logoSvg} alt="" class="size-7 shrink-0 rounded-md" />
-          {site.name} settings
+          {site.name}
         </h2>
         <Button size="icon" aria-label="Close" onClick={() => dialogRef.current?.close()}>
           <span aria-hidden="true" class="icon-[mdi--close] text-lg" />
@@ -130,14 +129,14 @@ function SiteRow({
   onEdit: () => void
 }) {
   return (
-    <li class="flex items-center gap-2 bg-surface px-4 py-1 max-[360px]:gap-1 max-[360px]:px-2 sm:gap-3 sm:px-5">
+    <li class="flex items-center gap-2 px-4 py-1 max-[360px]:gap-1 max-[360px]:px-2 sm:gap-3 sm:px-5">
       <div class="flex min-w-0 flex-1 items-center gap-3 font-semibold max-[360px]:gap-2">
         <img src={site.logoSvg} alt="" class="size-7 shrink-0 rounded-md" />
         <span class="min-w-0 wrap-break-word">{site.name}</span>
       </div>
-      <Button aria-label={`Edit ${site.name} settings`} aria-haspopup="dialog" onClick={onEdit}>
+      <Button aria-label={`Edit ${site.name} rules`} aria-haspopup="dialog" onClick={onEdit}>
         <span aria-hidden="true" class="icon-[mdi--cog]" />
-        Settings
+        Rules
       </Button>
       <Switch
         aria-label={`Enable rules for ${site.name}`}
@@ -201,7 +200,7 @@ function App() {
       <main>
         <ul
           aria-label="Sites"
-          class="divide-y divide-border overflow-hidden rounded-lg border border-border"
+          class="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface/50"
         >
           {sites.map(site => (
             <SiteRow

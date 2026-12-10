@@ -12,7 +12,7 @@ export default defineSite({
   rules: [
     {
       id: 'home-feed',
-      name: 'Home feed',
+      name: 'Hide home feed',
       matches: () => true,
       css: `
         ${feedSelector} {
@@ -28,7 +28,7 @@ export default defineSite({
     },
     {
       id: 'related-pins',
-      name: 'Related pins',
+      name: 'Hide related pins',
       matches: url => url.pathname.includes('/pin/'),
       css: `
         ${relatedPinsSelector} {

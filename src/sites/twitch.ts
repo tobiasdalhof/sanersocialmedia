@@ -11,7 +11,7 @@ export default defineSite({
   rules: [
     {
       id: 'home-feed',
-      name: 'Home feed',
+      name: 'Hide home feed',
       matches: url => url.pathname === '/',
       css: `
         ${feedSelector} {

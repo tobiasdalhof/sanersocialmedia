@@ -12,7 +12,7 @@ export default defineSite({
   rules: [
     {
       id: 'home-feed',
-      name: 'Home feed',
+      name: 'Hide home feed',
       matches: url => ['/', '/feed', '/feed/'].includes(url.pathname),
       css: `
         ${feedSelector} {
@@ -27,8 +27,8 @@ export default defineSite({
         }),
     },
     {
-      id: 'sidebar-feed',
-      name: 'Sidebar feed',
+      id: 'sidebar-follow-suggestions',
+      name: 'Hide sidebar follow suggestions',
       matches: () => true,
       css: `
         ${sidebarFeedSelector} {

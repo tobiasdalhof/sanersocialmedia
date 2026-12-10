@@ -11,7 +11,7 @@ export default defineSite({
   rules: [
     {
       id: 'home-feed',
-      name: 'Home feed',
+      name: 'Hide home feed',
       matches: url => url.pathname === '/',
       css: `
         ${feedSelector} {
@@ -27,7 +27,7 @@ export default defineSite({
     },
     {
       id: 'video-comments',
-      name: 'Video comments',
+      name: 'Hide comments',
       matches: url => url.pathname.includes('/video/'),
       css: `
         .e1vrjtg50,

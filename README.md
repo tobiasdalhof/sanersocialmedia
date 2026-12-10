@@ -14,18 +14,18 @@ Tired of social media draining your time and energy? Saner Social Media helps yo
 
 | Site | Blocked distractions |
 | :-- | :-- |
-| **YouTube** | Home feed, shorts in home feed, /watch sidebar recommendations, /watch comments, /watch video end screen recommendations, /shorts feed, /feed/subscriptions feed, shorts in /feed/subscriptions feed, shorts in search results |
-| **YouTube Mobile** | Home feed, /watch recommendations below video, shorts, /feed/subscriptions feed |
+| **YouTube** | Home feed, `/feed/subscriptions` feed, sidebar recommendations, comments, end-screen recommendations, `/shorts` feed, Shorts in home feed, Shorts in `/feed/subscriptions`, Shorts in `/results` |
+| **YouTube Mobile** | Home feed, `/feed/subscriptions` feed, recommendations below video, `/shorts` feed |
 | **X** | Home feed, sidebar trends, sidebar follow suggestions |
-| **Instagram** | Home feed, explore feed, reels feed |
+| **Instagram** | Home feed, `/explore` feed, `/reels` feed |
 | **Facebook** | Home feed |
-| **TikTok** | Home feed, video comments |
+| **TikTok** | Home feed, comments |
 | **Pinterest** | Home feed, related pins |
-| **LinkedIn** | Home feed, sidebar feed |
+| **LinkedIn** | Home feed, sidebar follow suggestions |
 | **Twitch** | Home feed |
-| **Reddit** | Home feed, subreddit feeds |
-| **GitHub** | Home feed |
-| **Hacker News** | Home feed, /newest feed, /front feed |
+| **Reddit** | Home feed, `/r/*` feeds |
+| **GitHub** | Dashboard and Explore section |
+| **Hacker News** | Home feed, `/newest` feed, `/front` feed |
 
 ## Other features
 
