@@ -3,7 +3,10 @@ import { sites } from './sites'
 
 interface ModificationSettings {
   enabled: boolean
+  keepEnabledWhenSnoozed?: boolean
 }
+
+export type ModificationMode = 'off' | 'block' | 'always'
 
 export interface SiteSettings {
   enabled: boolean
@@ -23,7 +26,7 @@ interface StoredSettings {
 function withSiteDefaults(site: RegisteredSite, settings?: Partial<SiteSettings>): SiteSettings {
   const modifications = { ...settings?.modifications }
   for (const { id } of site.modifications) {
-    modifications[id] ??= { enabled: false }
+    modifications[id] ??= { enabled: true }
   }
   return { enabled: settings?.enabled ?? true, modifications }
 }
@@ -51,11 +54,20 @@ async function updateSitesSettings(update: (storedSites: StoredSitesSettings) =>
   await chrome.storage.sync.set<StoredSettings>({ sites: storedSites })
 }
 
-export function toggleModification(site: RegisteredSite, modificationId: string) {
+export function setModificationMode(
+  site: RegisteredSite,
+  modificationId: string,
+  mode: ModificationMode,
+) {
   return updateSitesSettings(storedSites => {
     const settings = withSiteDefaults(site, storedSites[site.id])
+    const modification = settings.modifications[modificationId]
     settings.modifications[modificationId] = {
-      enabled: !settings.modifications[modificationId].enabled,
+      ...modification,
+      enabled: mode !== 'off',
+    }
+    if (mode !== 'off') {
+      settings.modifications[modificationId].keepEnabledWhenSnoozed = mode === 'always'
     }
     storedSites[site.id] = settings
   })
@@ -68,14 +80,10 @@ export function toggleSite(site: RegisteredSite) {
   })
 }
 
-export function setAllModifications(enabled: boolean) {
+export function setAllSitesEnabled(enabled: boolean) {
   return updateSitesSettings(storedSites => {
     for (const site of sites) {
-      const settings = withSiteDefaults(site, storedSites[site.id])
-      for (const { id } of site.modifications) {
-        settings.modifications[id] = { enabled }
-      }
-      storedSites[site.id] = { ...settings, enabled: enabled || settings.enabled }
+      storedSites[site.id] = { ...storedSites[site.id], enabled }
     }
   })
 }

@@ -33,14 +33,14 @@ export default defineSite({
   modifications: [
     {
       id: 'home-feed',
-      name: 'Block home feed',
+      name: 'Home feed',
       matches: url => url.pathname === '/',
       css: feedCss,
       update: updateFeed,
     },
     {
       id: 'subreddit-feed',
-      name: 'Block subreddit feeds',
+      name: 'Subreddit feeds',
       matches: url => url.pathname.includes('/r/') && !url.pathname.includes('/comments/'),
       css: feedCss,
       update: updateFeed,

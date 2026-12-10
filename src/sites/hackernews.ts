@@ -38,21 +38,21 @@ export default defineSite({
   modifications: [
     {
       id: 'home-feed',
-      name: 'Block home feed',
+      name: 'Home feed',
       matches: url => ['/', '/news'].includes(url.pathname),
       css: hideHomeFeedCss,
       update: updateFeed,
     },
     {
       id: 'newest-feed',
-      name: 'Block /newest feed',
+      name: 'Newest feed',
       matches: url => url.pathname === '/newest',
       css: hideFeedChildrenCss,
       update: updateFeed,
     },
     {
       id: 'front-feed',
-      name: 'Block /front feed',
+      name: 'Front feed',
       matches: url => url.pathname === '/front',
       css: hideFeedChildrenCss,
       update: updateFeed,

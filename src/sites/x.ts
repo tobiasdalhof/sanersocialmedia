@@ -10,7 +10,7 @@ export default defineSite({
   modifications: [
     {
       id: 'home-feed',
-      name: 'Block home feed',
+      name: 'Home feed',
       matches: () => true,
       css: `
         [data-testid="primaryColumn"] > div:last-child > div:nth-child(5) {
@@ -39,7 +39,7 @@ export default defineSite({
     },
     {
       id: 'sidebar-trends',
-      name: 'Block sidebar trends',
+      name: 'Sidebar trends',
       matches: () => true,
       css: `
         [data-testid="sidebarColumn"] section {
@@ -63,7 +63,7 @@ export default defineSite({
     },
     {
       id: 'sidebar-follow-suggestions',
-      name: 'Block sidebar follow suggestions',
+      name: 'Sidebar follow suggestions',
       matches: () => true,
       css: `
         [data-testid="sidebarColumn"] aside {

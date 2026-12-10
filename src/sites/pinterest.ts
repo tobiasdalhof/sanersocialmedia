@@ -10,7 +10,7 @@ export default defineSite({
   modifications: [
     {
       id: 'home-feed',
-      name: 'Block home feed',
+      name: 'Home feed',
       matches: () => true,
       css: `
         [data-test-id="homefeed-feed"] {
@@ -35,7 +35,7 @@ export default defineSite({
     },
     {
       id: 'related-pins',
-      name: 'Block related pins',
+      name: 'Related pins',
       matches: url => url.pathname.includes('/pin/'),
       css: `
         [data-test-id="relatedPins"] {

@@ -13,6 +13,7 @@ export function defineSite<const T extends Site>(site: T): T {
 export interface SiteModification {
   id: string
   name: string
+  group?: string
   matches: (url: URL) => boolean
   /** Installed while the modification is active, before update runs. */
   css?: string

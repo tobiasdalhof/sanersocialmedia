@@ -8,11 +8,16 @@ import { createWidget, ensureCss, removeInjectedElements } from './modification-
 const activeModifications = new Map<ModificationKey, AbortController>()
 
 export async function syncPage(site: RegisteredSite, url: URL, siteSettings: SiteSettings) {
-  const blockingEnabled = siteSettings.enabled && !(await checkSnoozed())
+  const snoozed = await checkSnoozed()
 
   for (const { key, modification } of getSiteModifications(site)) {
-    const { enabled } = siteSettings.modifications[modification.id]
-    if (!blockingEnabled || !enabled || !modification.matches(url)) {
+    const { enabled, keepEnabledWhenSnoozed } = siteSettings.modifications[modification.id]
+    if (
+      !siteSettings.enabled ||
+      !enabled ||
+      (snoozed && !keepEnabledWhenSnoozed) ||
+      !modification.matches(url)
+    ) {
       activeModifications.get(key)?.abort()
       activeModifications.delete(key)
       removeInjectedElements(key)

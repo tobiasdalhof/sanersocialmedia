@@ -10,7 +10,7 @@ export default defineSite({
   modifications: [
     {
       id: 'home-feed',
-      name: 'Block home feed',
+      name: 'Home feed',
       matches: url => ['/', '/feed', '/feed/'].includes(url.pathname),
       css: `
         div[data-testid="mainFeed"] {
@@ -35,7 +35,7 @@ export default defineSite({
     },
     {
       id: 'sidebar-feed',
-      name: 'Block sidebar feed',
+      name: 'Sidebar feed',
       matches: () => true,
       css: `
         .scaffold-layout__aside .feed-follows-module {

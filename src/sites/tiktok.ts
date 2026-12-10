@@ -10,7 +10,7 @@ export default defineSite({
   modifications: [
     {
       id: 'home-feed',
-      name: 'Block home feed',
+      name: 'Home feed',
       matches: url => url.pathname === '/',
       css: `
         [data-e2e="recommend-list-item-container"] {
@@ -32,7 +32,7 @@ export default defineSite({
     },
     {
       id: 'video-comments',
-      name: 'Block video comments',
+      name: 'Video comments',
       matches: url => url.pathname.includes('/video/'),
       css: `
         .e1vrjtg50,

@@ -44,20 +44,23 @@ export default defineSite({
   modifications: [
     {
       id: 'home-feed',
-      name: 'Block home feed',
+      name: 'Home feed',
+      group: 'Home',
       matches: url => url.pathname === '/',
       css: hideFeedCss(homeFeedSelector),
       update: context => updateFeed(homeFeedSelector, context),
     },
     {
       id: 'home-feed-shorts',
-      name: 'Block shorts in home feed',
+      name: 'Shorts on home',
+      group: 'Home',
       matches: url => url.pathname === '/',
       css: hideShortsShelfCss,
     },
     {
       id: 'video-sidebar-suggestions',
-      name: 'Block /watch sidebar recommendations',
+      name: 'Sidebar recommendations',
+      group: 'Video',
       matches: () => true,
       css: `
         #secondary #related {
@@ -80,7 +83,8 @@ export default defineSite({
     },
     {
       id: 'video-comments',
-      name: 'Block /watch comments',
+      name: 'Comments',
+      group: 'Video',
       matches: () => true,
       css: `
         #comments #contents {
@@ -105,7 +109,8 @@ export default defineSite({
     },
     {
       id: 'video-end-recommendations',
-      name: 'Block /watch video end screen recommendations',
+      name: 'End screen recommendations',
+      group: 'Video',
       matches: url => url.href.includes('/watch?v='),
       css: `
         .ytp-fullscreen-grid-main-content {
@@ -115,7 +120,8 @@ export default defineSite({
     },
     {
       id: 'shorts',
-      name: 'Block /shorts feed',
+      name: 'Shorts feed',
+      group: 'Shorts',
       matches: url => url.pathname.includes('/shorts/'),
       css: `
         ytd-shorts {
@@ -144,20 +150,23 @@ export default defineSite({
     },
     {
       id: 'subscriptions-feed',
-      name: 'Block /feed/subscriptions feed',
+      name: 'Subscriptions feed',
+      group: 'Subscriptions',
       matches: url => url.pathname === '/feed/subscriptions',
       css: hideFeedCss(subscriptionsFeedSelector),
       update: context => updateFeed(subscriptionsFeedSelector, context),
     },
     {
       id: 'subscriptions-feed-shorts',
-      name: 'Block shorts in /feed/subscriptions feed',
+      name: 'Shorts in subscriptions',
+      group: 'Subscriptions',
       matches: url => url.pathname === '/feed/subscriptions',
       css: hideShortsShelfCss,
     },
     {
       id: 'search-results-shorts',
-      name: 'Block shorts in search results',
+      name: 'Shorts in search results',
+      group: 'Shorts',
       matches: url => url.pathname === '/results',
       css: `
         grid-shelf-view-model {

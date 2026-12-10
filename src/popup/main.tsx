@@ -98,7 +98,7 @@ function App() {
           <div>
             <h2 class="mb-2 font-bold">Extension is active</h2>
             <div class="mb-2">
-              <label for="minutes">Temporarly unblock all sites for</label>
+              <label for="minutes">Temporarily pause blocking for</label>
               <input
                 id="minutes"
                 value={minutes}
@@ -127,13 +127,13 @@ function App() {
               class="block w-full cursor-pointer rounded-sm bg-red-500 px-3 py-2 text-center leading-none font-semibold text-red-50 hover:bg-red-600 active:bg-red-700"
               onClick={() => setScreen('enter_code')}
             >
-              Unblock sites
+              Pause blocking
             </button>
           </div>
         )}
         {screen === 'unblocked' && (
           <div>
-            <h2 class="mb-2 font-bold">Extension is temporarily deactivated</h2>
+            <h2 class="mb-2 font-bold">Blocking is snoozed</h2>
             <div class="mb-4 text-4xl font-light text-blue-500">
               {`${withLeadingZero(Math.floor(remainingSeconds / 60))}:${withLeadingZero(remainingSeconds % 60)}`}
             </div>

@@ -34,14 +34,14 @@ export default defineSite({
   modifications: [
     {
       id: 'home-feed',
-      name: 'Block home feed',
+      name: 'Home feed',
       matches: url => url.pathname === '/',
       css: feedCss,
       update: updateFeed,
     },
     {
       id: 'video-suggestions',
-      name: 'Block /watch recommendations below video',
+      name: 'Recommendations below video',
       matches: url => url.href.includes('/watch?v='),
       css: `
         .related-items-container {
@@ -64,7 +64,7 @@ export default defineSite({
     },
     {
       id: 'shorts',
-      name: 'Block /shorts feed',
+      name: 'Shorts feed',
       matches: url => url.pathname.includes('/shorts/'),
       css: `
         shorts-video {
@@ -89,7 +89,7 @@ export default defineSite({
     },
     {
       id: 'subscriptions-feed',
-      name: 'Block /feed/subscriptions feed',
+      name: 'Subscriptions feed',
       matches: url => url.pathname === '/feed/subscriptions',
       css: feedCss,
       update: updateFeed,

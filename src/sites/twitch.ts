@@ -10,7 +10,7 @@ export default defineSite({
   modifications: [
     {
       id: 'home-feed',
-      name: 'Block home feed',
+      name: 'Home feed',
       matches: url => url.pathname === '/',
       css: `
         .root-scrollable {
