@@ -3,7 +3,7 @@ import type { QuoteWidgetOptions } from '~/sites/site'
 import { hasDarkBackground } from './background-color'
 import { getRandomQuote } from './quotes'
 
-const modificationIdAttribute = 'data-site-action-id'
+const modificationIdAttribute = 'data-site-modification-id'
 
 export function ensureModificationCss(id: ModificationKey, css: string) {
   if (document.querySelector(`style[${modificationIdAttribute}="${id}"]`)) {
