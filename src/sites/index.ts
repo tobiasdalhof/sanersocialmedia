@@ -14,17 +14,17 @@ import youtubeMobile from './youtube-mobile'
 
 export const sites = [
   youtube,
-  youtubeMobile,
   x,
   instagram,
-  facebook,
   tiktok,
-  pinterest,
+  facebook,
   linkedin,
-  twitch,
   reddit,
+  pinterest,
   github,
   hackerNews,
+  twitch,
+  youtubeMobile,
 ] as const satisfies readonly Site[]
 
 export type RegisteredSite = (typeof sites)[number]

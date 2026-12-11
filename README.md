@@ -15,17 +15,17 @@ Tired of social media draining your time and energy? Saner Social Media helps yo
 | Site | Blocked distractions |
 | :-- | :-- |
 | **YouTube** | Home feed, `/feed/subscriptions` feed, sidebar recommendations, comments, end-screen recommendations, `/shorts` feed, Shorts in home feed, Shorts in `/feed/subscriptions`, Shorts in `/results` |
-| **YouTube Mobile** | Home feed, `/feed/subscriptions` feed, recommendations below video, `/shorts` feed |
 | **X** | Home feed, sidebar trends, sidebar follow suggestions |
 | **Instagram** | Home feed, `/explore` feed, `/reels` feed |
-| **Facebook** | Home feed |
 | **TikTok** | Home feed, comments |
-| **Pinterest** | Home feed, related pins |
+| **Facebook** | Home feed |
 | **LinkedIn** | Home feed, sidebar follow suggestions |
-| **Twitch** | Home feed |
 | **Reddit** | Home feed, `/r/*` feeds |
+| **Pinterest** | Home feed, related pins |
 | **GitHub** | Dashboard and Explore section |
 | **Hacker News** | Home feed, `/newest` feed, `/front` feed |
+| **Twitch** | Home feed |
+| **YouTube Mobile** | Home feed, `/feed/subscriptions` feed, recommendations below video, `/shorts` feed |
 
 ## Other features
 
