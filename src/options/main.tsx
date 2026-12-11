@@ -121,11 +121,6 @@ function SiteRow({
   settings: SiteSettings
   onEdit: () => void
 }) {
-  const totalRuleCount = site.rules.length
-  const enabledRuleCount = site.rules.filter(
-    rule => getRuleMode(settings.rules[rule.id]) !== 'off',
-  ).length
-
   return (
     <li class="flex items-center gap-2 px-4 py-2 max-[360px]:gap-1 max-[360px]:px-2 sm:gap-3 sm:px-5">
       <div class="flex min-w-0 flex-1 items-center gap-3 max-[360px]:gap-2">
@@ -134,24 +129,19 @@ function SiteRow({
           alt=""
           class={`size-7 shrink-0 rounded-md ${settings.enabled ? '' : 'opacity-60'}`}
         />
-        <div class="min-w-0">
-          <div
-            class={`leading-snug font-semibold wrap-break-word ${settings.enabled ? '' : 'text-foreground-subtle'}`}
-          >
-            {site.name}
-          </div>
-          <div class="text-xs text-foreground-subtle">
-            {enabledRuleCount} of {totalRuleCount} rules
-          </div>
+        <div
+          class={`min-w-0 leading-snug font-semibold wrap-break-word ${settings.enabled ? '' : 'text-foreground-subtle'}`}
+        >
+          {site.name}
         </div>
       </div>
       <Button
-        aria-label={`Edit ${site.name} rules (${enabledRuleCount} of ${totalRuleCount} configured)`}
+        aria-label={`Edit ${site.name} rules`}
         aria-haspopup="dialog"
         onClick={onEdit}
+        size="icon"
       >
         <span aria-hidden="true" class="icon-[mdi--cog]" />
-        Rules
       </Button>
       <Switch
         aria-label={`Enable rules for ${site.name}`}
