@@ -120,7 +120,7 @@ function App() {
                     onChange={event => {
                       event.currentTarget.value = String(Number(event.currentTarget.value))
                     }}
-                    class="w-10 rounded-md bg-white p-0.5 text-center text-input-foreground tabular-nums scheme-light outline-hidden focus-visible:outline-1 focus-visible:outline-foreground-subtle [&::-webkit-inner-spin-button]:opacity-100"
+                    class="w-11 rounded-md bg-white p-0.5 text-center text-input-foreground tabular-nums scheme-light outline-hidden focus-visible:outline-1 focus-visible:outline-foreground-subtle [&::-webkit-inner-spin-button]:opacity-100"
                     type="number"
                     min="1"
                     step="1"
