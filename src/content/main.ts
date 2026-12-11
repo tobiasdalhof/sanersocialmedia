@@ -3,19 +3,19 @@ import { sites } from '~/sites'
 import { syncSiteRules } from './sync-page'
 import './quote-widget.css'
 
-function onPathnameChange(handler: () => void) {
-  let previousPath = window.location.pathname
+function onUrlChange(handler: () => void) {
+  let previousUrl = window.location.href
 
-  function checkPathChanged() {
-    const currentPath = window.location.pathname
-    if (currentPath !== previousPath) {
+  function checkUrlChanged() {
+    const currentUrl = window.location.href
+    if (currentUrl !== previousUrl) {
+      previousUrl = currentUrl
       handler()
-      previousPath = currentPath
     }
   }
 
-  window.addEventListener('popstate', checkPathChanged)
-  window.setInterval(checkPathChanged, 100)
+  window.addEventListener('popstate', checkUrlChanged)
+  window.setInterval(checkUrlChanged, 100)
 }
 
 let isSyncing = false
@@ -34,7 +34,7 @@ async function syncCurrentPage() {
 
     const { sites: storedSites, pauseUntilMs } = await getSettings('sites', 'pauseUntilMs')
     const siteSettings = getSiteSettings(site, storedSites)
-    syncSiteRules(site, url, siteSettings, pauseUntilMs > Date.now())
+    syncSiteRules(site, new URL(window.location.href), siteSettings, pauseUntilMs > Date.now())
   } finally {
     isSyncing = false
   }
@@ -42,7 +42,7 @@ async function syncCurrentPage() {
 
 void syncCurrentPage()
 setInterval(syncCurrentPage, 1000)
-onPathnameChange(syncCurrentPage)
+onUrlChange(syncCurrentPage)
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'sync' && (changes.sites || changes.pauseUntilMs)) {
     void syncCurrentPage()

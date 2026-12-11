@@ -14,12 +14,9 @@ export function syncSiteRules(
 ) {
   for (const { key, rule } of getSiteRuleEntries(site)) {
     const mode = getRuleMode(siteSettings.rules[rule.id])
-    if (
-      !siteSettings.enabled ||
-      mode === 'off' ||
-      (paused && mode !== 'always') ||
-      !rule.matches(url)
-    ) {
+    const enabled = siteSettings.enabled && mode !== 'off' && (!paused || mode === 'always')
+
+    if (!enabled || !rule.matches(url)) {
       activeRules.get(key)?.abort()
       activeRules.delete(key)
       removeRuleElements(key)
