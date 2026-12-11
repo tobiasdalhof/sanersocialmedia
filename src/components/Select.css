@@ -28,11 +28,11 @@
     }
 
     .ui-select::picker(select) {
-      @apply my-1 rounded-md border border-border-hover bg-surface-raised p-1 text-foreground shadow-xl shadow-overlay/50;
+      @apply my-1 rounded-xl border border-border-hover bg-surface-raised p-1 text-foreground shadow-xl shadow-overlay/50;
     }
 
     .ui-select option {
-      @apply min-h-8 cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-sm;
+      @apply min-h-8 cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm;
     }
 
     .ui-select option + option {

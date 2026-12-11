@@ -1,12 +1,11 @@
 import type { TargetedInputEvent } from 'preact'
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
-import Button from '~/components/Button'
 
 const codeLength = 5
+const slotClasses = 'size-7 rounded-md pt-1 text-center font-mono text-base leading-none font-bold'
 
 interface EnterCodeProps {
   onConfirmed: () => void
-  onCancel: () => void
 }
 
 function generateRandomCode(length: number): string {
@@ -21,7 +20,7 @@ function generateRandomCode(length: number): string {
   return result
 }
 
-export default function EnterCode({ onConfirmed, onCancel }: EnterCodeProps) {
+export default function EnterCode({ onConfirmed }: EnterCodeProps) {
   const [code] = useState(() => generateRandomCode(codeLength))
   const [inputChar, setInputChar] = useState('')
   const [enteredCode, setEnteredCode] = useState<string[]>([])
@@ -37,7 +36,7 @@ export default function EnterCode({ onConfirmed, onCancel }: EnterCodeProps) {
 
   function handleInput(event: TargetedInputEvent<HTMLInputElement>) {
     const input = event.currentTarget
-    const char = input.value.toUpperCase().slice(0, 1)
+    const char = input.value.trim().toUpperCase().slice(0, 1)
     if (char && char === nextChar) {
       input.value = ''
       setInputChar('')
@@ -53,16 +52,34 @@ export default function EnterCode({ onConfirmed, onCancel }: EnterCodeProps) {
   }
 
   return (
-    <div class="flex flex-col items-center">
-      <div class="mb-2 flex flex-col items-center">
-        <div class="text-sm text-warning">Enter code to confirm</div>
-        <div class="font-mono text-2xl font-bold tracking-widest">{code}</div>
+    <div class="flex flex-col items-center justify-center gap-3">
+      <div class="flex flex-col gap-2">
+        <h2 id="popup-heading" class="font-medium text-warning">
+          Enter code to confirm
+        </h2>
+        <div
+          id="confirmation-code"
+          class="font-mono text-2xl leading-7 font-bold tracking-[0.15em]"
+        >
+          <span class="sr-only">Confirmation code: {code}</span>
+          {code.split('').map((char, index) => (
+            <span
+              key={index}
+              aria-hidden="true"
+              class={
+                index === enteredCode.length ? 'text-foreground-strong' : 'text-foreground-subtle'
+              }
+            >
+              {char}
+            </span>
+          ))}
+        </div>
       </div>
-      <div class="mb-4 flex gap-2">
+      <div class="flex gap-2">
         {enteredCode.map((char, index) => (
           <div
             key={`char-${index}`}
-            class="flex h-7 w-7 items-center justify-center rounded-sm bg-surface-emphasized font-mono text-lg"
+            class={`${slotClasses} flex items-center justify-center bg-surface-emphasized`}
           >
             {char}
           </div>
@@ -72,19 +89,18 @@ export default function EnterCode({ onConfirmed, onCancel }: EnterCodeProps) {
           value={inputChar}
           type="text"
           maxLength={1}
-          class={`h-7 w-7 rounded-sm bg-input text-center font-mono text-lg leading-none outline-hidden ${hasError ? 'text-critical-text' : 'text-input-foreground-muted'}`}
+          aria-label={`Character ${enteredCode.length + 1} of ${codeLength}`}
+          aria-describedby="confirmation-code"
+          aria-invalid={hasError}
+          class={`${slotClasses} outline-hidden transition-colors ${
+            hasError ? 'bg-input-error text-critical-active' : 'bg-input text-input-foreground'
+          }`}
           onInput={handleInput}
         />
         {Array.from({ length: emptySlots }, (_, index) => (
-          <div
-            key={`placeholder-${index}`}
-            class="flex h-7 w-7 items-center justify-center rounded-sm bg-surface-emphasized/50"
-          />
+          <div key={`placeholder-${index}`} class={`${slotClasses} bg-surface-emphasized/60`} />
         ))}
       </div>
-      <Button variant="primary" class="w-full" onClick={onCancel}>
-        Cancel
-      </Button>
     </div>
   )
 }

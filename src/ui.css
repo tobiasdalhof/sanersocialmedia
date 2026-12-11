@@ -43,7 +43,8 @@
   --color-critical-active: #b91c1c;
 
   --color-focus: #3b82f6;
-  --color-input: #fff;
+  --color-input: #dee2e6;
+  --color-input-error: #fecaca;
   --color-input-foreground: #1f1f1f;
   --color-input-foreground-muted: #4b5563;
   --color-switch-off: oklch(55.1% 0.027 264.364);

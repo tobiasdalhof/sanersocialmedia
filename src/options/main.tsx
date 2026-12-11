@@ -7,6 +7,7 @@ import logo from '~/assets/logo.svg'
 import Button from '~/components/Button'
 import Select from '~/components/Select'
 import Switch from '~/components/Switch'
+import { chromeWebStoreReviewsLink } from '~/links'
 import {
   getRuleMode,
   getSitesSettings,
@@ -17,8 +18,6 @@ import {
 import { sites } from '~/sites'
 import '~/ui.css'
 
-const chromeWebStoreLink =
-  'https://chromewebstore.google.com/detail/saner-social-media-feed-b/opnoobcmpioggidgaejfkbopdphbfkkk'
 const githubLink = 'https://github.com/tobiasdalhof/sanersocialmedia'
 
 function SiteRules({ site, settings }: { site: RegisteredSite; settings: SiteSettings }) {
@@ -90,7 +89,7 @@ function SiteSettingsDialog({
     <dialog
       ref={dialogRef}
       aria-labelledby="site-settings-heading"
-      class="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain rounded-lg border border-border bg-surface text-foreground shadow-xl backdrop:bg-overlay/70"
+      class="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface text-foreground shadow-xl backdrop:bg-overlay/70"
       onClose={onClose}
       onClick={event => {
         if (event.target === event.currentTarget) {
@@ -123,23 +122,26 @@ function SiteRow({
 }) {
   return (
     <li class="flex items-center gap-2 px-4 py-2 max-[360px]:gap-1 max-[360px]:px-2 sm:gap-3 sm:px-5">
-      <div class="flex min-w-0 flex-1 items-center gap-3 max-[360px]:gap-2">
+      <button
+        type="button"
+        aria-label={`Edit ${site.name} rules`}
+        aria-haspopup="dialog"
+        onClick={onEdit}
+        class={`flex min-w-0 cursor-pointer items-center gap-3 rounded-sm text-left ring-focus outline-hidden transition-colors hover:text-foreground-strong focus-visible:ring-2 max-[360px]:gap-2 ${settings.enabled ? '' : 'text-foreground-subtle'}`}
+      >
         <img
           src={site.logoSvg}
           alt=""
           class={`size-7 shrink-0 rounded-md ${settings.enabled ? '' : 'opacity-60'}`}
         />
-        <div
-          class={`min-w-0 leading-snug font-semibold wrap-break-word ${settings.enabled ? '' : 'text-foreground-subtle'}`}
-        >
-          {site.name}
-        </div>
-      </div>
+        <span class="min-w-0 leading-snug font-semibold wrap-break-word">{site.name}</span>
+      </button>
       <Button
         aria-label={`Edit ${site.name} rules`}
         aria-haspopup="dialog"
         onClick={onEdit}
         size="icon"
+        class="ml-auto"
       >
         <span aria-hidden="true" class="icon-[mdi--cog]" />
       </Button>
@@ -205,7 +207,7 @@ function App() {
       <main>
         <ul
           aria-label="Sites"
-          class="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface/50"
+          class="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface/50"
         >
           {sites.map(site => (
             <SiteRow
@@ -229,7 +231,7 @@ function App() {
           <h2 class="mb-2 font-semibold">Support the project</h2>
           <p class="text-sm leading-relaxed text-foreground-muted">
             {'Enjoying Saner Social Media? You can help improve the project by '}
-            <SupportLink href={`${chromeWebStoreLink}/reviews`}>writing a review</SupportLink>
+            <SupportLink href={chromeWebStoreReviewsLink}>writing a review</SupportLink>
             {' or '}
             <SupportLink href={`${githubLink}/issues`}>reporting issues on GitHub</SupportLink>.
             Thanks for your support!
