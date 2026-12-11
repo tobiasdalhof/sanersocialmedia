@@ -35,8 +35,15 @@
       @apply min-h-8 cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-sm;
     }
 
-    .ui-select option:hover,
-    .ui-select option:focus {
+    .ui-select option + option {
+      @apply mt-0.5;
+    }
+
+    .ui-select option:checked {
+      @apply bg-neutral-hover;
+    }
+
+    .ui-select option:hover {
       @apply bg-surface-emphasized;
     }
 

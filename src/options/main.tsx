@@ -33,9 +33,6 @@ function SiteRules({ site, settings }: { site: RegisteredSite; settings: SiteSet
 
   return (
     <div class="space-y-4 px-4 py-4 sm:px-5">
-      {!settings.enabled && (
-        <p class="text-xs text-foreground-muted">Enable this site in the list to edit its rules.</p>
-      )}
       {Array.from(groups, ([group, rules]) => (
         <div key={group ?? ''}>
           {group && <h3 class="mb-1 text-xs font-medium text-foreground-subtle">{group}</h3>}
@@ -49,16 +46,12 @@ function SiteRules({ site, settings }: { site: RegisteredSite; settings: SiteSet
                   key={rule.id}
                   class="flex min-h-10 items-center justify-between gap-3 py-1 text-sm leading-snug"
                 >
-                  <span
-                    id={labelId}
-                    class={`min-w-0 wrap-break-word ${settings.enabled ? '' : 'text-foreground-subtle'}`}
-                  >
+                  <span id={labelId} class="min-w-0 wrap-break-word">
                     {rule.name}
                   </span>
                   <Select
                     aria-labelledby={labelId}
                     value={mode}
-                    disabled={!settings.enabled}
                     class={`w-32 shrink-0 sm:w-36 ${mode !== 'off' ? 'text-foreground' : 'text-foreground-subtle'}`}
                     onChange={event =>
                       setRuleMode(site, rule.id, event.currentTarget.value as RuleMode)
@@ -128,13 +121,35 @@ function SiteRow({
   settings: SiteSettings
   onEdit: () => void
 }) {
+  const totalRuleCount = site.rules.length
+  const enabledRuleCount = site.rules.filter(
+    rule => getRuleMode(settings.rules[rule.id]) !== 'off',
+  ).length
+
   return (
-    <li class="flex items-center gap-2 px-4 py-1 max-[360px]:gap-1 max-[360px]:px-2 sm:gap-3 sm:px-5">
-      <div class="flex min-w-0 flex-1 items-center gap-3 font-semibold max-[360px]:gap-2">
-        <img src={site.logoSvg} alt="" class="size-7 shrink-0 rounded-md" />
-        <span class="min-w-0 wrap-break-word">{site.name}</span>
+    <li class="flex items-center gap-2 px-4 py-2 max-[360px]:gap-1 max-[360px]:px-2 sm:gap-3 sm:px-5">
+      <div class="flex min-w-0 flex-1 items-center gap-3 max-[360px]:gap-2">
+        <img
+          src={site.logoSvg}
+          alt=""
+          class={`size-7 shrink-0 rounded-md ${settings.enabled ? '' : 'opacity-60'}`}
+        />
+        <div class="min-w-0">
+          <div
+            class={`leading-snug font-semibold wrap-break-word ${settings.enabled ? '' : 'text-foreground-subtle'}`}
+          >
+            {site.name}
+          </div>
+          <div class="text-xs text-foreground-subtle">
+            {enabledRuleCount} of {totalRuleCount} rules
+          </div>
+        </div>
       </div>
-      <Button aria-label={`Edit ${site.name} rules`} aria-haspopup="dialog" onClick={onEdit}>
+      <Button
+        aria-label={`Edit ${site.name} rules (${enabledRuleCount} of ${totalRuleCount} configured)`}
+        aria-haspopup="dialog"
+        onClick={onEdit}
+      >
         <span aria-hidden="true" class="icon-[mdi--cog]" />
         Rules
       </Button>
