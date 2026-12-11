@@ -121,7 +121,7 @@ function SiteRow({
   onEdit: () => void
 }) {
   return (
-    <li class="flex items-center gap-2 px-4 py-2 max-[360px]:gap-1 max-[360px]:px-2 sm:gap-3 sm:px-5">
+    <li class="flex items-center gap-2 px-4 py-1.5 max-[360px]:gap-1 max-[360px]:px-2 sm:gap-3">
       <button
         type="button"
         aria-label={`Edit ${site.name} rules`}
