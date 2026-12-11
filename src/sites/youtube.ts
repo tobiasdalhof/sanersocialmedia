@@ -1,183 +1,144 @@
-import logoSvg from 'super-tiny-icons/images/svg/youtube.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
-import { mute, waitForElement } from '~/utils'
+import type { RuleContext } from './site'
+import logoSvg from '~/assets/youtube.svg'
+import { defineSite } from './site'
 
-const youtube = new Site({
+const homeFeedSelector = 'ytd-browse[page-subtype="home"] #primary'
+const subscriptionsFeedSelector = 'ytd-browse[page-subtype="subscriptions"] #primary'
+const sidebarSuggestionsSelector = '#secondary #related'
+const commentsSelector = '#comments #contents'
+const shortsSelector = 'ytd-shorts'
+const hideShortsShelfCss = `
+  ytd-rich-shelf-renderer[is-shorts] {
+    display: none!important;
+  }
+`
+
+function hideFeedCss(selector: string) {
+  return `
+    ${selector} {
+      display: none!important;
+    }
+  `
+}
+
+function updateFeed(selector: string, { insertQuoteWidget }: RuleContext) {
+  return insertQuoteWidget(selector, {
+    placement: 'after',
+    muteMedia: true,
+    style: { padding: '40px' },
+  })
+}
+
+export default defineSite({
+  id: 'youtube',
   logoSvg,
   name: 'YouTube',
-  validateUrl: url => url.host.replace('www.', '') === 'youtube.com',
-  siteActions: [
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
-      validateUrl: url => url.pathname === '/',
-      requiredUserConfigKey: UserConfigKey.YouTubeHomeFeed,
-      injectCss: `
-        ytd-browse[page-subtype="home"] #primary {
+  matches: url => url.host.replace('www.', '') === 'youtube.com',
+  rules: [
+    {
+      id: 'home-feed',
+      name: 'Hide home feed',
+      group: 'Feeds',
+      matches: url => url.pathname === '/',
+      css: hideFeedCss(homeFeedSelector),
+      updateDom: context => updateFeed(homeFeedSelector, context),
+    },
+    {
+      id: 'subscriptions-feed',
+      name: 'Hide /feed/subscriptions feed',
+      group: 'Feeds',
+      matches: url => url.pathname === '/feed/subscriptions',
+      css: hideFeedCss(subscriptionsFeedSelector),
+      updateDom: context => updateFeed(subscriptionsFeedSelector, context),
+    },
+    {
+      id: 'video-sidebar-recommendations',
+      name: 'Hide sidebar recommendations',
+      group: 'Video pages',
+      matches: () => true,
+      css: `
+        ${sidebarSuggestionsSelector} {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('ytd-browse[page-subtype="home"] #primary').then((container) => {
-        if (!container) {
-          return
-        }
-
-        mute(container)
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '40px'
-        container.after(widget)
-      }),
-    }),
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeedShorts'),
-      validateUrl: url => url.pathname === '/',
-      requiredUserConfigKey: UserConfigKey.YouTubeHomeFeedShorts,
-      injectCss: `
-        ytd-rich-shelf-renderer[is-shorts] {
-          display: none!important;
-        }
-      `,
-      manipulateDom: () => { },
-    }),
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockSidebarVideoSuggestions'),
-      validateUrl: () => true,
-      requiredUserConfigKey: UserConfigKey.YouTubeVideoSidebarSuggestions,
-      injectCss: `
-        #secondary #related {
-          display: none!important;
-        }
-      `,
-      manipulateDom: ({ siteAction }) => waitForElement('#secondary #related').then((container) => {
-        if (!container) {
-          return
-        }
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.paddingBottom = '40px'
-        container.after(widget)
-      }),
-    }),
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockVideoCommentsOnWatch'),
-      validateUrl: () => true,
-      requiredUserConfigKey: UserConfigKey.YouTubeVideoComments,
-      injectCss: `
-        #comments #contents {
+      updateDom: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(sidebarSuggestionsSelector, {
+          placement: 'after',
+          style: { paddingBottom: '40px' },
+        }),
+    },
+    {
+      id: 'video-comments',
+      name: 'Hide comments',
+      group: 'Video pages',
+      matches: () => true,
+      css: `
+        ${commentsSelector} {
           opacity: 0!important;
           height: 0px!important;
           overflow: hidden!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('#comments #contents').then((container) => {
-        if (!container) {
-          return
-        }
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.paddingBottom = '40px'
-        container.after(widget)
-      }),
-    }),
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockVideoEndRecommendations'),
-      validateUrl: url => url.href.includes('/watch?v='),
-      requiredUserConfigKey: UserConfigKey.YouTubeVideoEndRecommendations,
-      injectCss: `
+      updateDom: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(commentsSelector, {
+          placement: 'after',
+          style: { paddingBottom: '40px' },
+        }),
+    },
+    {
+      id: 'video-end-screen-recommendations',
+      name: 'Hide end-screen recommendations',
+      group: 'Video pages',
+      matches: url => url.href.includes('/watch?v='),
+      css: `
         .ytp-fullscreen-grid-main-content {
           display: none!important;
         }
       `,
-      manipulateDom: () => { },
-    }),
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockShortsFeed'),
-      validateUrl: url => url.pathname.includes('/shorts/'),
-      requiredUserConfigKey: UserConfigKey.YouTubeShorts,
-      injectCss: `
-        ytd-shorts {
+    },
+    {
+      id: 'shorts-feed',
+      name: 'Hide /shorts feed',
+      group: 'Shorts',
+      matches: url => url.pathname.includes('/shorts/'),
+      css: `
+        ${shortsSelector} {
           opacity: 0!important;
           height: 0px!important;
           overflow: hidden!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('ytd-shorts').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '40px'
-        widget.style.width = '100%'
-        container.after(widget)
-      }),
-    }),
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockSubscriptionsFeed'),
-      validateUrl: url => url.pathname === '/feed/subscriptions',
-      requiredUserConfigKey: UserConfigKey.YouTubeSubscriptionsFeed,
-      injectCss: `
-        ytd-browse[page-subtype="subscriptions"] #primary {
-          display: none!important;
-        }
-      `,
-      manipulateDom: ({ siteAction }) => waitForElement('ytd-browse[page-subtype="subscriptions"] #primary').then((container) => {
-        if (!container) {
-          return
-        }
-
-        mute(container)
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '40px'
-        container.after(widget)
-      }),
-    }),
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockSubscriptionsFeedShorts'),
-      validateUrl: url => url.pathname === '/feed/subscriptions',
-      requiredUserConfigKey: UserConfigKey.YouTubeSubscriptionsFeedShorts,
-      injectCss: `
-        ytd-rich-shelf-renderer[is-shorts] {
-          display: none!important;
-        }
-      `,
-      manipulateDom: () => { },
-    }),
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockShortsSearchResults'),
-      validateUrl: url => url.pathname === '/results',
-      requiredUserConfigKey: UserConfigKey.YouTubeSearchResultsShorts,
-      injectCss: `
+      updateDom: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(shortsSelector, {
+          placement: 'after',
+          muteMedia: true,
+          style: { padding: '40px', width: '100%' },
+        }),
+    },
+    {
+      id: 'home-shorts',
+      name: 'Hide Shorts in home feed',
+      group: 'Shorts',
+      matches: url => url.pathname === '/',
+      css: hideShortsShelfCss,
+    },
+    {
+      id: 'subscriptions-shorts',
+      name: 'Hide Shorts in /feed/subscriptions',
+      group: 'Shorts',
+      matches: url => url.pathname === '/feed/subscriptions',
+      css: hideShortsShelfCss,
+    },
+    {
+      id: 'search-results-shorts',
+      name: 'Hide Shorts in /results',
+      group: 'Shorts',
+      matches: url => url.pathname === '/results',
+      css: `
         grid-shelf-view-model {
           display: none!important;
         }
       `,
-      manipulateDom: () => { },
-    }),
+    },
   ],
 })
-
-export default youtube

@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import './components/Select.css';
+
+@plugin '@iconify/tailwind4';
+
+@source './options';
+@source './popup';
+@source './components';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: monospace;
+
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: var(--ease-out);
+
+  --color-background: #0f0f0f;
+  --color-surface: #181818;
+  --color-surface-raised: #1f1f1f;
+  --color-surface-emphasized: #3c3c3c;
+  --color-foreground: #dee2e6;
+  --color-foreground-muted: oklch(87.2% 0.01 258.338);
+  --color-foreground-subtle: oklch(70.7% 0.022 261.325);
+  --color-foreground-strong: #fff;
+  --color-border: #2d2d2d;
+  --color-border-hover: #3c3c3c;
+  --color-overlay: #000;
+
+  --color-neutral: #242424;
+  --color-neutral-hover: #2d2d2d;
+  --color-neutral-active: #3c3c3c;
+  --color-secondary: #2d2d2d;
+  --color-secondary-hover: #3c3c3c;
+  --color-secondary-active: #1f1f1f;
+  --color-primary: #3b82f6;
+  --color-primary-foreground: #eff6ff;
+  --color-primary-hover: #2563eb;
+  --color-primary-active: #1d4ed8;
+  --color-critical: #ef4444;
+  --color-critical-foreground: #fef2f2;
+  --color-critical-hover: #dc2626;
+  --color-critical-active: #b91c1c;
+
+  --color-focus: #3b82f6;
+  --color-input: #dee2e6;
+  --color-input-error: #fecaca;
+  --color-input-foreground: #1f1f1f;
+  --color-input-foreground-muted: #4b5563;
+  --color-switch-off: oklch(55.1% 0.027 264.364);
+  --color-switch-thumb: #fff;
+  --color-success: oklch(52.7% 0.154 150.069);
+  --color-warning: #facc15;
+  --color-critical-text: #dc2626;
+}

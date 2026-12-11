@@ -1,57 +1,42 @@
-import logoSvg from 'super-tiny-icons/images/svg/reddit.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
-import { mute, waitForElement } from '~/utils'
+import type { RuleContext } from './site'
+import logoSvg from '~/assets/reddit.svg'
+import { defineSite } from './site'
 
-interface CreateHideRedditFeedActionParams {
-  name: string
-  validateUrl: (url: URL) => boolean
-  requiredUserConfigKey: UserConfigKey
-}
+const feedSelector = 'main'
 
-function createHideRedditFeedAction(params: CreateHideRedditFeedActionParams): SiteAction {
-  return new SiteAction({
-    name: params.name,
-    validateUrl: params.validateUrl,
-    requiredUserConfigKey: params.requiredUserConfigKey,
-    injectCss: `
-      main > :not([data-sanersocialmedia-widget]) {
-        display: none!important;
-      }
-    `,
-    manipulateDom: ({ siteAction }) => waitForElement('main').then((container) => {
-      if (!container) {
-        return
-      }
-      mute(container)
+const feedCss = `
+  ${feedSelector} > :not([data-sanersocialmedia-widget]) {
+    display: none!important;
+  }
+`
 
-      const widget = siteAction.createWidget(container)
-      if (!widget) {
-        return
-      }
-
-      widget.style.paddingTop = '25px'
-      container.appendChild(widget)
-    }),
+function updateFeed({ insertQuoteWidget }: RuleContext) {
+  return insertQuoteWidget(feedSelector, {
+    placement: 'append',
+    muteMedia: true,
+    style: { paddingTop: '25px' },
   })
 }
 
-const reddit = new Site({
+export default defineSite({
+  id: 'reddit',
   logoSvg,
   name: 'Reddit',
-  validateUrl: url => url.host.replace('www.', '') === 'reddit.com',
-  siteActions: [
-    createHideRedditFeedAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
-      validateUrl: url => url.pathname === '/',
-      requiredUserConfigKey: UserConfigKey.RedditHomeFeed,
-    }),
-    createHideRedditFeedAction({
-      name: chrome.i18n.getMessage('blockSubredditFeeds'),
-      validateUrl: url => url.pathname.includes('/r/') && !url.pathname.includes('/comments/'),
-      requiredUserConfigKey: UserConfigKey.RedditSubFeed,
-    }),
+  matches: url => url.host.replace('www.', '') === 'reddit.com',
+  rules: [
+    {
+      id: 'home-feed',
+      name: 'Hide home feed',
+      matches: url => url.pathname === '/',
+      css: feedCss,
+      updateDom: updateFeed,
+    },
+    {
+      id: 'subreddit-feed',
+      name: 'Hide /r/* feeds',
+      matches: url => url.pathname.includes('/r/') && !url.pathname.includes('/comments/'),
+      css: feedCss,
+      updateDom: updateFeed,
+    },
   ],
 })
-
-export default reddit

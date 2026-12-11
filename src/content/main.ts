@@ -1,31 +1,50 @@
-import type { Store } from '~/types'
-import { getSiteByUrl } from '~/site'
-import * as sites from '~/sites'
-import { onRouteChange } from '~/utils'
-import './styles.css'
+import { getSettings, getSiteSettings } from '~/settings'
+import { sites } from '~/sites'
+import { syncSiteRules } from './sync-page'
+import './quote-widget.css'
 
-let waitInit = false
-async function init(url: URL) {
-  if (waitInit) {
-    return
+function onPathnameChange(handler: () => void) {
+  let previousPath = window.location.pathname
+
+  function checkPathChanged() {
+    const currentPath = window.location.pathname
+    if (currentPath !== previousPath) {
+      handler()
+      previousPath = currentPath
+    }
   }
 
-  waitInit = true
-  const site = getSiteByUrl(Object.values(sites), url)
-  if (!site) {
-    return
-  }
-
-  const store = await chrome.storage.sync.get() as Store
-  if (!store.userConfig) {
-    return
-  }
-
-  await site.runSiteActions(url, store.userConfig)
-  waitInit = false
+  window.addEventListener('popstate', checkPathChanged)
+  window.setInterval(checkPathChanged, 100)
 }
 
-init(new URL(window.location.href))
-setInterval(() => init(new URL(window.location.href)), 1000)
-onRouteChange(() => init(new URL(window.location.href)))
-chrome.storage.onChanged.addListener(() => init(new URL(window.location.href)))
+let isSyncing = false
+async function syncCurrentPage() {
+  if (isSyncing) {
+    return
+  }
+
+  isSyncing = true
+  try {
+    const url = new URL(window.location.href)
+    const site = sites.find(site => site.matches(url))
+    if (!site) {
+      return
+    }
+
+    const { sites: storedSites, pauseUntilMs } = await getSettings('sites', 'pauseUntilMs')
+    const siteSettings = getSiteSettings(site, storedSites)
+    syncSiteRules(site, url, siteSettings, pauseUntilMs > Date.now())
+  } finally {
+    isSyncing = false
+  }
+}
+
+void syncCurrentPage()
+setInterval(syncCurrentPage, 1000)
+onPathnameChange(syncCurrentPage)
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'sync' && (changes.sites || changes.pauseUntilMs)) {
+    void syncCurrentPage()
+  }
+})

@@ -1,61 +1,45 @@
-import logoSvg from 'super-tiny-icons/images/svg/linkedin.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
-import { mute, waitForElement } from '~/utils'
+import logoSvg from '~/assets/linkedin.svg'
+import { defineSite } from './site'
 
-const linkedin = new Site({
+const feedSelector = 'div[data-testid="mainFeed"]'
+const sidebarFeedSelector = '.scaffold-layout__aside .feed-follows-module'
+
+export default defineSite({
+  id: 'linkedin',
   logoSvg,
   name: 'LinkedIn',
-  validateUrl: url => url.host.replace('www.', '') === 'linkedin.com',
-  siteActions: [
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
-      validateUrl: url => ['/', '/feed', '/feed/'].includes(url.pathname),
-      requiredUserConfigKey: UserConfigKey.LinkedInHomeFeed,
-      injectCss: `
-        div[data-testid="mainFeed"] {
+  matches: url => url.host.replace('www.', '') === 'linkedin.com',
+  rules: [
+    {
+      id: 'home-feed',
+      name: 'Hide home feed',
+      matches: url => ['/', '/feed', '/feed/'].includes(url.pathname),
+      css: `
+        ${feedSelector} {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('div[data-testid="mainFeed"]').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.paddingTop = '10px'
-        container.before(widget)
-      }),
-    }),
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockSidebarFeed'),
-      validateUrl: () => true,
-      requiredUserConfigKey: UserConfigKey.LinkedInSidebarFeed,
-      injectCss: `
-        .scaffold-layout__aside .feed-follows-module {
+      updateDom: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(feedSelector, {
+          placement: 'before',
+          muteMedia: true,
+          style: { paddingTop: '10px' },
+        }),
+    },
+    {
+      id: 'sidebar-follow-suggestions',
+      name: 'Hide sidebar follow suggestions',
+      matches: () => true,
+      css: `
+        ${sidebarFeedSelector} {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('.scaffold-layout__aside .feed-follows-module').then((container) => {
-        if (!container) {
-          return
-        }
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '20px'
-        container.after(widget)
-      }),
-    }),
+      updateDom: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(sidebarFeedSelector, {
+          placement: 'after',
+          style: { padding: '20px' },
+        }),
+    },
   ],
 })
-
-export default linkedin

@@ -1,0 +1,59 @@
+@layer components {
+  @supports (appearance: base-select) {
+    .ui-select,
+    .ui-select::picker(select) {
+      appearance: base-select;
+    }
+
+    .ui-select {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .ui-select::picker-icon {
+      content: '';
+      width: 0.375rem;
+      height: 0.375rem;
+      align-self: center;
+      flex-shrink: 0;
+      margin-inline-start: auto;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      color: var(--color-foreground-subtle);
+      transform: translateY(-1px) rotate(45deg);
+    }
+
+    .ui-select:open::picker-icon {
+      transform: translateY(1px) rotate(225deg);
+    }
+
+    .ui-select::picker(select) {
+      @apply my-1 rounded-xl border border-border-hover bg-surface-raised p-1 text-foreground shadow-xl shadow-overlay/50;
+    }
+
+    .ui-select option {
+      @apply min-h-8 cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm;
+    }
+
+    .ui-select option + option {
+      @apply mt-0.5;
+    }
+
+    .ui-select option:checked {
+      @apply bg-neutral-hover;
+    }
+
+    .ui-select option:hover {
+      @apply bg-surface-emphasized;
+    }
+
+    .ui-select option:focus-visible {
+      @apply outline-2 -outline-offset-2 outline-focus;
+    }
+
+    .ui-select option::checkmark {
+      order: 1;
+      margin-inline: auto 0;
+    }
+  }
+}

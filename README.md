@@ -12,24 +12,25 @@ Tired of social media draining your time and energy? Saner Social Media helps yo
 
 ## Supported sites
 
-| Site               | Blocked distractions                                                                                                                                                                                                           |
-| :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **YouTube**        | Home feed, shorts in home feed, /watch sidebar recommendations, /watch comments, /watch video end screen recommendations, /shorts feed, /feed/subscriptions feed, shorts in /feed/subscriptions feed, shorts in search results |
-| **YouTube Mobile** | Home feed, /watch recommendations below video, shorts, /feed/subscriptions feed                                                                                                                                                |
-| **X**              | Home feed, sidebar trends, sidebar follow suggestions                                                                                                                                                                          |
-| **Instagram**      | Home feed, explore feed, reels feed                                                                                                                                                                                            |
-| **Facebook**       | Home feed                                                                                                                                                                                                                      |
-| **TikTok**         | Home feed, video comments                                                                                                                                                                                                      |
-| **Pinterest**      | Home feed, related pins                                                                                                                                                                                                        |
-| **LinkedIn**       | Home feed, sidebar feed                                                                                                                                                                                                        |
-| **Twitch**         | Home feed                                                                                                                                                                                                                      |
-| **Reddit**         | Home feed, subreddit feeds                                                                                                                                                                                                     |
-| **GitHub**         | Home feed                                                                                                                                                                                                                      |
-| **Hacker News**    | Home feed, /newest feed, /front feed                                                                                                                                                                                           |
+| Site | Blocked distractions |
+| :-- | :-- |
+| **YouTube** | Home feed, `/feed/subscriptions` feed, sidebar recommendations, comments, end-screen recommendations, `/shorts` feed, Shorts in home feed, Shorts in `/feed/subscriptions`, Shorts in `/results` |
+| **X** | Home feed, sidebar trends, sidebar follow suggestions |
+| **Instagram** | Home feed, `/explore` feed, `/reels` feed |
+| **TikTok** | Home feed, comments |
+| **Facebook** | Home feed |
+| **LinkedIn** | Home feed, sidebar follow suggestions |
+| **Reddit** | Home feed, `/r/*` feeds |
+| **Pinterest** | Home feed, related pins |
+| **GitHub** | Dashboard and Explore section |
+| **Hacker News** | Home feed, `/newest` feed, `/front` feed |
+| **Twitch** | Home feed |
+| **YouTube Mobile** | Home feed, `/feed/subscriptions` feed, recommendations below video, `/shorts` feed |
 
 ## Other features
 
-- Temporarily unblock sites for a set amount of time
+- Configure site rules individually as Off, On, or Always on
+- Pause rules for a set amount of time, while always-on rules remain active
 - Shows over 1600 different inspiring and uplifting quotes
 - It works with dark modes
 

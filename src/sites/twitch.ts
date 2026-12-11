@@ -1,38 +1,29 @@
-import logoSvg from 'super-tiny-icons/images/svg/twitch.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
-import { mute, waitForElement } from '~/utils'
+import logoSvg from '~/assets/twitch.svg'
+import { defineSite } from './site'
 
-const twitch = new Site({
+const feedSelector = '.root-scrollable'
+
+export default defineSite({
+  id: 'twitch',
   logoSvg,
   name: 'Twitch',
-  validateUrl: url => url.host.replace('www.', '') === 'twitch.tv',
-  siteActions: [
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
-      validateUrl: url => url.pathname === '/',
-      requiredUserConfigKey: UserConfigKey.TwitchHomeFeed,
-      injectCss: `
-        .root-scrollable {
+  matches: url => url.host.replace('www.', '') === 'twitch.tv',
+  rules: [
+    {
+      id: 'home-feed',
+      name: 'Hide home feed',
+      matches: url => url.pathname === '/',
+      css: `
+        ${feedSelector} {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('.root-scrollable').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '30px'
-        container.before(widget)
-      }),
-    }),
+      updateDom: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(feedSelector, {
+          placement: 'before',
+          muteMedia: true,
+          style: { padding: '30px' },
+        }),
+    },
   ],
 })
-
-export default twitch

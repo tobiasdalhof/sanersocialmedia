@@ -1,9 +1,8 @@
 {
   "name": "Saner Social Media (SSM)",
-  "description": "__MSG_manifestDescription__",
+  "description": "Block social media distractions to stay focused and productive.",
   "version": "1.14.2",
   "manifest_version": 3,
-  "default_locale": "en",
   "icons": {
     "16": "icon16.png",
     "24": "icon24.png",
@@ -18,8 +17,10 @@
         "https://*.youtube.com/*",
         "https://*.x.com/*",
         "https://*.instagram.com/*",
-        "https://*.facebook.com/*",
         "https://*.tiktok.com/*",
+        "https://*.facebook.com/*",
+        "https://*.linkedin.com/*",
+        "https://*.reddit.com/*",
         "https://*.pinterest.com/*",
         "https://*.pinterest.com.mx/*",
         "https://*.pinterest.de/*",
@@ -32,20 +33,14 @@
         "https://*.pinterest.pt/*",
         "https://*.pinterest.se/*",
         "https://*.pinterest.at/*",
-        "https://*.linkedin.com/*",
-        "https://*.twitch.tv/*",
-        "https://*.reddit.com/*",
         "https://*.github.com/*",
-        "https://news.ycombinator.com/*"
+        "https://news.ycombinator.com/*",
+        "https://*.twitch.tv/*"
       ],
       "all_frames": true,
       "run_at": "document_start",
-      "js": [
-        "content.js"
-      ],
-      "css": [
-        "content.css"
-      ]
+      "js": ["content.js"],
+      "css": ["content.css"]
     }
   ],
   "background": {
@@ -58,17 +53,11 @@
   "action": {
     "default_popup": "popup/index.html"
   },
-  "permissions": [
-    "storage"
-  ],
+  "permissions": ["storage"],
   "web_accessible_resources": [
     {
-      "resources": [
-        "options/index.html"
-      ],
-      "matches": [
-        "<all_urls>"
-      ]
+      "resources": ["options/index.html"],
+      "matches": ["<all_urls>"]
     }
   ]
 }

@@ -1,36 +1,24 @@
-import logoSvg from 'super-tiny-icons/images/svg/github.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
-import { waitForElement } from '~/utils'
+import logoSvg from '~/assets/github.svg'
+import { defineSite } from './site'
 
-const github = new Site({
+const feedSelector = '#dashboard'
+
+export default defineSite({
+  id: 'github',
   logoSvg,
   name: 'GitHub',
-  validateUrl: url => url.host.replace('www.', '') === 'github.com',
-  siteActions: [
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
-      validateUrl: url => url.pathname === '/',
-      requiredUserConfigKey: UserConfigKey.GitHubHomeFeed,
-      injectCss: `
-        #dashboard, [aria-label="Explore"] {
+  matches: url => url.host.replace('www.', '') === 'github.com',
+  rules: [
+    {
+      id: 'home-feed',
+      name: 'Hide home feed',
+      matches: url => url.pathname === '/',
+      css: `
+        ${feedSelector}, [aria-label="Explore"] {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('#dashboard').then((container) => {
-        if (!container) {
-          return
-        }
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        container.after(widget)
-      }),
-    }),
+      updateDom: ({ insertQuoteWidget }) => insertQuoteWidget(feedSelector, { placement: 'after' }),
+    },
   ],
 })
-
-export default github

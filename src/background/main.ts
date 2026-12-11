@@ -1,20 +1,20 @@
-import { checkSnoozed, getSnoozedUntilTimestamp, openOptionsPage, setSnoozedUntilTimestamp } from '~/chrome'
+import { getSettings, setSettings } from '~/settings'
 
-chrome.runtime.onInstalled.addListener((details) => {
+chrome.runtime.onInstalled.addListener(details => {
   if (details.reason === 'install') {
-    openOptionsPage()
+    chrome.runtime.openOptionsPage()
   }
 })
 
-let snoozeInterval: NodeJS.Timeout
+let pauseInterval: NodeJS.Timeout
 
-async function snoozeTick() {
+async function pauseTick() {
   const now = Date.now()
-  const until = await getSnoozedUntilTimestamp()
-  const diff = until - now
+  const { pauseUntilMs } = await getSettings('pauseUntilMs')
+  const diff = pauseUntilMs - now
 
   if (diff <= 0) {
-    await setSnoozedUntilTimestamp(0)
+    await setSettings({ pauseUntilMs: 0 })
     return
   }
 
@@ -25,18 +25,18 @@ async function snoozeTick() {
   await chrome.action.setBadgeTextColor({ color: '#EEEEEE' })
 }
 
-async function setupSnooze() {
-  clearInterval(snoozeInterval)
-  const snoozed = await checkSnoozed()
-  if (!snoozed) {
+async function setupPause() {
+  clearInterval(pauseInterval)
+  const { pauseUntilMs } = await getSettings('pauseUntilMs')
+  if (pauseUntilMs <= Date.now()) {
     await chrome.action.setBadgeText({ text: '' })
     return
   }
 
-  await snoozeTick()
-  snoozeInterval = setInterval(snoozeTick, 1000)
+  await pauseTick()
+  pauseInterval = setInterval(pauseTick, 1000)
 }
 
-chrome.runtime.onInstalled.addListener(() => setupSnooze())
-chrome.runtime.onStartup.addListener(() => setupSnooze())
-chrome.storage.onChanged.addListener(() => setupSnooze())
+chrome.runtime.onInstalled.addListener(() => setupPause())
+chrome.runtime.onStartup.addListener(() => setupPause())
+chrome.storage.onChanged.addListener(() => setupPause())

@@ -1,0 +1,32 @@
+export interface Site {
+  id: string
+  name: string
+  logoSvg: string
+  matches: (url: URL) => boolean
+  rules: readonly SiteRule[]
+}
+
+export function defineSite<const T extends Site>(site: T): T {
+  return site
+}
+
+export interface SiteRule {
+  id: string
+  name: string
+  group?: string
+  matches: (url: URL) => boolean
+  /** Installed while the rule is active, before updateDom runs. */
+  css?: string
+  updateDom?: (context: RuleContext) => void | Promise<void>
+}
+
+export interface QuoteWidgetOptions {
+  placement: 'before' | 'after' | 'append'
+  /** Mutes and pauses media within the target while the rule is active. */
+  muteMedia?: boolean
+  style?: Partial<CSSStyleDeclaration>
+}
+
+export interface RuleContext {
+  insertQuoteWidget: (selector: string, options: QuoteWidgetOptions) => Promise<void>
+}

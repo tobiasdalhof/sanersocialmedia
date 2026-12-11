@@ -1,86 +1,63 @@
-import logoSvg from 'super-tiny-icons/images/svg/x.svg'
-import { Site, SiteAction } from '~/site'
-import { UserConfigKey } from '~/types'
-import { mute, waitForElement } from '~/utils'
+import logoSvg from '~/assets/x.svg'
+import { defineSite } from './site'
 
-const x = new Site({
+const feedSelector = '[data-testid="primaryColumn"] > div:last-child > div:nth-child(5)'
+const trendsSelector = '[data-testid="sidebarColumn"] section'
+const followSuggestionsSelector = '[data-testid="sidebarColumn"] aside'
+
+export default defineSite({
+  id: 'x',
   logoSvg,
   name: 'X',
-  validateUrl: url => url.host.replace('www.', '') === 'x.com',
-  siteActions: [
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockHomeFeed'),
-      validateUrl: () => true,
-      requiredUserConfigKey: UserConfigKey.XHomeFeed,
-      injectCss: `
-        [data-testid="primaryColumn"] > div:last-child > div:nth-child(5) {
+  matches: url => url.host.replace('www.', '') === 'x.com',
+  rules: [
+    {
+      id: 'home-feed',
+      name: 'Hide home feed',
+      matches: () => true,
+      css: `
+        ${feedSelector} {
           width: 0px!important;
           height: 0px!important;
           overflow: hidden!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('[data-testid="primaryColumn"] > div:last-child > div:nth-child(5)').then((container) => {
-        if (!container) {
-          return
-        }
-        mute(container)
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '40px'
-        container.after(widget)
-      }),
-    }),
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockSidebarTrends'),
-      validateUrl: () => true,
-      requiredUserConfigKey: UserConfigKey.XSidebarTrends,
-      injectCss: `
-        [data-testid="sidebarColumn"] section {
+      updateDom: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(feedSelector, {
+          placement: 'after',
+          muteMedia: true,
+          style: { padding: '40px' },
+        }),
+    },
+    {
+      id: 'sidebar-trends',
+      name: 'Hide sidebar trends',
+      matches: () => true,
+      css: `
+        ${trendsSelector} {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('[data-testid="sidebarColumn"] section').then((container) => {
-        if (!container) {
-          return
-        }
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '20px'
-        container.after(widget)
-      }),
-    }),
-    new SiteAction({
-      name: chrome.i18n.getMessage('blockSidebarFollowSuggestions'),
-      validateUrl: () => true,
-      requiredUserConfigKey: UserConfigKey.XSidebarFollowSuggestions,
-      injectCss: `
-        [data-testid="sidebarColumn"] aside {
+      updateDom: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(trendsSelector, {
+          placement: 'after',
+          style: { padding: '20px' },
+        }),
+    },
+    {
+      id: 'sidebar-follow-suggestions',
+      name: 'Hide sidebar follow suggestions',
+      matches: () => true,
+      css: `
+        ${followSuggestionsSelector} {
           display: none!important;
         }
       `,
-      manipulateDom: ({ siteAction }) => waitForElement('[data-testid="sidebarColumn"] aside').then((container) => {
-        if (!container) {
-          return
-        }
-
-        const widget = siteAction.createWidget(container)
-        if (!widget) {
-          return
-        }
-
-        widget.style.padding = '20px'
-        container.after(widget)
-      }),
-    }),
+      updateDom: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(followSuggestionsSelector, {
+          placement: 'after',
+          style: { padding: '20px' },
+        }),
+    },
   ],
 })
-
-export default x
