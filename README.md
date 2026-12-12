@@ -10,7 +10,8 @@
     <a href="#firefox"><img src="https://img.shields.io/badge/Firefox-Available_Soon-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Firefox temporary installation instructions"></a>
   </p>
 
-  <img src=".github/x.png" alt="Saner Social Media showing a quote in place of the home feed on X">
+  <img src=".github/youtube.png" alt="Saner Social Media showing a quote in place of the home feed on YouTube" width="49%">
+  <img src=".github/x.png" alt="Saner Social Media showing a quote in place of the home feed on X" width="49%">
 </div>
 
 ## Installation
