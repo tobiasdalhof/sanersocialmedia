@@ -21,7 +21,6 @@ export default defineSite({
       updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(feedSelector, {
           placement: 'after',
-          style: { padding: '25px' },
         }),
     },
   ],

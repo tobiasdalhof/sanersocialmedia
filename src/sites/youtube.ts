@@ -31,7 +31,6 @@ function updateFeed(selector: string, { insertQuoteWidget }: RuleContext) {
   return insertQuoteWidget(selector, {
     placement: 'after',
     muteMedia: true,
-    style: { padding: '40px' },
   })
 }
 
@@ -102,12 +101,7 @@ export default defineSite({
           overflow: hidden!important;
         }
       `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(shortsSelector, {
-          placement: 'after',
-          muteMedia: true,
-          style: { padding: '40px', width: '100%' },
-        }),
+      updateDom: context => updateFeed(shortsSelector, context),
     },
     {
       id: 'home-shorts',

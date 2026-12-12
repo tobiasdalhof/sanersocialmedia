@@ -25,25 +25,18 @@ export function removeRuleElements(id: RuleKey) {
 }
 
 function createQuoteWidget(id: RuleKey): HTMLElement {
-  const randomQuote = getRandomQuote()
-  const widget = document.createElement('div')
+  const { text, author } = getRandomQuote()
+  const widget = document.createElement('figure')
   widget.setAttribute(ruleIdAttribute, id)
   widget.setAttribute('data-sanersocialmedia-widget', '')
 
-  const quote = document.createElement('div')
-  quote.setAttribute('data-quote', '')
+  const quote = document.createElement('blockquote')
+  quote.textContent = text
 
-  const quoteText = document.createElement('div')
-  quoteText.setAttribute('data-quote-text', '')
-  quoteText.textContent = randomQuote.text
+  const caption = document.createElement('figcaption')
+  caption.textContent = author
 
-  const quoteAuthor = document.createElement('div')
-  quoteAuthor.setAttribute('data-quote-author', '')
-  quoteAuthor.textContent = `— ${randomQuote.author}`
-
-  quote.appendChild(quoteText)
-  quote.appendChild(quoteAuthor)
-  widget.appendChild(quote)
+  widget.append(quote, caption)
 
   return widget
 }
@@ -95,7 +88,6 @@ function mountQuoteWidget(
 
   const darkBackground = hasDarkBackground(target)
   widget.toggleAttribute('data-is-dark', darkBackground)
-  widget.toggleAttribute('data-is-light', !darkBackground)
 
   const inPlace =
     (placement === 'append' && widget.parentElement === target) ||
@@ -143,7 +135,6 @@ export async function insertQuoteWidget(
   let widget = quoteWidgets.get(signal)
   if (!widget) {
     widget = createQuoteWidget(id)
-    Object.assign(widget.style, options.style)
     quoteWidgets.set(signal, widget)
     watchQuoteWidget(widget, signal, selector, options)
   }

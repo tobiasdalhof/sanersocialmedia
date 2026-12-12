@@ -28,7 +28,6 @@ export default defineSite({
         insertQuoteWidget(feedSelector, {
           placement: 'before',
           muteMedia: true,
-          style: { padding: '24px' },
         }),
     },
   ],

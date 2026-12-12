@@ -24,7 +24,6 @@ export interface QuoteWidgetOptions {
   placement: 'before' | 'after' | 'append'
   /** Mutes and pauses media within the target while the rule is active. */
   muteMedia?: boolean
-  style?: Partial<CSSStyleDeclaration>
 }
 
 export interface RuleContext {

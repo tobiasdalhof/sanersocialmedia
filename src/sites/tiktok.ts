@@ -35,7 +35,6 @@ export default defineSite({
         insertQuoteWidget(homeFeedSelector, {
           placement: 'append',
           muteMedia: true,
-          style: { padding: '40px' },
         }),
     },
     {
@@ -51,7 +50,6 @@ export default defineSite({
         insertQuoteWidget(exploreFeedSelector, {
           placement: 'append',
           muteMedia: true,
-          style: { padding: '40px' },
         }),
     },
     {

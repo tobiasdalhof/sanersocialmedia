@@ -14,7 +14,6 @@ function updateFeed({ insertQuoteWidget }: RuleContext) {
   return insertQuoteWidget(feedSelector, {
     placement: 'append',
     muteMedia: true,
-    style: { paddingTop: '25px' },
   })
 }
 

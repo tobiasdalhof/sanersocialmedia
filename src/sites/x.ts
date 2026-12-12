@@ -20,7 +20,6 @@ function hideFeed(feedSelector: string, ...headerSelectors: string[]) {
       insertQuoteWidget(feedSelector, {
         placement: 'after',
         muteMedia: true,
-        style: { padding: '40px' },
       }),
   }
 }

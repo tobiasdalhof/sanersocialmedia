@@ -1,28 +1,59 @@
-[data-sanersocialmedia-widget] {
-  max-width: 100%;
+figure[data-sanersocialmedia-widget] {
+  --quote-attribution: #59616b;
+  display: block;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 630px;
+  padding: clamp(24px, 6%, 40px) clamp(16px, 5%, 32px);
+  color: #24292f;
+  font-family: inherit;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
-[data-sanersocialmedia-widget][data-is-dark] {
-  color: #fff;
+
+figure[data-sanersocialmedia-widget][data-is-dark] {
+  --quote-attribution: #b4bcc6;
+  color: #edf0f3;
 }
-[data-sanersocialmedia-widget][data-is-dark] [data-quote] {
-  border-left: solid 3px rgba(255, 255, 255, 0.5);
+
+/* Clear host styles for semantic quotes, including decorative quotation marks. */
+[data-sanersocialmedia-widget] > :is(blockquote, figcaption) {
+  all: unset;
+  display: block;
+  font-style: normal;
+  letter-spacing: normal;
 }
-[data-sanersocialmedia-widget][data-is-light] {
-  color: #000;
+
+[data-sanersocialmedia-widget] > blockquote::before,
+[data-sanersocialmedia-widget] > blockquote::after {
+  content: none;
 }
-[data-sanersocialmedia-widget][data-is-light] [data-quote] {
-  border-left: solid 3px rgba(0, 0, 0, 0.5);
+
+[data-sanersocialmedia-widget] > blockquote {
+  font-size: clamp(18px, 15px + 1cqi, 21px);
+  font-weight: 400;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
-[data-sanersocialmedia-widget] [data-quote] {
-  padding: 12px 20px;
-  line-height: 1.2;
+
+[data-sanersocialmedia-widget] > figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 14px;
+  color: var(--quote-attribution);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
 }
-[data-sanersocialmedia-widget] [data-quote] [data-quote-text] {
-  padding-bottom: 12px;
-  font-size: 20px;
-  opacity: 0.9;
-}
-[data-sanersocialmedia-widget] [data-quote] [data-quote-author] {
-  font-size: 16px;
-  opacity: 0.8;
+
+[data-sanersocialmedia-widget] > figcaption::before {
+  content: '';
+  flex: 0 0 20px;
+  border-block-start: 1px solid currentColor;
+  opacity: 0.6;
 }
