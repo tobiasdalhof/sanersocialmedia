@@ -145,7 +145,7 @@ function App() {
               <h2 id="popup-heading" class="font-semibold text-foreground-strong">
                 Rules are paused
               </h2>
-              <div class="text-4xl leading-none font-light text-primary tabular-nums">
+              <div class="text-3xl leading-none font-light text-primary tabular-nums">
                 {formatCountdown(remainingSeconds)}
               </div>
             </div>

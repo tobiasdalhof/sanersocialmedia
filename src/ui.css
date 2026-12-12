@@ -20,8 +20,8 @@
   --color-surface-raised: #1f1f1f;
   --color-surface-emphasized: #3c3c3c;
   --color-foreground: #dee2e6;
-  --color-foreground-muted: oklch(87.2% 0.01 258.338);
-  --color-foreground-subtle: oklch(70.7% 0.022 261.325);
+  --color-foreground-muted: #d1d5dc;
+  --color-foreground-subtle: #99a1af;
   --color-foreground-strong: #fff;
   --color-border: #2d2d2d;
   --color-border-hover: #3c3c3c;
@@ -47,9 +47,10 @@
   --color-input-error: #fecaca;
   --color-input-foreground: #1f1f1f;
   --color-input-foreground-muted: #4b5563;
-  --color-switch-off: oklch(55.1% 0.027 264.364);
+  --color-switch-off: #292929;
+  --color-switch-off-border: #454545;
+  --color-switch-off-border-hover: #525252;
   --color-switch-thumb: #fff;
-  --color-success: oklch(52.7% 0.154 150.069);
   --color-warning: #facc15;
   --color-critical-text: #dc2626;
 }
