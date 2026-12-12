@@ -32,7 +32,7 @@ export default defineSite({
     },
     {
       id: 'subreddit-feed',
-      name: 'Hide /r/* feeds',
+      name: 'Hide subreddit feeds',
       matches: url => url.pathname.startsWith('/r/') && !url.pathname.includes('/comments/'),
       css: feedCss,
       updateDom: updateFeed,

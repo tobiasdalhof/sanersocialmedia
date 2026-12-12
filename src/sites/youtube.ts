@@ -50,7 +50,7 @@ export default defineSite({
     },
     {
       id: 'subscriptions-feed',
-      name: 'Hide /feed/subscriptions feed',
+      name: 'Hide Subscriptions feed',
       group: 'Feeds',
       matches: url => url.pathname === '/feed/subscriptions',
       css: hideFeedCss(subscriptionsFeedSelector),
@@ -91,7 +91,7 @@ export default defineSite({
     },
     {
       id: 'shorts-feed',
-      name: 'Hide /shorts feed',
+      name: 'Hide Shorts feed',
       group: 'Shorts',
       matches: url => url.pathname === '/shorts' || url.pathname.startsWith('/shorts/'),
       css: `
@@ -104,22 +104,22 @@ export default defineSite({
       updateDom: context => updateFeed(shortsSelector, context),
     },
     {
-      id: 'home-shorts',
+      id: 'home-feed-shorts',
       name: 'Hide Shorts in home feed',
       group: 'Shorts',
       matches: url => url.pathname === '/',
       css: hideShortsShelfCss,
     },
     {
-      id: 'subscriptions-shorts',
-      name: 'Hide Shorts in /feed/subscriptions',
+      id: 'subscriptions-feed-shorts',
+      name: 'Hide Shorts in Subscriptions feed',
       group: 'Shorts',
       matches: url => url.pathname === '/feed/subscriptions',
       css: hideShortsShelfCss,
     },
     {
       id: 'search-results-shorts',
-      name: 'Hide Shorts in /results',
+      name: 'Hide Shorts in search results',
       group: 'Shorts',
       matches: url => url.pathname === '/results',
       css: `
@@ -129,9 +129,9 @@ export default defineSite({
       `,
     },
     {
-      id: 'sidebar-shorts',
+      id: 'shorts-link',
       name: 'Hide Shorts link',
-      group: 'Sidebar',
+      group: 'Navigation',
       matches: () => true,
       // The expanded guide can use a service endpoint without an href for Shorts.
       css: `
@@ -143,9 +143,9 @@ export default defineSite({
       `,
     },
     {
-      id: 'sidebar-subscriptions',
+      id: 'subscriptions-section',
       name: 'Hide Subscriptions section',
-      group: 'Sidebar',
+      group: 'Navigation',
       matches: () => true,
       css: `
         ytd-guide-section-renderer:has(ytd-guide-entry-renderer[is-header] > a[href="/feed/subscriptions"]),
@@ -155,9 +155,9 @@ export default defineSite({
       `,
     },
     {
-      id: 'sidebar-explore',
+      id: 'explore-section',
       name: 'Hide Explore section',
-      group: 'Sidebar',
+      group: 'Navigation',
       matches: () => true,
       // Explore has a visible heading and a Show more group or category links.
       css: `

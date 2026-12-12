@@ -33,18 +33,21 @@ export default defineSite({
     {
       id: 'home-feed',
       name: 'Hide home feed',
+      group: 'Feeds',
       matches: url => url.pathname === '/home' || url.pathname === '/home/',
       ...hideFeed(homeFeedSelector, homeHeaderSelector, homeComposerSelector),
     },
     {
       id: 'explore-feed',
-      name: 'Hide /explore feed',
+      name: 'Hide Explore feed',
+      group: 'Feeds',
       matches: url => url.pathname === '/explore' || url.pathname.startsWith('/explore/'),
       ...hideFeed(exploreFeedSelector, exploreSearchSelector, exploreTabsSelector),
     },
     {
-      id: 'sidebar-explore',
+      id: 'explore-link',
       name: 'Hide Explore link',
+      group: 'Navigation',
       matches: () => true,
       css: `
         nav:has(a[href="/home"]) a[href="/explore"] {
@@ -55,6 +58,7 @@ export default defineSite({
     {
       id: 'sidebar-recommendations',
       name: 'Hide sidebar recommendations',
+      group: 'Sidebar',
       matches: () => true,
       css: `
         /* Match the loading news card in the footer's card stack before its links render. */

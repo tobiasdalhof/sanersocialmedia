@@ -24,6 +24,7 @@ export default defineSite({
     {
       id: 'home-feed',
       name: 'Hide home feed',
+      group: 'Feeds',
       matches: url => url.pathname === '/',
       css: `
         ${homeFeedSelector} > :not([data-sanersocialmedia-widget]),
@@ -39,7 +40,8 @@ export default defineSite({
     },
     {
       id: 'explore-feed',
-      name: 'Hide /explore feed',
+      name: 'Hide Explore feed',
+      group: 'Feeds',
       matches: url => url.pathname === '/explore' || url.pathname === '/explore/',
       css: `
         ${exploreFeedSelector} > :not([data-sanersocialmedia-widget]) {
@@ -53,23 +55,23 @@ export default defineSite({
         }),
     },
     {
-      id: 'sidebar-explore',
+      id: 'explore-link',
       name: 'Hide Explore link',
-      group: 'Sidebar',
+      group: 'Navigation',
       matches: () => true,
       css: hideSidebarLink('explore'),
     },
     {
-      id: 'sidebar-live',
+      id: 'live-link',
       name: 'Hide LIVE link',
-      group: 'Sidebar',
+      group: 'Navigation',
       matches: () => true,
       css: hideSidebarLink('live'),
     },
     {
-      id: 'sidebar-short-dramas',
+      id: 'short-dramas-link',
       name: 'Hide Short Dramas link',
-      group: 'Sidebar',
+      group: 'Navigation',
       matches: () => true,
       css: hideSidebarLink('short-drama'),
     },

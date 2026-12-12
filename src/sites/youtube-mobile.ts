@@ -23,6 +23,7 @@ export default defineSite({
     {
       id: 'home-feed',
       name: 'Hide home feed',
+      group: 'Feeds',
       matches: url => url.pathname === '/',
       css: `
         ${feedSelector} {
@@ -37,7 +38,8 @@ export default defineSite({
     },
     {
       id: 'video-recommendations',
-      name: 'Hide video recommendations',
+      name: 'Hide recommendations below the video',
+      group: 'Video pages',
       matches: isVideoPage,
       css: `
         ${videoRecommendationsSelector} {
@@ -47,7 +49,8 @@ export default defineSite({
     },
     {
       id: 'video-comments',
-      name: 'Hide video comments',
+      name: 'Hide comments',
+      group: 'Video pages',
       matches: isVideoPage,
       css: `
         yt-video-metadata-carousel-view-model:has(
@@ -61,14 +64,16 @@ export default defineSite({
       `,
     },
     {
-      id: 'shorts-feed',
+      id: 'shorts-link',
       name: 'Hide Shorts link',
+      group: 'Navigation',
       matches: () => true,
       css: hideNavLinkCss('shorts'),
     },
     {
-      id: 'subscriptions-feed',
+      id: 'subscriptions-link',
       name: 'Hide Subscriptions link',
+      group: 'Navigation',
       matches: () => true,
       css: hideNavLinkCss('subs'),
     },

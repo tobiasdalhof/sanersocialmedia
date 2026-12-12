@@ -25,9 +25,8 @@ export default defineSite({
         }),
     },
     {
-      id: 'sidebar-reels',
+      id: 'reels-link',
       name: 'Hide Reels link',
-      group: 'Sidebar',
       matches: () => true,
       css: `
         a[href="/reels/"]:not(main *) {
