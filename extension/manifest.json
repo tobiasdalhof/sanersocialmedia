@@ -1,8 +1,17 @@
 {
-  "name": "Saner Social Media (SSM)",
+  "name": "Saner Social Media",
   "description": "Block social media distractions to stay focused and productive.",
-  "version": "1.14.2",
+  "version": "2.0.0",
   "manifest_version": 3,
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "@ssm.tobiasdalhof",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
   "icons": {
     "16": "icon16.png",
     "24": "icon24.png",
@@ -44,7 +53,8 @@
     }
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
   },
   "options_ui": {
     "page": "options/index.html",
