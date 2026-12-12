@@ -1,7 +1,19 @@
 import logoSvg from '~/assets/tiktok.svg'
 import { defineSite } from './site'
 
-const feedSelector = '[data-e2e="recommend-list-item-container"]'
+const homePageSelector = '#main-content-homepage_hot'
+const homeFeedSelector = `${homePageSelector} #column-list-container`
+const exploreFeedSelector = '#main-content-explore_page'
+
+function hideSidebarLink(navItem: string) {
+  const linkSelector = `[data-e2e="nav-${navItem}"]`
+  return `
+    h2:has(${linkSelector}),
+    ${linkSelector} {
+      display: none!important;
+    }
+  `
+}
 
 export default defineSite({
   id: 'tiktok',
@@ -14,39 +26,54 @@ export default defineSite({
       name: 'Hide home feed',
       matches: url => url.pathname === '/',
       css: `
-        ${feedSelector} {
+        ${homeFeedSelector} > :not([data-sanersocialmedia-widget]),
+        ${homePageSelector} [data-e2e^="feed-navigation-"] {
           display: none!important;
         }
       `,
       updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(feedSelector, {
-          placement: 'before',
+        insertQuoteWidget(homeFeedSelector, {
+          placement: 'append',
           muteMedia: true,
           style: { padding: '40px' },
         }),
     },
     {
-      id: 'video-comments',
-      name: 'Hide comments',
-      matches: url => url.pathname.includes('/video/'),
+      id: 'explore-feed',
+      name: 'Hide /explore feed',
+      matches: url => url.pathname === '/explore' || url.pathname === '/explore/',
       css: `
-        .e1vrjtg50,
-        .e1395o4f9 {
-          opacity: 0!important;
-          height: 0px!important;
-          overflow: hidden!important;
+        ${exploreFeedSelector} > :not([data-sanersocialmedia-widget]) {
+          display: none!important;
         }
       `,
-      updateDom({ insertQuoteWidget }) {
-        void insertQuoteWidget('.e178qcw44', {
-          placement: 'after',
-          style: { paddingTop: '10px' },
-        })
-        void insertQuoteWidget('.e1v8eaq60', {
-          placement: 'before',
-          style: { paddingTop: '10px' },
-        })
-      },
+      updateDom: ({ insertQuoteWidget }) =>
+        insertQuoteWidget(exploreFeedSelector, {
+          placement: 'append',
+          muteMedia: true,
+          style: { padding: '40px' },
+        }),
+    },
+    {
+      id: 'sidebar-explore',
+      name: 'Hide Explore link',
+      group: 'Sidebar',
+      matches: () => true,
+      css: hideSidebarLink('explore'),
+    },
+    {
+      id: 'sidebar-live',
+      name: 'Hide LIVE link',
+      group: 'Sidebar',
+      matches: () => true,
+      css: hideSidebarLink('live'),
+    },
+    {
+      id: 'sidebar-short-dramas',
+      name: 'Hide Short Dramas link',
+      group: 'Sidebar',
+      matches: () => true,
+      css: hideSidebarLink('short-drama'),
     },
   ],
 })
