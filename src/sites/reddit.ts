@@ -2,7 +2,7 @@ import type { RuleContext } from './site'
 import logoSvg from '~/assets/reddit.svg'
 import { defineSite } from './site'
 
-const feedSelector = 'main'
+const feedSelector = 'main:has(shreddit-feed)'
 
 const feedCss = `
   ${feedSelector} > :not([data-sanersocialmedia-widget]) {
@@ -22,7 +22,7 @@ export default defineSite({
   id: 'reddit',
   logoSvg,
   name: 'Reddit',
-  matches: url => url.host.replace('www.', '') === 'reddit.com',
+  matches: url => ['reddit.com', 'www.reddit.com'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',
@@ -34,7 +34,7 @@ export default defineSite({
     {
       id: 'subreddit-feed',
       name: 'Hide /r/* feeds',
-      matches: url => url.pathname.includes('/r/') && !url.pathname.includes('/comments/'),
+      matches: url => url.pathname.startsWith('/r/') && !url.pathname.includes('/comments/'),
       css: feedCss,
       updateDom: updateFeed,
     },

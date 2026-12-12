@@ -19,7 +19,7 @@ export default defineSite({
   id: 'tiktok',
   logoSvg,
   name: 'TikTok',
-  matches: url => url.host.replace('www.', '') === 'tiktok.com',
+  matches: url => ['tiktok.com', 'www.tiktok.com'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',

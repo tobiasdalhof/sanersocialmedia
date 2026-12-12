@@ -37,7 +37,7 @@ export default defineSite({
   id: 'instagram',
   logoSvg,
   name: 'Instagram',
-  matches: url => url.host.replace('www.', '') === 'instagram.com',
+  matches: url => ['instagram.com', 'www.instagram.com'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',
@@ -80,7 +80,7 @@ export default defineSite({
       group: 'Sidebar',
       matches: () => true,
       css: `
-        [data-visualcompletion="ignore-dynamic"]:has(a[href="/direct/inbox/"]) a[href="/reels/"]:not(main *) {
+        a[href="/reels/"]:not(main *) {
           display: none!important;
         }
       `,

@@ -7,7 +7,7 @@ export default defineSite({
   id: 'github',
   logoSvg,
   name: 'GitHub',
-  matches: url => url.host.replace('www.', '') === 'github.com',
+  matches: url => ['github.com', 'www.github.com'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',

@@ -7,7 +7,7 @@ export default defineSite({
   id: 'pinterest',
   logoSvg,
   name: 'Pinterest',
-  matches: url => url.host.replace('www.', '').includes('pinterest.'),
+  matches: url => url.hostname.split('.').includes('pinterest'),
   rules: [
     {
       id: 'home-feed',

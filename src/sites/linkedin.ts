@@ -2,19 +2,18 @@ import logoSvg from '~/assets/linkedin.svg'
 import { defineSite } from './site'
 
 const feedSelector = '[data-testid="mainFeed"]'
-const sidebarPeopleSelector =
-  'aside [componentkey]:has(> div > a[href$="/mynetwork/discover-hub/"])'
+const sidebarPeopleSelector = 'aside [componentkey]:has(> * > a[href$="/mynetwork/discover-hub/"])'
 const sidebarGamesSelector = 'aside #feedRightNavGamesComponentRef'
 // Ad dialogs have their own footers. Keep the one with LinkedIn's links and copyright.
-const sidebarFooterSelector = 'footer a[href^="https://about.linkedin.com/"]'
-const feedSidebarSelector = `main:has(${feedSelector}) aside:has(${sidebarFooterSelector})`
-const feedSidebarCardsSelector = `${feedSidebarSelector} :not(:has(${sidebarFooterSelector}), :has(> ${sidebarFooterSelector}) *)`
+const aboutLink = 'a[href^="https://about.linkedin.com/"]'
+const feedSidebarSelector = `main:has(${feedSelector}) aside:has(footer ${aboutLink})`
+const feedSidebarCardsSelector = `${feedSidebarSelector} :not(:has(${aboutLink}), footer:has(${aboutLink}) *)`
 
 export default defineSite({
   id: 'linkedin',
   logoSvg,
   name: 'LinkedIn',
-  matches: url => url.host.replace('www.', '') === 'linkedin.com',
+  matches: url => ['linkedin.com', 'www.linkedin.com'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',

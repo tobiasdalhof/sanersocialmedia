@@ -4,7 +4,7 @@ import { defineSite } from './site'
 
 const homeHeaderSelector = 'main header:has([data-pinned-timeline])'
 const homeComposerSelector = `${homeHeaderSelector} ~ [data-media-upload-dropzone]`
-const homeFeedSelector = `${homeHeaderSelector} ~ div > section[aria-labelledby]`
+const homeFeedSelector = `${homeHeaderSelector} ~ * > section[aria-labelledby]`
 const exploreSearchSelector = 'main [data-top-chrome]:has([data-testid="SearchBox_Search_Input"])'
 const exploreTabsSelector = 'main [data-top-chrome]:has(a[href^="/explore/tabs/"])'
 const exploreFeedSelector = `${exploreTabsSelector} ~ section[aria-labelledby]`
@@ -29,7 +29,7 @@ export default defineSite({
   id: 'x',
   logoSvg,
   name: 'X',
-  matches: url => url.host.replace('www.', '') === 'x.com',
+  matches: url => ['x.com', 'www.x.com'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',

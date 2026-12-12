@@ -1,13 +1,10 @@
 import logoSvg from '~/assets/youtube.svg'
 import { defineSite } from './site'
+import { isVideoPage } from './youtube'
 
 const feedSelector = '.page-container'
 const videoRecommendationsSelector =
   '.related-items-container, ytm-item-section-renderer[section-identifier="related-items"]'
-
-function isVideoPage(url: URL) {
-  return url.pathname === '/watch' && url.searchParams.has('v')
-}
 
 function hideNavLinkCss(tab: string) {
   return `

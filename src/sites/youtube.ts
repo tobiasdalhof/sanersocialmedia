@@ -11,6 +11,10 @@ const hideShortsShelfCss = `
   }
 `
 
+export function isVideoPage(url: URL) {
+  return url.pathname === '/watch' && url.searchParams.has('v')
+}
+
 function sidebarLinkSelector(link: string) {
   return `:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(> ${link})`
 }
@@ -35,7 +39,7 @@ export default defineSite({
   id: 'youtube',
   logoSvg,
   name: 'YouTube',
-  matches: url => url.host.replace('www.', '') === 'youtube.com',
+  matches: url => ['youtube.com', 'www.youtube.com'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',
@@ -79,7 +83,7 @@ export default defineSite({
       id: 'video-end-screen-recommendations',
       name: 'Hide end-screen recommendations',
       group: 'Video pages',
-      matches: url => url.href.includes('/watch?v='),
+      matches: isVideoPage,
       css: `
         .ytp-fullscreen-grid-main-content {
           display: none!important;
@@ -90,7 +94,7 @@ export default defineSite({
       id: 'shorts-feed',
       name: 'Hide /shorts feed',
       group: 'Shorts',
-      matches: url => url.pathname.includes('/shorts/'),
+      matches: url => url.pathname === '/shorts' || url.pathname.startsWith('/shorts/'),
       css: `
         ${shortsSelector} {
           opacity: 0!important;
