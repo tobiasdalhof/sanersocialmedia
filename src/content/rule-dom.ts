@@ -5,6 +5,9 @@ import { getRandomQuote } from './quotes'
 
 const ruleIdAttribute = 'data-site-rule-id'
 
+// Each rule activation has its own signal, even across repeated page syncs.
+const quoteWidgets = new WeakMap<AbortSignal, HTMLElement>()
+
 export function ensureRuleCss(id: RuleKey, css: string) {
   if (document.querySelector(`style[${ruleIdAttribute}="${id}"]`)) {
     return
@@ -81,31 +84,69 @@ function muteAndPauseMedia(target: HTMLElement) {
   })
 }
 
-export async function insertQuoteWidget(
-  id: RuleKey,
-  signal: AbortSignal,
-  selector: string,
-  { placement, muteMedia, style }: QuoteWidgetOptions,
+function mountQuoteWidget(
+  widget: HTMLElement,
+  target: HTMLElement,
+  { placement, muteMedia }: QuoteWidgetOptions,
 ) {
-  const target = await waitForElement(selector)
-  if (!target || signal.aborted) {
-    return
-  }
-
   if (muteMedia) {
     muteAndPauseMedia(target)
   }
 
-  const existingWidget = target.parentElement?.querySelector<HTMLElement>(
-    `[${ruleIdAttribute}="${id}"][data-sanersocialmedia-widget]`,
-  )
-  const widget = existingWidget ?? createQuoteWidget(id)
   const darkBackground = hasDarkBackground(target)
   widget.toggleAttribute('data-is-dark', darkBackground)
   widget.toggleAttribute('data-is-light', !darkBackground)
 
-  if (!existingWidget) {
-    Object.assign(widget.style, style)
+  const inPlace =
+    (placement === 'append' && widget.parentElement === target) ||
+    (placement === 'before' && target.previousElementSibling === widget) ||
+    (placement === 'after' && target.nextElementSibling === widget)
+
+  if (!inPlace) {
     target[placement](widget)
   }
+}
+
+function watchQuoteWidget(
+  widget: HTMLElement,
+  signal: AbortSignal,
+  selector: string,
+  options: QuoteWidgetOptions,
+) {
+  const observer = new MutationObserver(() => {
+    if (widget.isConnected) {
+      return
+    }
+
+    // Release the old feed even if its replacement hasn't appeared yet.
+    widget.remove()
+    const target = document.querySelector<HTMLElement>(selector)
+    if (target) {
+      mountQuoteWidget(widget, target, options)
+    }
+  })
+  observer.observe(document, { childList: true, subtree: true })
+  signal.addEventListener('abort', () => observer.disconnect(), { once: true })
+}
+
+export async function insertQuoteWidget(
+  id: RuleKey,
+  signal: AbortSignal,
+  selector: string,
+  options: QuoteWidgetOptions,
+) {
+  const target = await waitForElement(selector)
+  if (!target?.isConnected || signal.aborted) {
+    return
+  }
+
+  let widget = quoteWidgets.get(signal)
+  if (!widget) {
+    widget = createQuoteWidget(id)
+    Object.assign(widget.style, options.style)
+    quoteWidgets.set(signal, widget)
+    watchQuoteWidget(widget, signal, selector, options)
+  }
+
+  mountQuoteWidget(widget, target, options)
 }
