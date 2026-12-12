@@ -69,12 +69,6 @@ After a rebuild, reload the browser extension and refresh any open tabs where yo
 - `pnpm check` runs linting, formatting checks, and TypeScript type checks.
 - `pnpm zip` builds and packages the browser extension as `extension.zip`. Requires `7z`.
 
-## Acknowledgements
-
-[@jordwest](https://github.com/jordwest)'s [News Feed Eradicator](https://github.com/jordwest/news-feed-eradicator) inspired Saner Social Media. I built it to support more sites.
-
-Quotes come from [dwyl/quotes](https://github.com/dwyl/quotes/blob/main/quotes.json).
-
 ## License
 
 [MIT](LICENSE)
