@@ -1,14 +1,19 @@
 import logoSvg from '~/assets/linkedin.svg'
 import { defineSite } from './site'
 
-const feedSelector = 'div[data-testid="mainFeed"]'
-const sidebarFeedSelector = '.scaffold-layout__aside .feed-follows-module'
+const feedSelector = '[data-testid="mainFeed"]'
+const sidebarPeopleSelector = 'aside [componentkey]:has(> * > a[href$="/mynetwork/discover-hub/"])'
+const sidebarGamesSelector = 'aside #feedRightNavGamesComponentRef'
+// Ad dialogs have their own footers. Keep the one with LinkedIn's links and copyright.
+const aboutLink = 'a[href^="https://about.linkedin.com/"]'
+const feedSidebarSelector = `main:has(${feedSelector}) aside:has(footer ${aboutLink})`
+const feedSidebarCardsSelector = `${feedSidebarSelector} :not(:has(${aboutLink}), footer:has(${aboutLink}) *)`
 
 export default defineSite({
   id: 'linkedin',
   logoSvg,
   name: 'LinkedIn',
-  matches: url => url.host.replace('www.', '') === 'linkedin.com',
+  matches: url => ['linkedin.com', 'www.linkedin.com'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',
@@ -21,25 +26,22 @@ export default defineSite({
       `,
       updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(feedSelector, {
-          placement: 'before',
+          placement: 'after',
           muteMedia: true,
-          style: { paddingTop: '10px' },
         }),
     },
     {
-      id: 'sidebar-follow-suggestions',
-      name: 'Hide sidebar follow suggestions',
+      id: 'sidebar-recommendations',
+      name: 'Hide sidebar recommendations',
       matches: () => true,
       css: `
-        ${sidebarFeedSelector} {
+        .scaffold-layout__aside .feed-follows-module,
+        ${sidebarPeopleSelector},
+        ${sidebarGamesSelector},
+        ${feedSidebarCardsSelector} {
           display: none!important;
         }
       `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(sidebarFeedSelector, {
-          placement: 'after',
-          style: { padding: '20px' },
-        }),
     },
   ],
 })

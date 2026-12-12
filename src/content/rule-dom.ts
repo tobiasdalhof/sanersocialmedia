@@ -5,6 +5,9 @@ import { getRandomQuote } from './quotes'
 
 const ruleIdAttribute = 'data-site-rule-id'
 
+// Each rule activation has its own signal, even across repeated page syncs.
+const quoteWidgets = new WeakMap<AbortSignal, HTMLElement>()
+
 export function ensureRuleCss(id: RuleKey, css: string) {
   if (document.querySelector(`style[${ruleIdAttribute}="${id}"]`)) {
     return
@@ -21,38 +24,19 @@ export function removeRuleElements(id: RuleKey) {
   elements.forEach(element => element.remove())
 }
 
-function createQuoteWidget(id: RuleKey, target: HTMLElement): HTMLElement | undefined {
-  const foundWidget = target.parentElement?.querySelector(
-    `[${ruleIdAttribute}="${id}"][data-sanersocialmedia-widget]`,
-  )
-  if (foundWidget) {
-    return undefined
-  }
-
-  const randomQuote = getRandomQuote()
-  const widget = document.createElement('div')
+function createQuoteWidget(id: RuleKey): HTMLElement {
+  const { text, author } = getRandomQuote()
+  const widget = document.createElement('figure')
   widget.setAttribute(ruleIdAttribute, id)
   widget.setAttribute('data-sanersocialmedia-widget', '')
-  if (hasDarkBackground(target)) {
-    widget.setAttribute('data-is-dark', '')
-  } else {
-    widget.setAttribute('data-is-light', '')
-  }
 
-  const quote = document.createElement('div')
-  quote.setAttribute('data-quote', '')
+  const quote = document.createElement('blockquote')
+  quote.textContent = text
 
-  const quoteText = document.createElement('div')
-  quoteText.setAttribute('data-quote-text', '')
-  quoteText.textContent = randomQuote.text
+  const caption = document.createElement('figcaption')
+  caption.textContent = author
 
-  const quoteAuthor = document.createElement('div')
-  quoteAuthor.setAttribute('data-quote-author', '')
-  quoteAuthor.textContent = `— ${randomQuote.author}`
-
-  quote.appendChild(quoteText)
-  quote.appendChild(quoteAuthor)
-  widget.appendChild(quote)
+  widget.append(quote, caption)
 
   return widget
 }
@@ -93,26 +77,67 @@ function muteAndPauseMedia(target: HTMLElement) {
   })
 }
 
-export async function insertQuoteWidget(
-  id: RuleKey,
-  signal: AbortSignal,
-  selector: string,
-  { placement, muteMedia, style }: QuoteWidgetOptions,
+function mountQuoteWidget(
+  widget: HTMLElement,
+  target: HTMLElement,
+  { placement, muteMedia }: QuoteWidgetOptions,
 ) {
-  const target = await waitForElement(selector)
-  if (!target || signal.aborted) {
-    return
-  }
-
   if (muteMedia) {
     muteAndPauseMedia(target)
   }
 
-  const widget = createQuoteWidget(id, target)
-  if (!widget) {
+  const darkBackground = hasDarkBackground(target)
+  widget.toggleAttribute('data-is-dark', darkBackground)
+
+  const inPlace =
+    (placement === 'append' && widget.parentElement === target) ||
+    (placement === 'before' && target.previousElementSibling === widget) ||
+    (placement === 'after' && target.nextElementSibling === widget)
+
+  if (!inPlace) {
+    target[placement](widget)
+  }
+}
+
+function watchQuoteWidget(
+  widget: HTMLElement,
+  signal: AbortSignal,
+  selector: string,
+  options: QuoteWidgetOptions,
+) {
+  const observer = new MutationObserver(() => {
+    if (widget.isConnected) {
+      return
+    }
+
+    // Release the old feed even if its replacement hasn't appeared yet.
+    widget.remove()
+    const target = document.querySelector<HTMLElement>(selector)
+    if (target) {
+      mountQuoteWidget(widget, target, options)
+    }
+  })
+  observer.observe(document, { childList: true, subtree: true })
+  signal.addEventListener('abort', () => observer.disconnect(), { once: true })
+}
+
+export async function insertQuoteWidget(
+  id: RuleKey,
+  signal: AbortSignal,
+  selector: string,
+  options: QuoteWidgetOptions,
+) {
+  const target = await waitForElement(selector)
+  if (!target?.isConnected || signal.aborted) {
     return
   }
 
-  Object.assign(widget.style, style)
-  target[placement](widget)
+  let widget = quoteWidgets.get(signal)
+  if (!widget) {
+    widget = createQuoteWidget(id)
+    quoteWidgets.set(signal, widget)
+    watchQuoteWidget(widget, signal, selector, options)
+  }
+
+  mountQuoteWidget(widget, target, options)
 }

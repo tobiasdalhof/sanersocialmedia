@@ -13,7 +13,8 @@ export function defineSite<const T extends Site>(site: T): T {
 export interface SiteRule {
   id: string
   name: string
-  group?: string
+  /** Group all rules on a site or none. Keep one or two rules flat. */
+  group?: 'Feeds' | 'Video pages' | 'Shorts' | 'Navigation' | 'Sidebar'
   matches: (url: URL) => boolean
   /** Installed while the rule is active, before updateDom runs. */
   css?: string
@@ -24,7 +25,6 @@ export interface QuoteWidgetOptions {
   placement: 'before' | 'after' | 'append'
   /** Mutes and pauses media within the target while the rule is active. */
   muteMedia?: boolean
-  style?: Partial<CSSStyleDeclaration>
 }
 
 export interface RuleContext {

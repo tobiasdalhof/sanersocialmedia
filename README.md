@@ -16,7 +16,7 @@ Tired of social media draining your time and energy? Saner Social Media helps yo
 | :-- | :-- |
 | **YouTube** | Home feed, `/feed/subscriptions` feed, sidebar recommendations, comments, end-screen recommendations, `/shorts` feed, Shorts in home feed, Shorts in `/feed/subscriptions`, Shorts in `/results` |
 | **X** | Home feed, sidebar trends, sidebar follow suggestions |
-| **Instagram** | Home feed, `/explore` feed, `/reels` feed |
+| **Instagram** | Home feed, Reels sidebar link |
 | **TikTok** | Home feed, comments |
 | **Facebook** | Home feed |
 | **LinkedIn** | Home feed, sidebar follow suggestions |

@@ -1,22 +1,17 @@
-import type { RuleContext } from './site'
 import logoSvg from '~/assets/youtube.svg'
 import { defineSite } from './site'
+import { isVideoPage } from './youtube'
 
 const feedSelector = '.page-container'
-const videoSuggestionsSelector = '.related-items-container'
-const shortsSelector = 'shorts-video'
-const feedCss = `
-  ${feedSelector} {
-    display: none!important;
-  }
-`
+const videoRecommendationsSelector =
+  '.related-items-container, ytm-item-section-renderer[section-identifier="related-items"]'
 
-function updateFeed({ insertQuoteWidget }: RuleContext) {
-  return insertQuoteWidget(feedSelector, {
-    placement: 'after',
-    muteMedia: true,
-    style: { padding: '20px' },
-  })
+function hideNavLinkCss(tab: string) {
+  return `
+    ytm-pivot-bar-item-renderer:has(> [role="tab"]:is(.pivot-${tab}, .${tab})) {
+      display: none!important;
+    }
+  `
 }
 
 export default defineSite({
@@ -28,47 +23,59 @@ export default defineSite({
     {
       id: 'home-feed',
       name: 'Hide home feed',
+      group: 'Feeds',
       matches: url => url.pathname === '/',
-      css: feedCss,
-      updateDom: updateFeed,
-    },
-    {
-      id: 'subscriptions-feed',
-      name: 'Hide /feed/subscriptions feed',
-      matches: url => url.pathname === '/feed/subscriptions',
-      css: feedCss,
-      updateDom: updateFeed,
-    },
-    {
-      id: 'video-below-player-recommendations',
-      name: 'Hide recommendations below video',
-      matches: url => url.href.includes('/watch?v='),
       css: `
-        ${videoSuggestionsSelector} {
+        ${feedSelector} {
           display: none!important;
         }
       `,
       updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(videoSuggestionsSelector, {
-          placement: 'after',
-          style: { padding: '20px' },
-        }),
-    },
-    {
-      id: 'shorts-feed',
-      name: 'Hide /shorts feed',
-      matches: url => url.pathname.includes('/shorts/'),
-      css: `
-        ${shortsSelector} {
-          display: none!important;
-        }
-      `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(shortsSelector, {
+        insertQuoteWidget(feedSelector, {
           placement: 'after',
           muteMedia: true,
-          style: { padding: '80px 20px' },
         }),
+    },
+    {
+      id: 'video-recommendations',
+      name: 'Hide recommendations below the video',
+      group: 'Video pages',
+      matches: isVideoPage,
+      css: `
+        ${videoRecommendationsSelector} {
+          display: none!important;
+        }
+      `,
+    },
+    {
+      id: 'video-comments',
+      name: 'Hide comments',
+      group: 'Video pages',
+      matches: isVideoPage,
+      css: `
+        yt-video-metadata-carousel-view-model:has(
+          yt-comment-teaser-carousel-item-view-model,
+          yt-comment-input-box-carousel-item-view-model,
+          yt-comments-entry-point-message-view-model
+        ),
+        ytm-comments-entry-point-header-renderer {
+          display: none!important;
+        }
+      `,
+    },
+    {
+      id: 'shorts-link',
+      name: 'Hide Shorts link',
+      group: 'Navigation',
+      matches: () => true,
+      css: hideNavLinkCss('shorts'),
+    },
+    {
+      id: 'subscriptions-link',
+      name: 'Hide Subscriptions link',
+      group: 'Navigation',
+      matches: () => true,
+      css: hideNavLinkCss('subs'),
     },
   ],
 })

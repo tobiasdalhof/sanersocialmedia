@@ -1,13 +1,13 @@
 import logoSvg from '~/assets/twitch.svg'
 import { defineSite } from './site'
 
-const feedSelector = '.root-scrollable'
+const feedSelector = '[data-a-target="root-scroller"]'
 
 export default defineSite({
   id: 'twitch',
   logoSvg,
   name: 'Twitch',
-  matches: url => url.host.replace('www.', '') === 'twitch.tv',
+  matches: url => ['twitch.tv', 'www.twitch.tv'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',
@@ -22,7 +22,6 @@ export default defineSite({
         insertQuoteWidget(feedSelector, {
           placement: 'before',
           muteMedia: true,
-          style: { padding: '30px' },
         }),
     },
   ],

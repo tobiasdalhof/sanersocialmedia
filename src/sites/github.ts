@@ -1,20 +1,20 @@
 import logoSvg from '~/assets/github.svg'
 import { defineSite } from './site'
 
-const feedSelector = '#dashboard'
+const feedSelector = 'main :is(#dashboard, #feed)'
 
 export default defineSite({
   id: 'github',
   logoSvg,
   name: 'GitHub',
-  matches: url => url.host.replace('www.', '') === 'github.com',
+  matches: url => ['github.com', 'www.github.com'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',
       name: 'Hide home feed',
-      matches: url => url.pathname === '/',
+      matches: url => ['/', '/dashboard', '/feed'].includes(url.pathname),
       css: `
-        ${feedSelector}, [aria-label="Explore"] {
+        ${feedSelector}, aside[aria-label="Explore"] {
           display: none!important;
         }
       `,

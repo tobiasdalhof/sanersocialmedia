@@ -4,14 +4,20 @@ import { defineSite } from './site'
 
 const homeFeedSelector = 'ytd-browse[page-subtype="home"] #primary'
 const subscriptionsFeedSelector = 'ytd-browse[page-subtype="subscriptions"] #primary'
-const sidebarSuggestionsSelector = '#secondary #related'
-const commentsSelector = '#comments #contents'
 const shortsSelector = 'ytd-shorts'
 const hideShortsShelfCss = `
   ytd-rich-shelf-renderer[is-shorts] {
     display: none!important;
   }
 `
+
+export function isVideoPage(url: URL) {
+  return url.pathname === '/watch' && url.searchParams.has('v')
+}
+
+function sidebarLinkSelector(link: string) {
+  return `:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(> ${link})`
+}
 
 function hideFeedCss(selector: string) {
   return `
@@ -25,7 +31,6 @@ function updateFeed(selector: string, { insertQuoteWidget }: RuleContext) {
   return insertQuoteWidget(selector, {
     placement: 'after',
     muteMedia: true,
-    style: { padding: '40px' },
   })
 }
 
@@ -33,7 +38,7 @@ export default defineSite({
   id: 'youtube',
   logoSvg,
   name: 'YouTube',
-  matches: url => url.host.replace('www.', '') === 'youtube.com',
+  matches: url => ['youtube.com', 'www.youtube.com'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',
@@ -45,7 +50,7 @@ export default defineSite({
     },
     {
       id: 'subscriptions-feed',
-      name: 'Hide /feed/subscriptions feed',
+      name: 'Hide Subscriptions feed',
       group: 'Feeds',
       matches: url => url.pathname === '/feed/subscriptions',
       css: hideFeedCss(subscriptionsFeedSelector),
@@ -57,15 +62,10 @@ export default defineSite({
       group: 'Video pages',
       matches: () => true,
       css: `
-        ${sidebarSuggestionsSelector} {
+        #secondary #related {
           display: none!important;
         }
       `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(sidebarSuggestionsSelector, {
-          placement: 'after',
-          style: { paddingBottom: '40px' },
-        }),
     },
     {
       id: 'video-comments',
@@ -73,23 +73,16 @@ export default defineSite({
       group: 'Video pages',
       matches: () => true,
       css: `
-        ${commentsSelector} {
-          opacity: 0!important;
-          height: 0px!important;
-          overflow: hidden!important;
+        ytd-comments#comments {
+          display: none!important;
         }
       `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(commentsSelector, {
-          placement: 'after',
-          style: { paddingBottom: '40px' },
-        }),
     },
     {
       id: 'video-end-screen-recommendations',
       name: 'Hide end-screen recommendations',
       group: 'Video pages',
-      matches: url => url.href.includes('/watch?v='),
+      matches: isVideoPage,
       css: `
         .ytp-fullscreen-grid-main-content {
           display: none!important;
@@ -98,9 +91,9 @@ export default defineSite({
     },
     {
       id: 'shorts-feed',
-      name: 'Hide /shorts feed',
+      name: 'Hide Shorts feed',
       group: 'Shorts',
-      matches: url => url.pathname.includes('/shorts/'),
+      matches: url => url.pathname === '/shorts' || url.pathname.startsWith('/shorts/'),
       css: `
         ${shortsSelector} {
           opacity: 0!important;
@@ -108,34 +101,75 @@ export default defineSite({
           overflow: hidden!important;
         }
       `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(shortsSelector, {
-          placement: 'after',
-          muteMedia: true,
-          style: { padding: '40px', width: '100%' },
-        }),
+      updateDom: context => updateFeed(shortsSelector, context),
     },
     {
-      id: 'home-shorts',
+      id: 'home-feed-shorts',
       name: 'Hide Shorts in home feed',
       group: 'Shorts',
       matches: url => url.pathname === '/',
       css: hideShortsShelfCss,
     },
     {
-      id: 'subscriptions-shorts',
-      name: 'Hide Shorts in /feed/subscriptions',
+      id: 'subscriptions-feed-shorts',
+      name: 'Hide Shorts in Subscriptions feed',
       group: 'Shorts',
       matches: url => url.pathname === '/feed/subscriptions',
       css: hideShortsShelfCss,
     },
     {
       id: 'search-results-shorts',
-      name: 'Hide Shorts in /results',
+      name: 'Hide Shorts in search results',
       group: 'Shorts',
       matches: url => url.pathname === '/results',
       css: `
         grid-shelf-view-model {
+          display: none!important;
+        }
+      `,
+    },
+    {
+      id: 'shorts-link',
+      name: 'Hide Shorts link',
+      group: 'Navigation',
+      matches: () => true,
+      // The expanded guide can use a service endpoint without an href for Shorts.
+      css: `
+        ${sidebarLinkSelector('a:is([href="/shorts"], [href^="/shorts/"])')},
+        ytd-guide-section-renderer > #items:has(> ytd-guide-entry-renderer > a[href="/"])
+          > ytd-guide-entry-renderer:has(> a#endpoint[role="link"]:not([href])) {
+          display: none!important;
+        }
+      `,
+    },
+    {
+      id: 'subscriptions-section',
+      name: 'Hide Subscriptions section',
+      group: 'Navigation',
+      matches: () => true,
+      css: `
+        ytd-guide-section-renderer:has(ytd-guide-entry-renderer[is-header] > a[href="/feed/subscriptions"]),
+        ${sidebarLinkSelector('a[href="/feed/subscriptions"]')} {
+          display: none!important;
+        }
+      `,
+    },
+    {
+      id: 'explore-section',
+      name: 'Hide Explore section',
+      group: 'Navigation',
+      matches: () => true,
+      // Explore has a visible heading and a Show more group or category links.
+      css: `
+        ytd-guide-section-renderer:has(> h3:not([hidden]) > #guide-section-title):has(
+          > #items > ytd-guide-collapsible-entry-renderer,
+          ytd-guide-entry-renderer > a:is(
+            [href^="/feed/storefront"],
+            [href="/gaming"],
+            [href="/podcasts"],
+            [href="/playables"]
+          )
+        ) {
           display: none!important;
         }
       `,

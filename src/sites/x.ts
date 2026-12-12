@@ -1,63 +1,77 @@
+import type { RuleContext } from './site'
 import logoSvg from '~/assets/x.svg'
 import { defineSite } from './site'
 
-const feedSelector = '[data-testid="primaryColumn"] > div:last-child > div:nth-child(5)'
-const trendsSelector = '[data-testid="sidebarColumn"] section'
-const followSuggestionsSelector = '[data-testid="sidebarColumn"] aside'
+const homeHeaderSelector = 'main header:has([data-pinned-timeline])'
+const homeComposerSelector = `${homeHeaderSelector} ~ [data-media-upload-dropzone]`
+const homeFeedSelector = `${homeHeaderSelector} ~ * > section[aria-labelledby]`
+const exploreSearchSelector = 'main [data-top-chrome]:has([data-testid="SearchBox_Search_Input"])'
+const exploreTabsSelector = 'main [data-top-chrome]:has(a[href^="/explore/tabs/"])'
+const exploreFeedSelector = `${exploreTabsSelector} ~ section[aria-labelledby]`
+
+function hideFeed(feedSelector: string, ...headerSelectors: string[]) {
+  return {
+    css: `
+      ${[feedSelector, ...headerSelectors].join(', ')} {
+        display: none!important;
+      }
+    `,
+    updateDom: ({ insertQuoteWidget }: RuleContext) =>
+      insertQuoteWidget(feedSelector, {
+        placement: 'after',
+        muteMedia: true,
+      }),
+  }
+}
 
 export default defineSite({
   id: 'x',
   logoSvg,
   name: 'X',
-  matches: url => url.host.replace('www.', '') === 'x.com',
+  matches: url => ['x.com', 'www.x.com'].includes(url.hostname),
   rules: [
     {
       id: 'home-feed',
       name: 'Hide home feed',
-      matches: () => true,
-      css: `
-        ${feedSelector} {
-          width: 0px!important;
-          height: 0px!important;
-          overflow: hidden!important;
-        }
-      `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(feedSelector, {
-          placement: 'after',
-          muteMedia: true,
-          style: { padding: '40px' },
-        }),
+      group: 'Feeds',
+      matches: url => url.pathname === '/home' || url.pathname === '/home/',
+      ...hideFeed(homeFeedSelector, homeHeaderSelector, homeComposerSelector),
     },
     {
-      id: 'sidebar-trends',
-      name: 'Hide sidebar trends',
+      id: 'explore-feed',
+      name: 'Hide Explore feed',
+      group: 'Feeds',
+      matches: url => url.pathname === '/explore' || url.pathname.startsWith('/explore/'),
+      ...hideFeed(exploreFeedSelector, exploreSearchSelector, exploreTabsSelector),
+    },
+    {
+      id: 'explore-link',
+      name: 'Hide Explore link',
+      group: 'Navigation',
       matches: () => true,
       css: `
-        ${trendsSelector} {
+        nav:has(a[href="/home"]) a[href="/explore"] {
           display: none!important;
         }
       `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(trendsSelector, {
-          placement: 'after',
-          style: { padding: '20px' },
-        }),
     },
     {
-      id: 'sidebar-follow-suggestions',
-      name: 'Hide sidebar follow suggestions',
+      id: 'sidebar-recommendations',
+      name: 'Hide sidebar recommendations',
+      group: 'Sidebar',
       matches: () => true,
       css: `
-        ${followSuggestionsSelector} {
+        /* Match the loading news card in the footer's card stack before its links render. */
+        aside section:has(~ nav):has(> div > h2 + div):not(:has(a)),
+        aside section:has(
+          a[href="/i/premium_sign_up"],
+          a[href^="/i/trending/"],
+          > a[href="/explore"],
+          > [data-who-to-follow]
+        ) {
           display: none!important;
         }
       `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(followSuggestionsSelector, {
-          placement: 'after',
-          style: { padding: '20px' },
-        }),
     },
   ],
 })
