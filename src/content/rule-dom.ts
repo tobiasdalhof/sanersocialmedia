@@ -21,23 +21,11 @@ export function removeRuleElements(id: RuleKey) {
   elements.forEach(element => element.remove())
 }
 
-function createQuoteWidget(id: RuleKey, target: HTMLElement): HTMLElement | undefined {
-  const foundWidget = target.parentElement?.querySelector(
-    `[${ruleIdAttribute}="${id}"][data-sanersocialmedia-widget]`,
-  )
-  if (foundWidget) {
-    return undefined
-  }
-
+function createQuoteWidget(id: RuleKey): HTMLElement {
   const randomQuote = getRandomQuote()
   const widget = document.createElement('div')
   widget.setAttribute(ruleIdAttribute, id)
   widget.setAttribute('data-sanersocialmedia-widget', '')
-  if (hasDarkBackground(target)) {
-    widget.setAttribute('data-is-dark', '')
-  } else {
-    widget.setAttribute('data-is-light', '')
-  }
 
   const quote = document.createElement('div')
   quote.setAttribute('data-quote', '')
@@ -108,11 +96,16 @@ export async function insertQuoteWidget(
     muteAndPauseMedia(target)
   }
 
-  const widget = createQuoteWidget(id, target)
-  if (!widget) {
-    return
-  }
+  const existingWidget = target.parentElement?.querySelector<HTMLElement>(
+    `[${ruleIdAttribute}="${id}"][data-sanersocialmedia-widget]`,
+  )
+  const widget = existingWidget ?? createQuoteWidget(id)
+  const darkBackground = hasDarkBackground(target)
+  widget.toggleAttribute('data-is-dark', darkBackground)
+  widget.toggleAttribute('data-is-light', !darkBackground)
 
-  Object.assign(widget.style, style)
-  target[placement](widget)
+  if (!existingWidget) {
+    Object.assign(widget.style, style)
+    target[placement](widget)
+  }
 }
