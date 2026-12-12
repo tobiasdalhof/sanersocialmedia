@@ -4,14 +4,16 @@ import { defineSite } from './site'
 
 const homeFeedSelector = 'ytd-browse[page-subtype="home"] #primary'
 const subscriptionsFeedSelector = 'ytd-browse[page-subtype="subscriptions"] #primary'
-const sidebarSuggestionsSelector = '#secondary #related'
-const commentsSelector = '#comments #contents'
 const shortsSelector = 'ytd-shorts'
 const hideShortsShelfCss = `
   ytd-rich-shelf-renderer[is-shorts] {
     display: none!important;
   }
 `
+
+function sidebarLinkSelector(link: string) {
+  return `:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(> ${link})`
+}
 
 function hideFeedCss(selector: string) {
   return `
@@ -57,15 +59,10 @@ export default defineSite({
       group: 'Video pages',
       matches: () => true,
       css: `
-        ${sidebarSuggestionsSelector} {
+        #secondary #related {
           display: none!important;
         }
       `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(sidebarSuggestionsSelector, {
-          placement: 'after',
-          style: { paddingBottom: '40px' },
-        }),
     },
     {
       id: 'video-comments',
@@ -73,17 +70,10 @@ export default defineSite({
       group: 'Video pages',
       matches: () => true,
       css: `
-        ${commentsSelector} {
-          opacity: 0!important;
-          height: 0px!important;
-          overflow: hidden!important;
+        ytd-comments#comments {
+          display: none!important;
         }
       `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(commentsSelector, {
-          placement: 'after',
-          style: { paddingBottom: '40px' },
-        }),
     },
     {
       id: 'video-end-screen-recommendations',
@@ -136,6 +126,52 @@ export default defineSite({
       matches: url => url.pathname === '/results',
       css: `
         grid-shelf-view-model {
+          display: none!important;
+        }
+      `,
+    },
+    {
+      id: 'sidebar-shorts',
+      name: 'Hide Shorts link',
+      group: 'Sidebar',
+      matches: () => true,
+      // The expanded guide can use a service endpoint without an href for Shorts.
+      css: `
+        ${sidebarLinkSelector('a:is([href="/shorts"], [href^="/shorts/"])')},
+        ytd-guide-section-renderer > #items:has(> ytd-guide-entry-renderer > a[href="/"])
+          > ytd-guide-entry-renderer:has(> a#endpoint[role="link"]:not([href])) {
+          display: none!important;
+        }
+      `,
+    },
+    {
+      id: 'sidebar-subscriptions',
+      name: 'Hide Subscriptions section',
+      group: 'Sidebar',
+      matches: () => true,
+      css: `
+        ytd-guide-section-renderer:has(ytd-guide-entry-renderer[is-header] > a[href="/feed/subscriptions"]),
+        ${sidebarLinkSelector('a[href="/feed/subscriptions"]')} {
+          display: none!important;
+        }
+      `,
+    },
+    {
+      id: 'sidebar-explore',
+      name: 'Hide Explore section',
+      group: 'Sidebar',
+      matches: () => true,
+      // Explore has a visible heading and a Show more group or category links.
+      css: `
+        ytd-guide-section-renderer:has(> h3:not([hidden]) > #guide-section-title):has(
+          > #items > ytd-guide-collapsible-entry-renderer,
+          ytd-guide-entry-renderer > a:is(
+            [href^="/feed/storefront"],
+            [href="/gaming"],
+            [href="/podcasts"],
+            [href="/playables"]
+          )
+        ) {
           display: none!important;
         }
       `,
