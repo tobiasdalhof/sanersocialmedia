@@ -12,15 +12,21 @@ export default defineSite({
     {
       id: 'home-feed',
       name: 'Hide home feed',
-      matches: () => true,
+      matches: url => url.pathname === '/',
       css: `
-        ${feedSelector} {
-          display: none!important;
+        /* Preserve the grid dimensions used by Pinterest's infinite scroll. */
+        ${feedSelector},
+        ${feedSelector} * {
+          visibility: hidden!important;
+        }
+
+        html:has(${feedSelector}) {
+          overflow-y: hidden!important;
         }
       `,
       updateDom: ({ insertQuoteWidget }) =>
         insertQuoteWidget(feedSelector, {
-          placement: 'after',
+          placement: 'before',
           muteMedia: true,
           style: { padding: '24px' },
         }),
