@@ -1,22 +1,20 @@
-import type { RuleContext } from './site'
 import logoSvg from '~/assets/youtube.svg'
 import { defineSite } from './site'
 
 const feedSelector = '.page-container'
-const videoSuggestionsSelector = '.related-items-container'
-const shortsSelector = 'shorts-video'
-const feedCss = `
-  ${feedSelector} {
-    display: none!important;
-  }
-`
+const videoRecommendationsSelector =
+  '.related-items-container, ytm-item-section-renderer[section-identifier="related-items"]'
 
-function updateFeed({ insertQuoteWidget }: RuleContext) {
-  return insertQuoteWidget(feedSelector, {
-    placement: 'after',
-    muteMedia: true,
-    style: { padding: '20px' },
-  })
+function isVideoPage(url: URL) {
+  return url.pathname === '/watch' && url.searchParams.has('v')
+}
+
+function hideNavLinkCss(tab: string) {
+  return `
+    ytm-pivot-bar-item-renderer:has(> [role="tab"]:is(.pivot-${tab}, .${tab})) {
+      display: none!important;
+    }
+  `
 }
 
 export default defineSite({
@@ -29,46 +27,54 @@ export default defineSite({
       id: 'home-feed',
       name: 'Hide home feed',
       matches: url => url.pathname === '/',
-      css: feedCss,
-      updateDom: updateFeed,
-    },
-    {
-      id: 'subscriptions-feed',
-      name: 'Hide /feed/subscriptions feed',
-      matches: url => url.pathname === '/feed/subscriptions',
-      css: feedCss,
-      updateDom: updateFeed,
-    },
-    {
-      id: 'video-below-player-recommendations',
-      name: 'Hide recommendations below video',
-      matches: url => url.href.includes('/watch?v='),
       css: `
-        ${videoSuggestionsSelector} {
+        ${feedSelector} {
           display: none!important;
         }
       `,
       updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(videoSuggestionsSelector, {
+        insertQuoteWidget(feedSelector, {
           placement: 'after',
+          muteMedia: true,
           style: { padding: '20px' },
         }),
     },
     {
-      id: 'shorts-feed',
-      name: 'Hide /shorts feed',
-      matches: url => url.pathname.includes('/shorts/'),
+      id: 'video-recommendations',
+      name: 'Hide video recommendations',
+      matches: isVideoPage,
       css: `
-        ${shortsSelector} {
+        ${videoRecommendationsSelector} {
           display: none!important;
         }
       `,
-      updateDom: ({ insertQuoteWidget }) =>
-        insertQuoteWidget(shortsSelector, {
-          placement: 'after',
-          muteMedia: true,
-          style: { padding: '80px 20px' },
-        }),
+    },
+    {
+      id: 'video-comments',
+      name: 'Hide video comments',
+      matches: isVideoPage,
+      css: `
+        yt-video-metadata-carousel-view-model:has(
+          yt-comment-teaser-carousel-item-view-model,
+          yt-comment-input-box-carousel-item-view-model,
+          yt-comments-entry-point-message-view-model
+        ),
+        ytm-comments-entry-point-header-renderer {
+          display: none!important;
+        }
+      `,
+    },
+    {
+      id: 'shorts-feed',
+      name: 'Hide Shorts link',
+      matches: () => true,
+      css: hideNavLinkCss('shorts'),
+    },
+    {
+      id: 'subscriptions-feed',
+      name: 'Hide Subscriptions link',
+      matches: () => true,
+      css: hideNavLinkCss('subs'),
     },
   ],
 })
