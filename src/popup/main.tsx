@@ -86,7 +86,7 @@ function App() {
   return (
     <div class="w-64 p-3 select-none">
       <header class="mb-3 flex items-center justify-between gap-3">
-        <img src={logo} alt="Saner Social Media" class="size-7 rounded-full" />
+        <img src={logo} alt="Saner Social Media" class="size-7 rounded-md" />
         <Button class="h-8" onClick={() => chrome.runtime.openOptionsPage()}>
           <span aria-hidden="true" class="icon-[mdi--cog]" />
           <span>Settings</span>

@@ -1,17 +1,22 @@
 <div align="center">
-  <a href="#saner-social-media"><img src="extension/logo64.png" alt="Saner Social Media" width="64" height="64"></a>
+  <a href="#saner-social-media"><img src=".github/logo.svg" width="112" height="112" alt="Saner Social Media logo"></a>
 
   <h1>Saner Social Media</h1>
 
   <p>A browser extension that hides social media feeds, recommendations, and other distractions.</p>
 
   <p>
-    <a href="https://chromewebstore.google.com/detail/saner-social-media-feed-b/opnoobcmpioggidgaejfkbopdphbfkkk"><img src="https://img.shields.io/chrome-web-store/v/opnoobcmpioggidgaejfkbopdphbfkkk?style=for-the-badge&logo=google-chrome&logoColor=white&label=Chrome" alt="Chrome Web Store version"></a>
-    <a href="#firefox"><img src="https://img.shields.io/badge/Firefox-Available_Soon-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Firefox temporary installation instructions"></a>
+    <a href="https://chromewebstore.google.com/detail/saner-social-media-feed-b/opnoobcmpioggidgaejfkbopdphbfkkk"><img src="https://img.shields.io/chrome-web-store/v/opnoobcmpioggidgaejfkbopdphbfkkk?style=flat-square&logo=googlechrome&logoColor=F9BE42&label=Chrome&labelColor=2E2A28&color=2E2A28" alt="Chrome"></a>
+    &nbsp;
+    <a href="#firefox"><img src="https://img.shields.io/badge/Firefox-Available_Soon-2E2A28?style=flat-square&logo=firefoxbrowser&logoColor=F9BE42&labelColor=2E2A28" alt="Firefox"></a>
   </p>
 
-  <img src=".github/youtube.png" alt="Saner Social Media showing a quote in place of the home feed on YouTube" width="49%">
-  <img src=".github/x.png" alt="Saner Social Media showing a quote in place of the home feed on X" width="49%">
+  <br>
+
+  <p>
+    <a href=".github/youtube.png"><img src=".github/youtube.png" alt="Saner Social Media showing a quote in place of the home feed on YouTube" width="48%"></a>
+    &nbsp;<a href=".github/x.png"><img src=".github/x.png" alt="Saner Social Media showing a quote in place of the home feed on X" width="48%"></a>
+  </p>
 </div>
 
 ## Installation

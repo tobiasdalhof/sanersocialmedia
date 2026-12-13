@@ -210,7 +210,7 @@ function App() {
     <div class="mx-auto max-w-2xl px-4 pt-6 pb-8 max-[360px]:px-2 sm:px-6 sm:pt-8">
       <header class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div class="flex items-center gap-3">
-          <img src={logo} alt="" class="size-7 shrink-0 rounded-full" />
+          <img src={logo} alt="" class="size-7 shrink-0 rounded-md" />
           <h1 class="font-semibold">Saner Social Media</h1>
         </div>
         <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
