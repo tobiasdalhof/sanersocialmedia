@@ -1981,30 +1981,6 @@ const quotes: Quote[] = [
     text: 'A man of ability and the desire to accomplish something can do anything.',
   },
   {
-    author: 'Donald Trump',
-    text: 'Everything in life is luck.',
-  },
-  {
-    author: 'Donald Trump',
-    text: 'Money was never a big motivation for me, except as a way to keep score. The real excitement is playing the game.',
-  },
-  {
-    author: 'Donald Trump',
-    text: 'As long as your going to be thinking anyway, think big.',
-  },
-  {
-    author: 'Donald Trump',
-    text: 'You have to think anyway, so why not think big?',
-  },
-  {
-    author: 'Donald Trump',
-    text: 'What separates the winners from the losers is how a person reacts to each new twist of fate.',
-  },
-  {
-    author: 'Donald Trump',
-    text: 'Sometimes by losing a battle you find a new way to win the war.',
-  },
-  {
     author: 'Doris Day',
     text: 'Gratitude is riches. Complaint is poverty.',
   },
