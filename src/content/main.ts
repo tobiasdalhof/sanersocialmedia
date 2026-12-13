@@ -15,36 +15,55 @@ function onUrlChange(handler: () => void) {
   }
 
   window.addEventListener('popstate', checkUrlChanged)
-  window.setInterval(checkUrlChanged, 100)
+  globalThis.setInterval(checkUrlChanged, 100)
 }
 
-let isSyncing = false
+function loadSettings() {
+  return getSettings('sites', 'pauseUntilMs')
+}
+
+let cachedSettings: ReturnType<typeof loadSettings> | undefined
+
 async function syncCurrentPage() {
-  if (isSyncing) {
+  const url = new URL(window.location.href)
+  const site = sites.find(site => site.matches(url))
+  if (!site || !document.head) {
     return
   }
 
-  isSyncing = true
-  try {
-    const url = new URL(window.location.href)
-    const site = sites.find(site => site.matches(url))
-    if (!site) {
-      return
+  const pending = (cachedSettings ??= loadSettings())
+  const { sites: storedSites, pauseUntilMs } = await pending.catch(error => {
+    if (pending === cachedSettings) {
+      cachedSettings = undefined
     }
-
-    const { sites: storedSites, pauseUntilMs } = await getSettings('sites', 'pauseUntilMs')
-    const siteSettings = getSiteSettings(site, storedSites)
-    syncSiteRules(site, new URL(window.location.href), siteSettings, pauseUntilMs > Date.now())
-  } finally {
-    isSyncing = false
+    throw error
+  })
+  if (pending !== cachedSettings || !document.head) {
+    return
   }
+
+  const siteSettings = getSiteSettings(site, storedSites)
+  syncSiteRules(site, new URL(window.location.href), siteSettings, pauseUntilMs > Date.now())
 }
 
-void syncCurrentPage()
-setInterval(syncCurrentPage, 1000)
+if (document.head) {
+  void syncCurrentPage()
+} else {
+  const observer = new MutationObserver(() => {
+    if (document.head) {
+      observer.disconnect()
+      void syncCurrentPage()
+    }
+  })
+  observer.observe(document, { childList: true, subtree: true })
+}
+
+globalThis.setInterval(syncCurrentPage, 1000)
 onUrlChange(syncCurrentPage)
+
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'sync' && (changes.sites || changes.pauseUntilMs)) {
+    cachedSettings = undefined
     void syncCurrentPage()
   }
 })
