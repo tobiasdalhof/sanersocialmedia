@@ -1,6 +1,6 @@
 {
   "name": "Saner Social Media",
-  "description": "Block social media distractions to stay focused and productive.",
+  "description": "Make social media less distracting. Hide feeds, recommendations, and short-form videos while keeping what you find useful.",
   "version": "2.0.0",
   "manifest_version": 3,
   "browser_specific_settings": {
@@ -63,11 +63,5 @@
   "action": {
     "default_popup": "popup/index.html"
   },
-  "permissions": ["storage"],
-  "web_accessible_resources": [
-    {
-      "resources": ["options/index.html"],
-      "matches": ["<all_urls>"]
-    }
-  ]
+  "permissions": ["storage"]
 }
