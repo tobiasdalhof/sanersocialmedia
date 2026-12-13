@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="#saner-social-media"><img src=".github/logo.svg" width="112" height="112" alt="Saner Social Media logo"></a>
+  <a href="#saner-social-media"><img src=".github/logo.svg" width="64" height="64" alt="Saner Social Media logo"></a>
 
   <h1>Saner Social Media</h1>
 
