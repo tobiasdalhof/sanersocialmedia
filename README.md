@@ -21,9 +21,24 @@
 
 ## Why?
 
-Sometimes I need to open a social media site for work, say to look up a post or watch a tutorial. Too often, I get pulled into whatever the algorithm puts in my feed or recommends next. Before I know it, I'm watching something completely unrelated and I've forgotten what I came for.
+Sometimes I need to open a social media site for work to look up a post or watch a tutorial. Too often, I get pulled into whatever shows up in my feed or gets recommended next. Before I know it, I'm watching something completely unrelated and I've forgotten what I came for.
 
-Blocking these sites altogether doesn't work for me because I still need them for work. So I built Saner Social Media to hide the parts that distract me and keep the ones I use. That way I can find what I came for and get back to work.
+Blocking these sites altogether doesn't work for me. So I built Saner Social Media to hide the parts that distract me and keep the ones I use.
+
+## Features
+
+Saner Social Media lets you hide the parts of each site that distract you. For example, you can:
+
+- Watch a tutorial without being tempted by recommended videos.
+- Look up a post someone sent you without getting distracted by your feed.
+- Search for an answer without scrolling past short-form videos.
+- Check your messages without seeing what everyone else is up to.
+
+Hidden feeds are replaced with a random quote that matches the site's light or dark theme.
+
+Want to browse for a few minutes? Pause the extension from your browser toolbar. Your rules resume automatically when the timer runs out. Anything set to **Always on** stays hidden during a pause.
+
+**Supported sites:** YouTube, X, Instagram, TikTok, Facebook, LinkedIn, Reddit, Pinterest, GitHub, Hacker News, and Twitch.
 
 ## Installation
 
@@ -31,55 +46,46 @@ Blocking these sites altogether doesn't work for me because I still need them fo
 
 [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/saner-social-media-feed-b/opnoobcmpioggidgaejfkbopdphbfkkk).
 
-To install manually, download `extension.zip` from [GitHub Releases](https://github.com/tobiasdalhof/sanersocialmedia/releases) and extract it. Open `chrome://extensions/`, enable **Developer mode**, click **Load unpacked**, and select the extracted folder.
+To install manually, download and extract [`extension.zip`](https://github.com/tobiasdalhof/sanersocialmedia/releases/latest/download/extension.zip). Open `chrome://extensions/`, enable **Developer mode**, click **Load unpacked**, and select the extracted folder.
 
 ### Firefox
 
-Saner Social Media supports Firefox 140 or later but is not yet published on Firefox Add-ons. To try it, [build it from source](#development) and load it as a temporary add-on. Firefox removes temporary add-ons when you restart the browser.
-
-## Features
-
-- Enable or disable each site and set individual rules to **Off**, **On**, or **Always on**.
-- Pause rules for a set time from the browser toolbar. **Always on** rules stay active.
-- Hidden feeds show one of over 1,600 quotes in the site's light or dark theme.
-
-## Supported sites
-
-- YouTube
-- X
-- Instagram
-- TikTok
-- Facebook
-- LinkedIn
-- Reddit
-- Pinterest
-- GitHub
-- Hacker News
-- Twitch
-- YouTube Mobile
+Saner Social Media isn't on Firefox Add-ons yet. On Firefox 140 or later, you can [build it from source](#development) and load it as a temporary add-on. Firefox removes it when you restart the browser.
 
 ## Development
 
-Install [Node.js](https://nodejs.org/) 22.12 or later and [pnpm](https://pnpm.io/). Clone this repository and run these commands from its root:
+Development requires [Node.js](https://nodejs.org/) 22.12 or later and [pnpm](https://pnpm.io/).
 
-```sh
-pnpm install
-pnpm build
-```
+### Setup
 
-Both browsers use the same build in `dist/`. For development, run `pnpm dev` instead of `pnpm build` to rebuild automatically when files change.
+1. Clone this repository and open its directory.
+2. Install dependencies with `pnpm install`.
+3. Run `pnpm dev` to build the extension in `dist/` and watch for changes.
 
-### Load the extension
+After each rebuild, reload the extension in your browser and refresh the tabs you're testing in.
 
-- **Chrome:** Open `chrome://extensions/`, enable **Developer mode**, click **Load unpacked**, and select `dist/`.
-- **Firefox:** Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `dist/manifest.json`.
+### Chrome
 
-After a rebuild, reload the browser extension and refresh any open tabs where you're testing it.
+Open `chrome://extensions/`, enable **Developer mode**, click **Load unpacked**, and select `dist/`.
 
-### Other commands
+### Firefox
 
-- `pnpm check` runs linting, formatting checks, and TypeScript type checks.
-- `pnpm zip` builds and packages the browser extension as `extension.zip`. Requires `7z`.
+Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `dist/manifest.json`.
+
+### Commands
+
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Build the extension and rebuild it when files change. |
+| `pnpm build` | Create a production build in `dist/`. |
+| `pnpm typecheck` | Check TypeScript types without building. |
+| `pnpm lint` | Check for lint issues with Oxlint. |
+| `pnpm lint:fix` | Fix lint issues with Oxlint where possible. |
+| `pnpm format` | Format files in place with Oxfmt. |
+| `pnpm format:check` | Check formatting without changing files. |
+| `pnpm check` | Run lint, formatting, and type checks without changing files. |
+| `pnpm zip` | Build and package the extension as `extension.zip` (requires `7z`). |
+| `pnpm clean` | Remove `dist/` and `extension.zip`. |
 
 ## License
 
