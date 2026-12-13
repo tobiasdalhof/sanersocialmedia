@@ -244,13 +244,17 @@ function App() {
 
         <section class="mt-6">
           <h2 class="mb-2 font-semibold">Support the project</h2>
-          <p class="text-sm leading-relaxed text-foreground-muted">
-            {'Enjoying Saner Social Media? You can help improve the project by '}
-            <SupportLink href={chromeWebStoreReviewsLink}>writing a review</SupportLink>
-            {' or '}
-            <SupportLink href={`${githubLink}/issues`}>reporting issues on GitHub</SupportLink>.
-            Thanks for your support!
-          </p>
+          <ul class="list-disc pl-5 text-sm leading-relaxed text-foreground-muted">
+            <li>
+              {'Leave a review on the '}
+              <SupportLink href={chromeWebStoreReviewsLink}>Chrome Web Store</SupportLink>.
+            </li>
+            <li>
+              {'Share feedback or report issues on '}
+              <SupportLink href={githubLink}>GitHub</SupportLink>.
+            </li>
+            <li>Recommend the extension to friends and colleagues.</li>
+          </ul>
         </section>
       </main>
     </div>
