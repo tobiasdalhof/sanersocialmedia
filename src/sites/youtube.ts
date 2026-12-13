@@ -92,7 +92,7 @@ export default defineSite({
     {
       id: 'shorts-feed',
       name: 'Hide Shorts feed',
-      group: 'Shorts',
+      group: 'Feeds',
       matches: url => url.pathname === '/shorts' || url.pathname.startsWith('/shorts/'),
       css: `
         ${shortsSelector} {
