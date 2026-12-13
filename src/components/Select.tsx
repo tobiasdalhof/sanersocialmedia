@@ -1,4 +1,5 @@
 import type { JSX } from 'preact'
+import './Select.css'
 
 type SelectProps = JSX.IntrinsicElements['select']
 

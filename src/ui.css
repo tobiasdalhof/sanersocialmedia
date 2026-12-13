@@ -3,7 +3,6 @@
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
 @import 'tailwindcss';
-@import './components/Select.css';
 
 @plugin '@iconify/tailwind4';
 

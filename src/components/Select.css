@@ -1,3 +1,5 @@
+@reference '../ui.css';
+
 @layer components {
   @supports (appearance: base-select) {
     .ui-select,
