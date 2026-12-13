@@ -3,7 +3,7 @@
 
   <h1>Saner Social Media</h1>
 
-  <p>A browser extension that hides social media feeds, recommendations, and other distractions.</p>
+  <p>A browser extension that makes social media less distracting.</p>
 
   <p>
     <a href="https://chromewebstore.google.com/detail/saner-social-media-feed-b/opnoobcmpioggidgaejfkbopdphbfkkk"><img src="https://img.shields.io/chrome-web-store/v/opnoobcmpioggidgaejfkbopdphbfkkk?style=flat-square&logo=googlechrome&logoColor=F9BE42&label=Chrome&labelColor=2E2A28&color=2E2A28" alt="Chrome"></a>
@@ -18,6 +18,12 @@
     &nbsp;<a href=".github/x.png"><img src=".github/x.png" alt="Saner Social Media showing a quote in place of the home feed on X" width="48%"></a>
   </p>
 </div>
+
+## Why I built this
+
+Sometimes I need to open a social media site for work, say to look up a post or watch a tutorial. Too often, I get pulled into whatever the algorithm puts in my feed or recommends next. Before I know it, I'm watching something completely unrelated and I've forgotten what I came for.
+
+Blocking these sites altogether doesn't work for me because I still need them for work. So I built Saner Social Media to hide the parts that distract me and keep the ones I use. That way I can find what I came for and get back to work.
 
 ## Installation
 
