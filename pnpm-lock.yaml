@@ -11,6 +11,9 @@ importers:
       '@dalhof/oxc-config':
         specifier: ^0.1.5
         version: 0.1.5(oxfmt@0.82.0)(oxlint@1.97.0)
+      '@fontsource/inter':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@iconify-json/mdi':
         specifier: ^1.2.3
         version: 1.2.3
@@ -63,6 +66,9 @@ packages:
         optional: true
       oxlint:
         optional: true
+
+  '@fontsource/inter@5.3.1':
+    resolution: {integrity: sha512-RaUCOltVCcHt10SO6RK5+93r+TfQkvgqZNetztdxEfEwb/+nLNGrDryDKg3giaDv5w5b9jL3WGFh4PIBUHhRHw==}
 
   '@iconify-json/mdi@1.2.3':
     resolution: {integrity: sha512-O3cLwbDOK7NNDf2ihaQOH5F9JglnulNDFV7WprU2dSoZu3h3cWH//h74uQAB87brHmvFVxIOkuBX2sZSzYhScg==}
@@ -1006,6 +1012,8 @@ snapshots:
     optionalDependencies:
       oxfmt: 0.82.0
       oxlint: 1.97.0
+
+  '@fontsource/inter@5.3.1': {}
 
   '@iconify-json/mdi@1.2.3':
     dependencies:
