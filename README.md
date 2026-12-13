@@ -19,7 +19,7 @@
   </p>
 </div>
 
-## Why I built this
+## Why?
 
 Sometimes I need to open a social media site for work, say to look up a post or watch a tutorial. Too often, I get pulled into whatever the algorithm puts in my feed or recommends next. Before I know it, I'm watching something completely unrelated and I've forgotten what I came for.
 
