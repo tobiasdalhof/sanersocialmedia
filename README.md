@@ -14,8 +14,7 @@
   <br>
 
   <p>
-    <a href=".github/youtube.png"><img src=".github/youtube.png" alt="Saner Social Media showing a quote in place of the home feed on YouTube" width="48%"></a>
-    &nbsp;<a href=".github/x.png"><img src=".github/x.png" alt="Saner Social Media showing a quote in place of the home feed on X" width="48%"></a>
+    <a href=".github/hero.png"><img src=".github/hero.png" alt="Saner Social Media settings for YouTube alongside a quote replacing the home feed" width="100%"></a>
   </p>
 </div>
 
