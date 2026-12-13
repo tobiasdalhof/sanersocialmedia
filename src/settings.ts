@@ -23,12 +23,14 @@ interface StorageSettings {
   pauseUntilMs: number
 }
 
+export const defaultPauseDurationMinutes = 5
+
 export async function getSettings<K extends keyof StorageSettings>(
   ...keys: K[]
 ): Promise<Pick<StorageSettings, K>> {
   const defaults: StorageSettings = {
     sites: {},
-    pauseDurationMinutes: 5,
+    pauseDurationMinutes: defaultPauseDurationMinutes,
     pauseUntilMs: 0,
   }
   const stored = await chrome.storage.sync.get<Partial<Pick<StorageSettings, K>>>(keys)
@@ -51,7 +53,7 @@ export function getSiteSettings(
   for (const { id } of site.rules) {
     rules[id] ??= { enabled: true }
   }
-  return { enabled: settings?.enabled ?? true, rules }
+  return { enabled: settings?.enabled ?? false, rules }
 }
 
 export async function getSitesSettings(): Promise<SitesSettings> {
