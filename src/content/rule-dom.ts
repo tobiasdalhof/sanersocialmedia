@@ -7,6 +7,7 @@ const ruleIdAttribute = 'data-site-rule-id'
 
 // Each rule activation has its own signal, even across repeated page syncs.
 const quoteWidgets = new WeakMap<AbortSignal, HTMLElement>()
+const pendingWidgets = new WeakSet<AbortSignal>()
 
 export function ensureRuleCss(id: RuleKey, css: string) {
   if (document.querySelector(`style[${ruleIdAttribute}="${id}"]`)) {
@@ -16,7 +17,7 @@ export function ensureRuleCss(id: RuleKey, css: string) {
   const style = document.createElement('style')
   style.appendChild(document.createTextNode(css))
   style.setAttribute(ruleIdAttribute, id)
-  document.querySelector('head')!.appendChild(style)
+  document.head.appendChild(style)
 }
 
 export function removeRuleElements(id: RuleKey) {
@@ -41,32 +42,36 @@ function createQuoteWidget(id: RuleKey): HTMLElement {
   return widget
 }
 
-function waitForElement(selector: string): Promise<HTMLElement | null> {
+function waitForElement(selector: string, signal: AbortSignal): Promise<HTMLElement | null> {
   return new Promise(resolve => {
     const element = document.querySelector<HTMLElement>(selector)
     if (element) {
       return resolve(element)
     }
 
+    function finish(target: HTMLElement | null) {
+      globalThis.clearTimeout(timeoutId)
+      observer.disconnect()
+      signal.removeEventListener('abort', cancel)
+      resolve(target)
+    }
+
+    const cancel = () => finish(null)
     const observer = new MutationObserver(() => {
       const element = document.querySelector<HTMLElement>(selector)
       if (element) {
-        window.clearTimeout(timeoutId)
-        observer.disconnect()
-        resolve(element)
+        finish(element)
       }
     })
 
-    observer.observe(document.documentElement, {
+    observer.observe(document, {
       childList: true,
       subtree: true,
       attributes: true,
     })
 
-    const timeoutId = window.setTimeout(() => {
-      observer.disconnect()
-      resolve(null)
-    }, 1000)
+    const timeoutId = globalThis.setTimeout(cancel, 1000)
+    signal.addEventListener('abort', cancel, { once: true })
   })
 }
 
@@ -127,7 +132,11 @@ export async function insertQuoteWidget(
   selector: string,
   options: QuoteWidgetOptions,
 ) {
-  const target = await waitForElement(selector)
+  if (signal.aborted || pendingWidgets.has(signal)) {
+    return
+  }
+  pendingWidgets.add(signal)
+  const target = await waitForElement(selector, signal).finally(() => pendingWidgets.delete(signal))
   if (!target?.isConnected || signal.aborted) {
     return
   }
