@@ -1,0 +1,7 @@
+@layer components {
+  .site-settings-dialog {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-foreground-subtle) 65%, var(--color-surface))
+      transparent;
+  }
+}
