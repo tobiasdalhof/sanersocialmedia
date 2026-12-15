@@ -1,5 +1,4 @@
 import type { RuleMode } from '../settings'
-import { grayscaleRule } from './grayscale'
 
 export interface Site {
   id: string
@@ -13,6 +12,23 @@ export function defineSite<const T extends Site>({ rules, ...site }: T) {
   const siteRules: T['rules'] = rules
   const grouped = siteRules.some(rule => rule.group !== undefined)
   return { ...site, rules: [...siteRules, grayscaleRule(grouped)] as const }
+}
+
+function grayscaleRule(grouped: boolean) {
+  return {
+    id: 'grayscale',
+    name: 'Apply grayscale filter',
+    defaultMode: 'off',
+    group: grouped ? 'Appearance' : undefined,
+    matches: () => window.self === window.top,
+    // Fullscreen elements, including iframes, render in the top layer.
+    css: `
+      :root,
+      :fullscreen {
+        filter: grayscale(100%) !important;
+      }
+    `,
+  } as const satisfies SiteRule
 }
 
 export interface SiteRule {
