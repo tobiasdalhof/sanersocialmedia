@@ -1,4 +1,5 @@
 import type { RuleMode } from '../settings'
+import { grayscaleRule } from './grayscale'
 
 export interface Site {
   id: string
@@ -8,8 +9,10 @@ export interface Site {
   rules: readonly SiteRule[]
 }
 
-export function defineSite<const T extends Site>(site: T): T {
-  return site
+export function defineSite<const T extends Site>({ rules, ...site }: T) {
+  const siteRules: T['rules'] = rules
+  const grouped = siteRules.some(rule => rule.group !== undefined)
+  return { ...site, rules: [...siteRules, grayscaleRule(grouped)] as const }
 }
 
 export interface SiteRule {
@@ -17,8 +20,8 @@ export interface SiteRule {
   name: string
   /** Defaults to 'on' until the user saves a preference. */
   defaultMode?: RuleMode
-  /** Group all rules on a site or none. Keep one or two rules flat. */
-  group?: 'Feeds' | 'Video pages' | 'Shorts' | 'Navigation' | 'Sidebar'
+  /** Group all rules on a site or none. Flat lists can have three rules including grayscale. */
+  group?: 'Feeds' | 'Video pages' | 'Shorts' | 'Navigation' | 'Sidebar' | 'Appearance'
   matches: (url: URL) => boolean
   /** Installed while the rule is active, before updateDom runs. */
   css?: string

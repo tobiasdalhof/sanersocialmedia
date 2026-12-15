@@ -35,7 +35,9 @@ Saner Social Media lets you hide the parts of each site that distract you. For e
 
 Hidden feeds are replaced with a random quote that matches the site's light or dark theme.
 
-Want to browse for a few minutes? Pause the extension from your browser toolbar. Your rules resume automatically when the timer runs out. Anything set to **Always on** stays hidden during a pause.
+You can also turn on **Apply grayscale filter** for each site separately. It's off by default and turns the whole page black and white, including images and embedded videos.
+
+Want to browse for a few minutes? Pause the extension from your browser toolbar. Your rules resume automatically when the timer runs out. Rules set to **Always on** stay active during a pause. For example, set **Hide home feed** to **On** and **Apply grayscale filter** to **Always on** to browse your feed in grayscale during a break.
 
 **Supported sites:** YouTube, X, Instagram, TikTok, Facebook, LinkedIn, Reddit, Pinterest, GitHub, Hacker News, and Twitch.
 
