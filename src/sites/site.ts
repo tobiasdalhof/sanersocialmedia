@@ -21,10 +21,13 @@ function grayscaleRule(grouped: boolean) {
     defaultMode: 'off',
     group: grouped ? 'Appearance' : undefined,
     matches: () => window.self === window.top,
-    // Fullscreen elements, including iframes, render in the top layer.
+    // Fullscreen elements and view transition snapshots can bypass the root filter.
     css: `
       :root,
       :fullscreen {
+        filter: grayscale(100%) !important;
+      }
+      ::view-transition {
         filter: grayscale(100%) !important;
       }
     `,
