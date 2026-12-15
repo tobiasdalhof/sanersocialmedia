@@ -17,4 +17,7 @@ Add `defaultMode?: RuleMode` to `SiteRule` in `src/sites/site.ts`, reusing the e
 
 ## Results
 
-Pending.
+- `pnpm check` passed (lint, formatting, and TypeScript).
+- An in-memory Node check against `src/settings.ts` reproduced the original all-On behavior before the change. Afterward, missing rules returned On, Off, On, and Always on for omitted, `off`, `on`, and `always` defaults respectively. Saved preferences won in every conflicting case.
+- With mocked sync storage, adding an Off rule preserved both site switch states and all existing rules. Reading settings neither mutated the input nor wrote to storage. Switching from Always on or On to Off preserved `keepEnabledWhenPaused` in both cases.
+- Built-extension persistence and pause behavior remain for task 03.

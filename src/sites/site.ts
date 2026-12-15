@@ -1,3 +1,5 @@
+import type { RuleMode } from '../settings'
+
 export interface Site {
   id: string
   name: string
@@ -13,6 +15,8 @@ export function defineSite<const T extends Site>(site: T): T {
 export interface SiteRule {
   id: string
   name: string
+  /** Defaults to 'on' until the user saves a preference. */
+  defaultMode?: RuleMode
   /** Group all rules on a site or none. Keep one or two rules flat. */
   group?: 'Feeds' | 'Video pages' | 'Shorts' | 'Navigation' | 'Sidebar'
   matches: (url: URL) => boolean

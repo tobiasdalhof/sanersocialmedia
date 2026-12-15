@@ -2,7 +2,7 @@
 
 [Issue #77](https://github.com/tobiasdalhof/sanersocialmedia/issues/77) requests a way to make social media less visually appealing while keeping content accessible. A user should be able to pause feed hiding and browse the restored feed in grayscale.
 
-**Status:** Decisions settled. Implementation and verification have not started. Await explicit approval to proceed, then start with task 01.
+**Status:** Task 01 implemented and verified. Task 02 is next.
 
 ## Behavior contract
 
@@ -23,7 +23,7 @@ Use the existing rule dropdown and popup pause controls. No intensity slider, co
 
 ## Tasks
 
-- [ ] [01 - Support per-rule default modes](01-rule-defaults.md)
+- [x] [01 - Support per-rule default modes](01-rule-defaults.md)
 - [ ] [02 - Add the shared grayscale rule and document it](02-grayscale-rule.md)
 - [ ] [03 - Verify the built extension with Playwright MCP](03-browser-verification.md)
 

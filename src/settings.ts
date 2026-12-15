@@ -1,4 +1,5 @@
 import type { RegisteredSite, SiteId } from './sites'
+import type { SiteRule } from './sites/site'
 import { sites } from './sites'
 
 interface RuleSettings {
@@ -44,14 +45,22 @@ export function setSettings(settings: Partial<StorageSettings>) {
   return chrome.storage.sync.set<StorageSettings>(settings)
 }
 
+function ruleSettingsForMode(mode: RuleMode, previous?: RuleSettings): RuleSettings {
+  if (mode === 'off') {
+    return { ...previous, enabled: false }
+  }
+  return { ...previous, enabled: true, keepEnabledWhenPaused: mode === 'always' }
+}
+
 export function getSiteSettings(
   site: RegisteredSite,
   storedSites: StoredSitesSettings,
 ): SiteSettings {
   const settings = storedSites[site.id]
   const rules = { ...settings?.rules }
-  for (const { id } of site.rules) {
-    rules[id] ??= { enabled: true }
+  const siteRules: readonly SiteRule[] = site.rules
+  for (const { id, defaultMode = 'on' } of siteRules) {
+    rules[id] ??= ruleSettingsForMode(defaultMode)
   }
   return { enabled: settings?.enabled ?? false, rules }
 }
@@ -72,14 +81,7 @@ async function updateSitesSettings(update: (storedSites: StoredSitesSettings) =>
 export function setRuleMode(site: RegisteredSite, ruleId: string, mode: RuleMode) {
   return updateSitesSettings(storedSites => {
     const settings = getSiteSettings(site, storedSites)
-    const rule = settings.rules[ruleId]
-    settings.rules[ruleId] = {
-      ...rule,
-      enabled: mode !== 'off',
-    }
-    if (mode !== 'off') {
-      settings.rules[ruleId].keepEnabledWhenPaused = mode === 'always'
-    }
+    settings.rules[ruleId] = ruleSettingsForMode(mode, settings.rules[ruleId])
     storedSites[site.id] = settings
   })
 }
