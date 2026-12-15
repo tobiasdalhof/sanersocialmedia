@@ -1,3 +1,5 @@
+import type { RuleMode } from '../settings'
+
 export interface Site {
   id: string
   name: string
@@ -6,15 +8,36 @@ export interface Site {
   rules: readonly SiteRule[]
 }
 
-export function defineSite<const T extends Site>(site: T): T {
-  return site
+export function defineSite<const T extends Site>({ rules, ...site }: T) {
+  const siteRules: T['rules'] = rules
+  const grouped = siteRules.some(rule => rule.group !== undefined)
+  return { ...site, rules: [...siteRules, grayscaleRule(grouped)] as const }
+}
+
+function grayscaleRule(grouped: boolean) {
+  return {
+    id: 'grayscale',
+    name: 'Apply grayscale filter',
+    defaultMode: 'off',
+    group: grouped ? 'Appearance' : undefined,
+    matches: () => window.self === window.top,
+    // Fullscreen elements, including iframes, render in the top layer.
+    css: `
+      :root,
+      :fullscreen {
+        filter: grayscale(100%) !important;
+      }
+    `,
+  } as const satisfies SiteRule
 }
 
 export interface SiteRule {
   id: string
   name: string
-  /** Group all rules on a site or none. Keep one or two rules flat. */
-  group?: 'Feeds' | 'Video pages' | 'Shorts' | 'Navigation' | 'Sidebar'
+  /** Defaults to 'on' until the user saves a preference. */
+  defaultMode?: RuleMode
+  /** Group all rules on a site or none. Flat lists can have three rules including grayscale. */
+  group?: 'Feeds' | 'Video pages' | 'Shorts' | 'Navigation' | 'Sidebar' | 'Appearance'
   matches: (url: URL) => boolean
   /** Installed while the rule is active, before updateDom runs. */
   css?: string
