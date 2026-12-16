@@ -1,3 +1,4 @@
+import { cp } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
@@ -16,6 +17,11 @@ export default defineConfig({
       for (const name of ['client', 'content', 'background']) {
         await builder.build(builder.environments[name])
       }
+
+      await cp(
+        new URL(import.meta.resolve('@fontsource-variable/inter/LICENSE')),
+        resolve(import.meta.dirname, 'dist/licenses/inter.txt'),
+      )
     },
   },
   build: {
