@@ -2,7 +2,7 @@ import { render } from 'preact'
 import { useEffect, useLayoutEffect, useState } from 'preact/hooks'
 import logo from '~/assets/logo.svg'
 import Button from '~/components/Button'
-import { getReviewsLink } from '~/links'
+import { getStoreLink } from '~/links'
 import { defaultPauseDurationMinutes, getSettings, setSettings } from '~/settings'
 import EnterCode from './EnterCode'
 import '~/ui.css'
@@ -149,7 +149,7 @@ function App() {
             <footer class="flex flex-col items-center gap-1 text-xs text-foreground-subtle">
               <p>Finding SSM helpful?</p>
               <a
-                href={getReviewsLink()}
+                href={getStoreLink()}
                 target="_blank"
                 rel="noreferrer"
                 class="rounded-sm font-medium text-foreground underline underline-offset-2 ring-focus hover:text-foreground-strong focus-visible:ring-2"

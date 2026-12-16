@@ -1,10 +1,10 @@
-export const chromeWebStoreReviewsLink =
-  'https://chromewebstore.google.com/detail/saner-social-media/opnoobcmpioggidgaejfkbopdphbfkkk/reviews'
+export const chromeWebStoreLink =
+  'https://chromewebstore.google.com/detail/saner-social-media/opnoobcmpioggidgaejfkbopdphbfkkk'
 
-export const firefoxAddonsReviewsLink =
-  'https://addons.mozilla.org/en-US/firefox/addon/saner-social-media/reviews/'
+export const firefoxAddonsLink =
+  'https://addons.mozilla.org/en-US/firefox/addon/saner-social-media/'
 
-export function getReviewsLink() {
+export function getStoreLink() {
   const isFirefox = chrome.runtime.getURL('').startsWith('moz-extension://')
-  return isFirefox ? firefoxAddonsReviewsLink : chromeWebStoreReviewsLink
+  return isFirefox ? firefoxAddonsLink : chromeWebStoreLink
 }
