@@ -2,7 +2,10 @@ import type { TargetedInputEvent } from 'preact'
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 
 const codeLength = 5
-const slotClasses = 'size-7 rounded-md pt-1 text-center font-mono text-base leading-none font-bold'
+const slotClasses =
+  'grid size-7 place-items-center rounded-md font-sans text-base leading-none font-bold'
+// The empty inline block sets the line height to the font's capital height, with no descender space.
+const letterClasses = 'leading-[0] before:inline-block before:h-[1cap]'
 
 interface EnterCodeProps {
   onConfirmed: () => void
@@ -59,7 +62,7 @@ export default function EnterCode({ onConfirmed }: EnterCodeProps) {
         </h2>
         <div
           id="confirmation-code"
-          class="font-mono text-2xl leading-7 font-bold tracking-[0.15em]"
+          class="flex justify-center gap-[0.15em] font-mono text-2xl leading-7 font-bold"
         >
           <span class="sr-only">Confirmation code: {code}</span>
           {code.split('').map((char, index) => (
@@ -77,26 +80,30 @@ export default function EnterCode({ onConfirmed }: EnterCodeProps) {
       </div>
       <div class="flex gap-2">
         {enteredCode.map((char, index) => (
-          <div
-            key={`char-${index}`}
-            class={`${slotClasses} flex items-center justify-center bg-surface-emphasized`}
-          >
-            {char}
+          <div key={`char-${index}`} class={`${slotClasses} bg-surface-emphasized`}>
+            <span class={letterClasses}>{char}</span>
           </div>
         ))}
-        <input
-          ref={inputRef}
-          value={inputChar}
-          type="text"
-          maxLength={1}
-          aria-label={`Character ${enteredCode.length + 1} of ${codeLength}`}
-          aria-describedby="confirmation-code"
-          aria-invalid={hasError}
-          class={`${slotClasses} outline-hidden transition-colors ${
+        <div
+          class={`${slotClasses} relative transition-colors ${
             hasError ? 'bg-input-error text-critical-active' : 'bg-input text-input-foreground'
           }`}
-          onInput={handleInput}
-        />
+        >
+          <span class={letterClasses} aria-hidden="true">
+            {inputChar}
+          </span>
+          <input
+            ref={inputRef}
+            value={inputChar}
+            type="text"
+            maxLength={1}
+            aria-label={`Character ${enteredCode.length + 1} of ${codeLength}`}
+            aria-describedby="confirmation-code"
+            aria-invalid={hasError}
+            class="absolute inset-0 size-full bg-transparent text-center text-transparent caret-input-foreground outline-hidden"
+            onInput={handleInput}
+          />
+        </div>
         {Array.from({ length: emptySlots }, (_, index) => (
           <div key={`placeholder-${index}`} class={`${slotClasses} bg-surface-emphasized/60`} />
         ))}
