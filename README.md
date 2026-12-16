@@ -6,9 +6,9 @@
   <p>A browser extension that makes social media less distracting.</p>
 
   <p>
-    <a href="https://chromewebstore.google.com/detail/saner-social-media-feed-b/opnoobcmpioggidgaejfkbopdphbfkkk"><img src="https://img.shields.io/chrome-web-store/v/opnoobcmpioggidgaejfkbopdphbfkkk?style=flat-square&logo=googlechrome&logoColor=F9BE42&label=Chrome&labelColor=2E2A28&color=2E2A28" alt="Chrome"></a>
+    <a href="https://chromewebstore.google.com/detail/saner-social-media/opnoobcmpioggidgaejfkbopdphbfkkk"><img src="https://img.shields.io/chrome-web-store/v/opnoobcmpioggidgaejfkbopdphbfkkk?style=flat-square&logo=googlechrome&logoColor=F9BE42&label=Chrome&labelColor=2E2A28&color=2E2A28" alt="Chrome"></a>
     &nbsp;
-    <a href="#firefox"><img src="https://img.shields.io/badge/Firefox-Available_Soon-2E2A28?style=flat-square&logo=firefoxbrowser&logoColor=F9BE42&labelColor=2E2A28" alt="Firefox"></a>
+    <a href="https://addons.mozilla.org/addon/saner-social-media/"><img src="https://img.shields.io/amo/v/saner-social-media?style=flat-square&logo=firefoxbrowser&logoColor=F9BE42&label=Firefox&labelColor=2E2A28&color=2E2A28" alt="Firefox"></a>
   </p>
 
   <br>
@@ -45,13 +45,13 @@ Want to browse for a few minutes? Pause the extension from your browser toolbar.
 
 ### Chrome
 
-[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/saner-social-media-feed-b/opnoobcmpioggidgaejfkbopdphbfkkk).
+[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/saner-social-media/opnoobcmpioggidgaejfkbopdphbfkkk).
 
 To install manually, download and extract [`extension.zip`](https://github.com/tobiasdalhof/sanersocialmedia/releases/latest/download/extension.zip). Open `chrome://extensions/`, enable **Developer mode**, click **Load unpacked**, and select the extracted folder.
 
 ### Firefox
 
-Saner Social Media isn't on Firefox Add-ons yet. On Firefox 140 or later, you can [build it from source](#development) and load it as a temporary add-on. Firefox removes it when you restart the browser.
+[Install from Firefox Add-ons](https://addons.mozilla.org/addon/saner-social-media/).
 
 ## Development
 
