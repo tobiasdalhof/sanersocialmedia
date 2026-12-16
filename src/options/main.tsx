@@ -5,7 +5,7 @@ import { useEffect, useState } from 'preact/hooks'
 import logo from '~/assets/logo.svg'
 import Button from '~/components/Button'
 import Switch from '~/components/Switch'
-import { chromeWebStoreReviewsLink } from '~/links'
+import { chromeWebStoreReviewsLink, firefoxAddonsReviewsLink } from '~/links'
 import { getSitesSettings, setAllSitesEnabled, toggleSite } from '~/settings'
 import { sites } from '~/sites'
 import SiteSettingsDialog from './SiteSettingsDialog'
@@ -134,7 +134,9 @@ function App() {
           <ul class="list-disc pl-5 text-sm leading-relaxed text-foreground-muted">
             <li>
               {'Leave a review on the '}
-              <SupportLink href={chromeWebStoreReviewsLink}>Chrome Web Store</SupportLink>.
+              <SupportLink href={chromeWebStoreReviewsLink}>Chrome Web Store</SupportLink>
+              {' or '}
+              <SupportLink href={firefoxAddonsReviewsLink}>Firefox Add-ons</SupportLink>.
             </li>
             <li>
               {'Share feedback or report issues on '}
