@@ -148,7 +148,7 @@ export default defineSite({
       group: 'Navigation',
       matches: () => true,
       css: `
-        ytd-guide-section-renderer:has(ytd-guide-entry-renderer[is-header] > a[href="/feed/subscriptions"]),
+        ytd-guide-collapsible-section-entry-renderer:has(a[href="/feed/subscriptions"]),
         ${sidebarLinkSelector('a[href="/feed/subscriptions"]')} {
           display: none!important;
         }
@@ -156,19 +156,13 @@ export default defineSite({
     },
     {
       id: 'explore-section',
-      name: 'Hide Explore section',
+      name: 'Hide More section',
       group: 'Navigation',
       matches: () => true,
-      // Explore has a visible heading and a Show more group or category links.
+      // More has no header link. Identify it by the former Explore destinations.
       css: `
-        ytd-guide-section-renderer:has(> h3:not([hidden]) > #guide-section-title):has(
-          > #items > ytd-guide-collapsible-entry-renderer,
-          ytd-guide-entry-renderer > a:is(
-            [href^="/feed/storefront"],
-            [href="/gaming"],
-            [href="/podcasts"],
-            [href="/playables"]
-          )
+        ytd-guide-collapsible-section-entry-renderer:has(
+          a:is([href^="/feed/storefront"], [href="/gaming"], [href="/podcasts"], [href="/playables"])
         ) {
           display: none!important;
         }
